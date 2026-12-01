@@ -18,7 +18,15 @@ async function main() {
   await prisma.user.deleteMany({});
 
   // 2. Create Users
-  const adminPassword = await bcrypt.hash('admin123', 10);
+  // Prefer SEED_ADMIN_PASSWORD so deployments never ship a guessable admin
+  // password; the legacy fallback is dev-only and warns loudly.
+  const adminPasswordPlain = process.env.SEED_ADMIN_PASSWORD || 'admin123';
+  if (!process.env.SEED_ADMIN_PASSWORD) {
+    console.warn(
+      '[seed] SEED_ADMIN_PASSWORD not set — using the weak dev fallback. Set SEED_ADMIN_PASSWORD before seeding anything shared.'
+    );
+  }
+  const adminPassword = await bcrypt.hash(adminPasswordPlain, 10);
   const customerPassword = await bcrypt.hash('customer123', 10);
 
   const _admin = await prisma.user.create({
@@ -307,6 +315,65 @@ async function main() {
     await prisma.chef.create({ data: chef });
   }
   console.log('Chefs seeded successfully.');
+
+  // 6b. Create Gallery Items
+  const galleryItems = [
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80',
+      category: 'Setups',
+      caption: 'Grand Ballroom Wedding Floral Buffet Setup',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+      category: 'Food',
+      caption: 'Live Grill Charcoal Seekh Kebabs',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80',
+      category: 'Food',
+      caption: 'Decadent Mini Pastries & Chocolate Fountain',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80',
+      category: 'Live Stations',
+      caption: 'Master Chef Preparing Live Alfredo Pasta',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80',
+      category: 'Team',
+      caption: 'Executive Chefs Board Finalizing Banquet Plans',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80',
+      category: 'Events',
+      caption: 'Happy Guests at a Summer Backyard Corporate Event',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80',
+      category: 'Live Stations',
+      caption: 'Colorful Live Cotton Candy Station Spinner',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=800&q=80',
+      category: 'Live Stations',
+      caption: 'Theater Popcorn Counter Machine popping live',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
+      category: 'Events',
+      caption: 'Corporate Annual Day Grand Dining Setup',
+    },
+    {
+      imageUrl: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80',
+      category: 'Setups',
+      caption: 'Elegant Outdoor Garden Catering Arrangement',
+    },
+  ];
+
+  for (const item of galleryItems) {
+    await prisma.galleryItem.create({ data: item });
+  }
+  console.log('Gallery Items seeded successfully.');
 
   // 7. Create Testimonials
   const testimonials = [

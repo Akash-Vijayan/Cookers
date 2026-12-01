@@ -24,16 +24,8 @@ export default function FloatingWidgets() {
     setError('');
     setLoading(true);
 
-    // Mock form submission
-    console.log('Quote Request Submitted:', {
-      name,
-      phone,
-      eventType,
-      guestCount,
-      date,
-      message,
-    });
-
+    // Mock form submission (kept out of the console — names/phone numbers
+    // are personal data).
     try {
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -55,28 +47,32 @@ export default function FloatingWidgets() {
 
   return (
     <>
-      {/* 1. STICKY WHATSAPP CLICK TO CHAT */}
-      <a
-        href="https://api.whatsapp.com/send?phone=+91 94431 56789&text=Hello%20[BUSINESS%20NAME],%20I'd%20like%20to%20get%20a%20quick%20quote"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-20 md:bottom-6 right-6 z-40 bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group shadow-primary/30"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageSquare className="h-6 w-6" />
-        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out font-bold text-sm whitespace-nowrap">
-          Chat on WhatsApp
-        </span>
-      </a>
+      {/* FLOATING ACTION BUTTONS — stacked bottom-right so message and call
+          stay aligned at the same edge on every screen size */}
+      <div className="floating-fab fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4">
+        {/* 1. WHATSAPP CHAT BUTTON */}
+        <a
+          href="https://api.whatsapp.com/send?phone=+918754257970&text=Hello%20DD%20Cookers%2C%20I'd%20like%20to%20get%20a%20quick%20quote"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group shadow-primary/30"
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageSquare className="h-6 w-6" />
+          <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out font-bold text-sm whitespace-nowrap">
+            Chat on WhatsApp
+          </span>
+        </a>
 
-      {/* 2. STICKY CALL BUTTON */}
-      <a
-        href="tel:+91 94431 56789"
-        className="fixed bottom-6 left-6 z-40 md:hidden bg-primary text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center"
-        aria-label="Call Us"
-      >
-        <Phone className="h-6 w-6" />
-      </a>
+        {/* 2. STICKY CALL BUTTON (mobile only) */}
+        <a
+          href="tel:+918754257970"
+          className="md:hidden bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center shadow-primary/30"
+          aria-label="Call Us"
+        >
+          <Phone className="h-6 w-6" />
+        </a>
+      </div>
 
       {/* 3. POPUP ENQUIRY MODAL */}
       {isOpen && (
@@ -93,8 +89,8 @@ export default function FloatingWidgets() {
               {/* Header */}
               <div className="flex justify-between items-start">
                 <div className="space-y-1.5">
-                  <span className="text-brass text-[10px] font-black uppercase tracking-widest block">
-                    Bespoke Inquiries
+                  <span className="text-brass text-xs font-medium block">
+                    Bespoke inquiries
                   </span>
                   <h3 className="font-serif italic text-3xl text-foreground">Create Your Feast</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -130,18 +126,18 @@ export default function FloatingWidgets() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-brass text-[9px] font-extrabold uppercase tracking-widest mb-1.5 text-left">Your Name</label>
+                      <label className="block text-xs font-medium text-foreground/75 mb-1.5 text-left">Your Name</label>
                       <input
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Name"
+                        placeholder="Enter your full name"
                         className="w-full bg-input-bg border border-border focus:border-carmine focus:ring-1 focus:ring-carmine/30 focus:shadow-[0_0_10px_rgba(179,46,51,0.2)] text-xs text-foreground px-4 py-3 outline-none transition rounded-none appearance-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-brass text-[9px] font-extrabold uppercase tracking-widest mb-1.5 text-left">Phone Number</label>
+                      <label className="block text-xs font-medium text-foreground/75 mb-1.5 text-left">Phone Number</label>
                       <input
                         type="tel"
                         required
@@ -155,7 +151,7 @@ export default function FloatingWidgets() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-brass text-[9px] font-extrabold uppercase tracking-widest mb-1.5 text-left">Event Type</label>
+                      <label className="block text-xs font-medium text-foreground/75 mb-1.5 text-left">Event Type</label>
                       <div className="relative">
                         <select
                           value={eventType}
@@ -174,7 +170,7 @@ export default function FloatingWidgets() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-brass text-[9px] font-extrabold uppercase tracking-widest mb-1.5 text-left">Guest Count</label>
+                      <label className="block text-xs font-medium text-foreground/75 mb-1.5 text-left">Guest Count</label>
                       <div className="relative">
                         <select
                           value={guestCount}
@@ -193,7 +189,7 @@ export default function FloatingWidgets() {
                   </div>
 
                   <div>
-                    <label className="block text-brass text-[9px] font-extrabold uppercase tracking-widest mb-1.5 text-left">Event Date (Optional)</label>
+                    <label className="block text-xs font-medium text-foreground/75 mb-1.5 text-left">Event date (optional)</label>
                     <div className="relative">
                       <input
                         type="date"
@@ -206,7 +202,7 @@ export default function FloatingWidgets() {
                   </div>
 
                   <div>
-                    <label className="block text-brass text-[9px] font-extrabold uppercase tracking-widest mb-1.5 text-left">Additional Details / Venue</label>
+                    <label className="block text-xs font-medium text-foreground/75 mb-1.5 text-left">Additional details / venue</label>
                     <textarea
                       rows={3}
                       value={message}
@@ -219,17 +215,17 @@ export default function FloatingWidgets() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 bg-gradient-to-r from-[#B32E33] to-[#6E151A] hover:brightness-105 active:scale-98 text-bone font-bold uppercase tracking-widest text-[10px] shadow-lg hover:shadow-[#B32E33]/30 transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2 min-h-[44px] group hover:scale-102 rounded-none"
+                    className="w-full py-3.5 bg-carmine hover:bg-bordeaux text-white font-medium text-sm transition-colors duration-200 cursor-pointer flex items-center justify-center space-x-2 min-h-[44px] group rounded-xl"
                   >
-                    <span>{loading ? 'Sending Request...' : 'Submit Inquiry'}</span>
-                    {!loading && <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />}
+                    <span>{loading ? 'Sending request...' : 'Submit inquiry'}</span>
+                    {!loading && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />}
                   </button>
                 </form>
               )}
             </div>
 
             <div className="pt-6 border-t border-primary/10 text-center">
-              <span className="text-[10px] text-foreground/40 font-bold tracking-widest uppercase">
+              <span className="text-xs text-foreground/70 font-medium">
                 DD Cookers &bull; Est. 2008 &bull; Tirunelveli
               </span>
             </div>

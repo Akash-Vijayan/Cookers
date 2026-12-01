@@ -30,7 +30,7 @@ export default function GalleryLightbox({ images }: GalleryLightboxProps) {
               src={img.url}
               alt={img.caption}
               fill
-              sizes="(max-width: 768px) 50vw, 25vw"
+              sizes="(max-width: 767px) 50vw, (max-width: 1023px) 25vw, 384px"
               className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5 text-foreground">

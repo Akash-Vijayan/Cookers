@@ -1,6 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { cacheLife } from 'next/cache';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  'use cache';
+  // Regenerated daily so `lastModified` stays fresh without running per request.
+  cacheLife('days');
+
   const baseUrl = 'https://ddcookers.com';
   const currentDate = new Date().toISOString();
 

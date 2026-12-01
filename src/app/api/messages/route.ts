@@ -1,20 +1,25 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { cookies } from 'next/headers';
-import { verifyJWT } from '@/lib/jwt';
+import {
+  isAdmin,
+  rateLimit,
+  tooManyRequests,
+  readJsonBody,
+  badRequest,
+  clientIp,
+  str,
+  isEmail,
+} from '@/lib/apiGuard';
 
-async function isAdmin() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('token')?.value;
-  if (!token) return false;
-  const payload = await verifyJWT(token);
-  return payload?.role === 'ADMIN';
+interface MessageBody {
+  name?: unknown;
+  email?: unknown;
+  message?: unknown;
 }
 
 export async function GET() {
   try {
-    const authorized = await isAdmin();
-    if (!authorized) {
+    if (!(await isAdmin())) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -31,13 +36,24 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const { name, email, message } = await req.json();
+    // Public contact form: cap submissions per IP to stop DB flooding.
+    const ip = clientIp(req);
+    const limit = rateLimit(`messages:ip:${ip}`, 5, 10 * 60);
+    if (!limit.ok) return tooManyRequests(limit.retryAfter);
+
+    const parsed = await readJsonBody<MessageBody>(req, 4096);
+    if (parsed.response) return parsed.response;
+    const body = parsed.body ?? {};
+
+    const name = str(body.name, 100);
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const message = str(body.message, 2000);
 
     if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Please enter your name, email, and message.' },
-        { status: 400 }
-      );
+      return badRequest('Please enter your name, email, and message.');
+    }
+    if (!isEmail(email)) {
+      return badRequest('Please enter a valid email address.');
     }
 
     const newMessage = await prisma.contactMessage.create({

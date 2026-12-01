@@ -3,23 +3,48 @@ import { prisma } from '@/lib/db';
 import bcrypt from 'bcryptjs';
 import { signJWT } from '@/lib/jwt';
 import { cookies } from 'next/headers';
+import {
+  clientIp,
+  rateLimit,
+  tooManyRequests,
+  readJsonBody,
+  badRequest,
+  isEmail,
+} from '@/lib/apiGuard';
+
+interface LoginBody {
+  email?: unknown;
+  password?: unknown;
+}
 
 export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json();
+    const ip = clientIp(req);
 
-    if (!email || !password) {
-      return NextResponse.json(
-        { error: 'Please provide both email and password.' },
-        { status: 400 }
-      );
+    // Brute-force protection: cap attempts per IP and per target account.
+    const ipLimit = rateLimit(`login:ip:${ip}`, 10, 15 * 60);
+    if (!ipLimit.ok) return tooManyRequests(ipLimit.retryAfter);
+
+    const parsed = await readJsonBody<LoginBody>(req, 2048);
+    if (parsed.response) return parsed.response;
+
+    const email =
+      typeof parsed.body?.email === 'string' ? parsed.body.email.trim().toLowerCase() : '';
+    const password = typeof parsed.body?.password === 'string' ? parsed.body.password : '';
+
+    if (!email || !password || !isEmail(email) || password.length > 512) {
+      return badRequest('Please provide both email and password.');
     }
+
+    const emailLimit = rateLimit(`login:email:${email}`, 5, 15 * 60);
+    if (!emailLimit.ok) return tooManyRequests(emailLimit.retryAfter);
 
     // Find user
     const user = await prisma.user.findUnique({
-      where: { email: email.toLowerCase() },
+      where: { email },
     });
 
+    // Same message for unknown user and wrong password (no user enumeration).
     if (!user) {
       return NextResponse.json(
         { error: 'Invalid email or password.' },

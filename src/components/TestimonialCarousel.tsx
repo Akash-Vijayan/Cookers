@@ -28,8 +28,8 @@ export default function TestimonialCarousel({ testimonials }: TestimonialCarouse
     <section className="py-24 bg-card border-t border-border/40 text-foreground relative z-10">
       <div className="max-w-4xl mx-auto px-4 text-center space-y-8">
         <div className="space-y-3">
-          <span className="text-brass text-[10px] font-extrabold tracking-widest uppercase block">
-            Client Feedbacks
+          <span className="text-brass text-xs font-semibold tracking-wide uppercase block">
+            Client feedback
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground">What Our Customers Say</h2>
         </div>
@@ -58,10 +58,10 @@ export default function TestimonialCarousel({ testimonials }: TestimonialCarouse
 
             {/* Author details */}
             <div className="flex flex-col items-center justify-center pt-6 border-t border-border/40 space-y-1">
-              <p className="font-extrabold text-base text-foreground">
+              <p className="font-semibold text-base text-foreground">
                 {testimonials[activeTestimonial].name}
               </p>
-              <p className="text-[10px] text-brass tracking-wider uppercase">
+              <p className="text-xs text-muted-foreground">
                 {testimonials[activeTestimonial].date}
               </p>
             </div>
@@ -91,16 +91,25 @@ export default function TestimonialCarousel({ testimonials }: TestimonialCarouse
         </div>
 
         {/* Indicator dots */}
-        <div className="flex justify-center space-x-2.5">
+        <div className="flex justify-center gap-1">
           {testimonials.map((_, i) => (
             <button
               key={i}
               onClick={() => setActiveTestimonial(i)}
-              className={`h-1.5 transition-all duration-300 ${
-                i === activeTestimonial ? 'w-8 bg-carmine' : 'w-1.5 bg-border'
+              className={`group flex h-6 cursor-pointer items-center justify-center transition-all duration-300 ${
+                i === activeTestimonial ? 'w-8' : 'w-6'
               }`}
               aria-label={`Go to slide ${i + 1}`}
-            />
+              aria-current={i === activeTestimonial}
+            >
+              <span
+                className={`h-1.5 transition-all duration-300 ${
+                  i === activeTestimonial
+                    ? 'w-8 bg-carmine'
+                    : 'w-1.5 bg-border group-hover:bg-brass'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

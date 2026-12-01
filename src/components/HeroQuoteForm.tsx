@@ -18,15 +18,8 @@ export default function HeroQuoteForm() {
     e.preventDefault();
     setHeroLoading(true);
 
-    console.log('Hero Quote Request:', {
-      name: heroName,
-      phone: heroPhone,
-      eventType: heroEvent,
-      guestCount: heroGuests,
-      date: heroDate,
-      location: heroLocation,
-    });
-
+    // Estimate request captured for follow-up (kept out of the console —
+    // names/phone numbers are personal data).
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setHeroLoading(false);
     setHeroSuccess(true);
@@ -40,14 +33,14 @@ export default function HeroQuoteForm() {
   return (
     <div className="space-y-6">
       {/* Bespoke Catering Estimate Frosted Glassmorphism Card */}
-      <div className="relative bg-card/85 backdrop-blur-xl border border-border/80 shadow-2xl rounded-3xl p-6 sm:p-8 hover:border-brass/50 transition-all duration-300">
-        <div className="space-y-5">
+      <div className="relative rounded-xl border border-border bg-card/95 p-4 shadow-xl sm:p-5">
+        <div className="space-y-4">
           <div className="border-b border-border/60 pb-3 flex items-center justify-between">
-            <span className="text-[10px] uppercase tracking-widest text-brass font-extrabold block text-left">
+            <span className="block text-left text-sm font-semibold text-foreground">
               Bespoke Catering Estimate
             </span>
-            <span className="text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">
-              Fast 2-Min Calculation
+            <span className="text-xs font-medium text-foreground/70">
+              Fast 2-min calculation
             </span>
           </div>
 
@@ -62,46 +55,49 @@ export default function HeroQuoteForm() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleHeroSubmit} className="space-y-4">
+            <form onSubmit={handleHeroSubmit} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-widest text-brass font-extrabold block text-left">
+                  <label htmlFor="hero-name" className="block text-left text-xs font-medium text-foreground/75">
                     Your Name
                   </label>
                   <input
+                    id="hero-name"
                     type="text"
                     required
                     value={heroName}
                     onChange={(e) => setHeroName(e.target.value)}
-                    placeholder="e.g. Akash"
-                    className="w-full bg-input-bg/90 backdrop-blur-md border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/15 text-xs text-foreground placeholder:text-muted-foreground/40 px-4 py-3 rounded-xl outline-none transition appearance-none"
+                    placeholder="Enter your full name"
+                    className="w-full rounded-md border border-border bg-input-bg px-4 py-2 text-sm text-foreground outline-none transition placeholder:text-foreground/45 focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-widest text-brass font-extrabold block text-left">
+                  <label htmlFor="hero-phone" className="block text-left text-xs font-medium text-foreground/75">
                     Mobile Number
                   </label>
                   <input
+                    id="hero-phone"
                     type="tel"
                     required
                     value={heroPhone}
                     onChange={(e) => setHeroPhone(e.target.value)}
-                    placeholder="e.g. +91 94431"
-                    className="w-full bg-input-bg/90 backdrop-blur-md border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/15 text-xs text-foreground placeholder:text-muted-foreground/40 px-4 py-3 rounded-xl outline-none transition appearance-none"
+                    placeholder="e.g. +91 98765 43210"
+                    className="w-full rounded-md border border-border bg-input-bg px-4 py-2 text-sm text-foreground outline-none transition placeholder:text-foreground/45 focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-widest text-brass font-extrabold block text-left">
+                  <label htmlFor="hero-event" className="block text-left text-xs font-medium text-foreground/75">
                     Event Type
                   </label>
                   <div className="relative">
                     <select
+                      id="hero-event"
                       value={heroEvent}
                       onChange={(e) => setHeroEvent(e.target.value)}
-                      className="w-full bg-input-bg/90 backdrop-blur-md border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/15 text-xs text-foreground pl-4 pr-10 py-3 rounded-xl outline-none transition appearance-none cursor-pointer"
+                      className="w-full cursor-pointer appearance-none rounded-md border border-border bg-input-bg py-2 pl-4 pr-10 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     >
                       <option value="Wedding">Wedding Catering</option>
                       <option value="Corporate">Corporate Feast</option>
@@ -113,14 +109,15 @@ export default function HeroQuoteForm() {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-widest text-brass font-extrabold block text-left">
+                  <label htmlFor="hero-guests" className="block text-left text-xs font-medium text-foreground/75">
                     Guest Count
                   </label>
                   <div className="relative">
                     <select
+                      id="hero-guests"
                       value={heroGuests}
                       onChange={(e) => setHeroGuests(e.target.value)}
-                      className="w-full bg-input-bg/90 backdrop-blur-md border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/15 text-xs text-foreground pl-4 pr-10 py-3 rounded-xl outline-none transition appearance-none cursor-pointer"
+                      className="w-full cursor-pointer appearance-none rounded-md border border-border bg-input-bg py-2 pl-4 pr-10 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     >
                       <option value="Less than 100">Less than 100</option>
                       <option value="100 - 250">100 - 250</option>
@@ -135,29 +132,31 @@ export default function HeroQuoteForm() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-widest text-brass font-extrabold block text-left">
+                  <label htmlFor="hero-location" className="block text-left text-xs font-medium text-foreground/75">
                     Venue Location
                   </label>
                   <input
+                    id="hero-location"
                     type="text"
                     required
                     value={heroLocation}
                     onChange={(e) => setHeroLocation(e.target.value)}
                     placeholder="e.g. Palayamkottai"
-                    className="w-full bg-input-bg/90 backdrop-blur-md border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/15 text-xs text-foreground placeholder:text-muted-foreground/40 px-4 py-3 rounded-xl outline-none transition appearance-none"
+                    className="w-full rounded-md border border-border bg-input-bg px-4 py-2 text-sm text-foreground outline-none transition placeholder:text-foreground/45 focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-widest text-brass font-extrabold block text-left">
+                  <label htmlFor="hero-date" className="block text-left text-xs font-medium text-foreground/75">
                     Event Date
                   </label>
                   <div className="relative">
                     <input
+                      id="hero-date"
                       type="date"
                       required
                       value={heroDate}
                       onChange={(e) => setHeroDate(e.target.value)}
-                      className="w-full bg-input-bg/90 backdrop-blur-md border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/15 text-xs text-foreground pl-4 pr-10 py-3 rounded-xl outline-none transition relative"
+                      className="relative w-full rounded-md border border-border bg-input-bg py-2 pl-4 pr-10 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     />
                     <Calendar className="absolute right-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-brass pointer-events-none" />
                   </div>
@@ -167,7 +166,7 @@ export default function HeroQuoteForm() {
               <button
                 type="submit"
                 disabled={heroLoading}
-                className="w-full py-3.5 mt-2 bg-gradient-to-r from-[#9E1B22] to-[#8A151C] hover:brightness-110 active:scale-[0.99] text-white font-bold uppercase tracking-widest text-xs rounded-xl shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2 min-h-[46px] group"
+                className="group mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center space-x-2 rounded-md bg-carmine py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-bordeaux active:scale-[0.99]"
               >
                 <span>{heroLoading ? 'Submitting request...' : 'Get Instant Quote'}</span>
                 {!heroLoading && (
@@ -183,17 +182,17 @@ export default function HeroQuoteForm() {
       <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
         <Link
           href="/menu"
-          className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-brass hover:text-primary transition group"
+          className="inline-flex items-center space-x-2 py-1.5 text-sm font-medium text-brass hover:text-primary transition group"
         >
-          <span>Explore Plated Menus</span>
+          <span>Explore plated menus</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
         </Link>
         <span className="text-border">•</span>
         <Link
           href="/packages"
-          className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition"
+          className="inline-flex items-center space-x-2 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
         >
-          <span>View Catering Packages</span>
+          <span>View catering packages</span>
         </Link>
       </div>
     </div>

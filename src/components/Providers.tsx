@@ -1,15 +1,15 @@
 'use client';
 
 import React from 'react';
-import { AuthProvider } from '@/context/AuthContext';
 import { QuoteProvider } from '@/context/QuoteContext';
 
+/**
+ * Providers mounted on every public page.
+ *
+ * AuthProvider is intentionally NOT here — it fetches /api/auth/me on mount and
+ * is only consumed by the admin area, so it is mounted from the admin layout
+ * instead (see src/app/(admin)/admin/layout.tsx).
+ */
 export default function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <AuthProvider>
-      <QuoteProvider>
-        {children}
-      </QuoteProvider>
-    </AuthProvider>
-  );
+  return <QuoteProvider>{children}</QuoteProvider>;
 }

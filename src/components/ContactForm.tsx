@@ -61,7 +61,7 @@ export default function ContactForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] uppercase tracking-widest text-brass font-bold block">
+          <label className="text-xs font-medium text-foreground/75 block">
             Your Name
           </label>
           <input
@@ -69,13 +69,13 @@ export default function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Ramesh"
+            placeholder="Enter your full name"
             className="w-full bg-input-bg/90 border border-border/80 focus:border-carmine focus:ring-1 focus:ring-carmine text-xs text-foreground placeholder:text-muted-foreground/40 px-4 py-3 rounded-xl outline-none transition"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] uppercase tracking-widest text-brass font-bold block">
+          <label className="text-xs font-medium text-foreground/75 block">
             Email / Contact No.
           </label>
           <input
@@ -83,13 +83,13 @@ export default function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="e.g. ramesh@example.com / +91 94431"
+            placeholder="e.g. you@example.com / +91 98765 43210"
             className="w-full bg-input-bg/90 border border-border/80 focus:border-carmine focus:ring-1 focus:ring-carmine text-xs text-foreground placeholder:text-muted-foreground/40 px-4 py-3 rounded-xl outline-none transition"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] uppercase tracking-widest text-brass font-bold block">
+          <label className="text-xs font-medium text-foreground/75 block">
             Event Requirement & Message
           </label>
           <textarea
@@ -105,10 +105,10 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 bg-gradient-to-r from-[#B32E33] to-[#6E151A] hover:brightness-110 text-bone font-bold uppercase tracking-widest text-xs shadow-lg transition duration-300 cursor-pointer flex items-center justify-center space-x-2"
+          className="w-full py-3.5 bg-carmine hover:bg-bordeaux text-white font-medium text-sm transition duration-300 cursor-pointer flex items-center justify-center space-x-2 rounded-xl"
         >
-          <Send className="h-4 w-4 text-brass" />
-          <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
+          <Send className="h-4 w-4" />
+          <span>{loading ? 'Sending message...' : 'Send message'}</span>
         </button>
       </form>
     </div>

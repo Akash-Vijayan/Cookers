@@ -55,8 +55,8 @@ model Package {
 
 model Booking {
   id               String   @id @default(uuid())
-  userId           String
-  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           String?
+  user             User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   eventType        String   // Wedding, Corporate, Birthday, etc.
   date             String   // YYYY-MM-DD
   time             String   // HH:MM

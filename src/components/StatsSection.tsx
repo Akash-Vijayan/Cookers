@@ -54,11 +54,14 @@ function CounterItem({ label, target, suffix }: StatItemProps) {
   }, [target, isVisible]);
 
   return (
-    <div ref={itemRef} className="space-y-1 pt-4 lg:pt-0">
-      <h4 className="font-serif italic text-4xl sm:text-5xl text-brass font-light tracking-tight">
+    <div
+      ref={itemRef}
+      className="space-y-1 pt-4 lg:pt-0 transition-transform duration-300 hover:-translate-y-1"
+    >
+      <p className="font-serif italic text-4xl sm:text-5xl text-brass font-light tracking-tight">
         {count.toLocaleString()}{suffix}
-      </h4>
-      <p className="uppercase tracking-widest text-[9px] text-stats-label font-black">
+      </p>
+      <p className="text-xs font-medium tracking-wide text-stats-label">
         {label}
       </p>
     </div>

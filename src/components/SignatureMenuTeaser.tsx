@@ -139,13 +139,13 @@ export default function SignatureMenuTeaser() {
             <button
               key={pkg.id}
               onClick={() => setActiveTab(pkg.id)}
-              className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs font-bold transition-all duration-300 flex items-center space-x-2 border whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer ${
+              className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-sm font-medium transition-colors duration-200 flex items-center space-x-2 border whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer ${
                 isActive
-                  ? 'bg-carmine text-white border-carmine shadow-lg shadow-carmine/25 scale-[1.02] sm:scale-105'
-                  : 'bg-card/80 text-foreground/80 border-border hover:border-brass/50 hover:text-brass hover:bg-card'
+                  ? 'bg-carmine text-white border-carmine'
+                  : 'bg-card text-foreground/70 border-border hover:border-brass/50 hover:text-brass'
               }`}
             >
-              <Utensils className={`h-3.5 w-3.5 ${isActive ? 'text-brass' : 'text-muted-foreground'}`} />
+              <Utensils className={`h-3.5 w-3.5 ${isActive ? 'text-white/80' : 'text-muted-foreground'}`} />
               <span>{pkg.tabLabel}</span>
             </button>
           );
@@ -153,11 +153,8 @@ export default function SignatureMenuTeaser() {
       </div>
 
       {/* Main Content Showcase Card */}
-      <div className="bg-card border border-border/80 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden transition-all duration-500">
+      <div className="bg-card border border-border/80 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden transition-all duration-500">
         
-        {/* Subtle Background Glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brass/5 rounded-full blur-3xl pointer-events-none" />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Image & Quick Specs */}
@@ -167,31 +164,27 @@ export default function SignatureMenuTeaser() {
                 src={currentPkg.heroImage}
                 alt={currentPkg.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1023px) 100vw, 640px"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              
-              <div className="absolute top-4 left-4 bg-brass/90 backdrop-blur-md text-foreground text-[10px] uppercase font-extrabold tracking-widest px-3 py-1 rounded-full border border-white/20">
-                {currentPkg.popularFor}
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
                 <div>
-                  <p className="text-[10px] text-brass uppercase font-bold tracking-wider">Starts From</p>
-                  <p className="text-2xl font-serif font-bold">{currentPkg.startingPrice} <span className="text-xs font-normal font-sans opacity-80">/ Plate</span></p>
+                  <p className="text-[11px] font-medium text-white/80">Starts from</p>
+                  <p className="text-2xl font-serif font-bold">{currentPkg.startingPrice} <span className="text-xs font-normal font-sans opacity-80">/ plate</span></p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] text-brass uppercase font-bold tracking-wider">Capacity</p>
-                  <p className="text-xs font-bold">{currentPkg.servings}</p>
+                  <p className="text-[11px] font-medium text-white/80">Serves</p>
+                  <p className="text-xs font-semibold">{currentPkg.servings}</p>
                 </div>
               </div>
             </div>
 
             {/* Package Key Highlights Checklist */}
             <div className="bg-background/60 border border-border/60 rounded-2xl p-4 space-y-2.5">
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-brass flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5" /> Key Package Inclusions
+              <p className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-brass" /> What&apos;s included
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-foreground/85">
                 {currentPkg.highlights.map((h, i) => (
@@ -208,12 +201,16 @@ export default function SignatureMenuTeaser() {
           <div className="lg:col-span-7 space-y-6">
             
             <div className="space-y-2 border-b border-border/60 pb-5">
-              <span className="text-brass text-xs font-extrabold tracking-widest uppercase block">
-                {currentPkg.subtitle}
-              </span>
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">Popular for </span>
+                {currentPkg.popularFor.toLowerCase()}
+              </p>
               <h3 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">
                 {currentPkg.title}
               </h3>
+              <p className="text-sm text-brass font-medium">
+                {currentPkg.subtitle}
+              </p>
               <p className="text-xs sm:text-sm text-muted-foreground font-light leading-relaxed">
                 {currentPkg.tagline}
               </p>
@@ -221,8 +218,8 @@ export default function SignatureMenuTeaser() {
 
             {/* Featured Dishes List */}
             <div className="space-y-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-foreground/90 flex items-center gap-2">
-                <ChefHat className="h-4 w-4 text-brass" /> Featured Menu Items Highlight:
+              <p className="text-xs font-semibold text-foreground/90 flex items-center gap-2">
+                <ChefHat className="h-4 w-4 text-brass" /> Featured menu items
               </p>
               
               <div className="space-y-2.5">
@@ -237,7 +234,7 @@ export default function SignatureMenuTeaser() {
                           {dish.name}
                         </span>
                         {dish.tag && (
-                          <span className="text-[9px] font-extrabold uppercase tracking-wider bg-brass/15 text-brass border border-brass/30 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-medium text-brass-ink bg-brass/10 px-1.5 py-0.5 rounded">
                             {dish.tag}
                           </span>
                         )}
@@ -255,17 +252,17 @@ export default function SignatureMenuTeaser() {
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/packages"
-                className="px-6 py-3 bg-carmine hover:bg-carmine-hover text-white text-xs font-bold uppercase tracking-widest rounded-xl transition shadow-md hover:shadow-lg flex items-center space-x-2"
+                className="px-6 py-3 bg-carmine hover:bg-carmine-hover text-white text-sm font-medium rounded-xl transition flex items-center space-x-2"
               >
-                <span>View All Package Items</span>
+                <span>View all packages</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/booking"
-                className="px-6 py-3 bg-transparent hover:bg-brass/10 border border-brass/40 text-brass text-xs font-bold uppercase tracking-widest rounded-xl transition flex items-center space-x-2"
+                className="px-6 py-3 border border-border text-foreground/80 hover:border-brass/50 hover:text-brass text-sm font-medium rounded-xl transition flex items-center space-x-2"
               >
                 <Users className="h-4 w-4" />
-                <span>Customize This Menu</span>
+                <span>Customize this menu</span>
               </Link>
             </div>
 

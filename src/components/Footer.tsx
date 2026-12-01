@@ -8,8 +8,8 @@ import { SITE_NAME, SITE_TAGLINE, SOCIAL, CONTACT } from '@/lib/siteConfig';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#190506] text-bone/80 pt-16 pb-8 border-t border-border/45 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <footer className="border-t border-white/10 bg-cacao pt-14 pb-8 text-bone/80">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         
         {/* Brand & Tagline */}
         <div className="space-y-4">
@@ -27,7 +27,7 @@ export default function Footer() {
               {SITE_NAME}
             </span>
           </Link>
-          <p className="text-xs text-bone/70 leading-relaxed font-semibold">
+          <p className="max-w-xs text-sm leading-relaxed text-bone/70">
             {SITE_TAGLINE}
           </p>
           {/* Social Icons */}
@@ -36,7 +36,7 @@ export default function Footer() {
               href={SOCIAL.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 border border-brass/25 hover:border-brass text-brass hover:text-bone transition"
+              className="rounded-md border border-white/15 p-2.5 text-brass transition-all duration-200 hover:-translate-y-0.5 hover:border-brass hover:text-bone hover:shadow-md"
               aria-label="Facebook"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -47,7 +47,7 @@ export default function Footer() {
               href={SOCIAL.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 border border-brass/25 hover:border-brass text-brass hover:text-bone transition"
+              className="rounded-md border border-white/15 p-2.5 text-brass transition-all duration-200 hover:-translate-y-0.5 hover:border-brass hover:text-bone hover:shadow-md"
               aria-label="Instagram"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -60,7 +60,7 @@ export default function Footer() {
               href="https://www.youtube.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 border border-brass/25 hover:border-brass text-brass hover:text-bone transition"
+              className="rounded-md border border-white/15 p-2.5 text-brass transition-all duration-200 hover:-translate-y-0.5 hover:border-brass hover:text-bone hover:shadow-md"
               aria-label="YouTube"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -73,27 +73,27 @@ export default function Footer() {
 
         {/* Services Quick Links */}
         <div>
-          <h3 className="text-bone text-[10px] font-extrabold mb-6 tracking-widest uppercase border-l-2 border-brass pl-3">
+          <h3 className="mb-5 border-l-2 border-brass pl-3 text-xs font-semibold uppercase tracking-wide text-bone">
             Catering Offerings
           </h3>
-          <ul className="space-y-3.5 text-xs text-bone/80 font-semibold">
+          <ul className="space-y-1 text-sm font-medium text-bone/75">
             <li>
-              <Link href="/services/cooking" className="hover:text-brass transition-colors duration-200">
+              <Link href="/services/cooking" className="inline-block py-1.5 hover:text-brass transition duration-200 hover:translate-x-1">
                 Cooking Solutions
               </Link>
             </li>
             <li>
-              <Link href="/services/catering" className="hover:text-brass transition-colors duration-200">
+              <Link href="/services/catering" className="inline-block py-1.5 hover:text-brass transition duration-200 hover:translate-x-1">
                 Catering Services
               </Link>
             </li>
             <li>
-              <Link href="/services/stall" className="hover:text-brass transition-colors duration-200">
+              <Link href="/services/stall" className="inline-block py-1.5 hover:text-brass transition duration-200 hover:translate-x-1">
                 Live Food Stalls
               </Link>
             </li>
             <li>
-              <Link href="/services" className="hover:text-brass transition-colors duration-200">
+              <Link href="/services" className="inline-block py-1.5 hover:text-brass transition duration-200 hover:translate-x-1">
                 All Catering Specialties
               </Link>
             </li>
@@ -102,27 +102,27 @@ export default function Footer() {
 
         {/* Useful Links */}
         <div>
-          <h3 className="text-bone text-[10px] font-extrabold mb-6 tracking-widest uppercase border-l-2 border-brass pl-3">
+          <h3 className="mb-5 border-l-2 border-brass pl-3 text-xs font-semibold uppercase tracking-wide text-bone">
             Useful Links
           </h3>
-          <ul className="space-y-3.5 text-xs text-bone/80 font-semibold">
+          <ul className="space-y-1 text-sm font-medium text-bone/75">
             <li>
-              <Link href="/" className="hover:text-brass transition-colors duration-200">
+              <Link href="/" className="inline-block py-1.5 hover:text-brass transition-colors duration-200">
                 Home
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-brass transition-colors duration-200">
+              <Link href="/about" className="inline-block py-1.5 hover:text-brass transition-colors duration-200">
                 About Us
               </Link>
             </li>
             <li>
-              <Link href="/gallery" className="hover:text-brass transition-colors duration-200">
+              <Link href="/gallery" className="inline-block py-1.5 hover:text-brass transition-colors duration-200">
                 Event Gallery
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-brass transition-colors duration-200">
+              <Link href="/contact" className="inline-block py-1.5 hover:text-brass transition-colors duration-200">
                 Contact Us
               </Link>
             </li>
@@ -131,7 +131,7 @@ export default function Footer() {
 
         {/* Contact Info */}
         <div>
-          <h3 className="text-bone font-bold text-base mb-6 tracking-wide uppercase border-l-2 border-brass pl-3">
+          <h3 className="mb-5 border-l-2 border-brass pl-3 text-xs font-semibold uppercase tracking-wide text-bone">
             Contact Details
           </h3>
           <ul className="space-y-4 text-sm text-bone/80">
@@ -143,13 +143,13 @@ export default function Footer() {
             </li>
             <li className="flex items-center space-x-3">
               <Phone className="h-4 w-4 text-brass shrink-0" />
-              <a href={CONTACT.phoneHref} className="text-bone/75 hover:text-brass transition-colors">
+              <a href={CONTACT.phoneHref} className="inline-flex items-center py-1.5 text-bone/75 hover:text-brass transition-colors">
                 {CONTACT.phone}
               </a>
             </li>
             <li className="flex items-center space-x-3">
               <Mail className="h-4 w-4 text-brass shrink-0" />
-              <a href={CONTACT.emailHref} className="text-bone/75 hover:text-brass transition-colors">
+              <a href={CONTACT.emailHref} className="inline-flex items-center py-1.5 text-bone/75 hover:text-brass transition-colors">
                 {CONTACT.email}
               </a>
             </li>
@@ -165,11 +165,11 @@ export default function Footer() {
       <hr className="border-border/30 max-w-7xl mx-auto my-12" />
 
       {/* Copyright */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-xs text-bone/60 gap-4">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-sm text-bone/60 sm:px-6 md:flex-row md:items-center lg:px-8">
         <p>&copy; <CopyrightYear /> DD Cookers Catering. All rights reserved.</p>
         <div className="flex space-x-6">
-          <Link href="/contact" className="hover:text-bone">Inquire Now</Link>
-          <Link href="/about" className="hover:text-bone">Our Profile</Link>
+          <Link href="/contact" className="inline-block py-1.5 hover:text-bone">Inquire Now</Link>
+          <Link href="/about" className="inline-block py-1.5 hover:text-bone">Our Profile</Link>
         </div>
       </div>
     </footer>

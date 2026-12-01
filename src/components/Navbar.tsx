@@ -34,25 +34,25 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <header className="fixed inset-x-0 top-0 z-50">
       
       {/* 1. Slim Top Bar */}
-      <div className="hidden lg:block bg-card/60 backdrop-blur-md border-b border-border/30 text-foreground/75 py-2 text-xs transition-colors duration-300">
+      <div className="hidden lg:block border-b border-white/10 bg-cacao py-1.5 text-xs text-bone/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           {/* Left: Contact Info */}
           <div className="flex items-center space-x-6">
-            <a href="tel:+91 94431 56789" className="flex items-center space-x-2 hover:text-primary transition font-semibold">
+            <a href="tel:+918754257970" className="flex items-center space-x-2 font-semibold hover:text-white">
               <Phone className="h-3.5 w-3.5 text-primary" />
-              <span>+91 94431 56789</span>
+              <span>+91 87542 57970</span>
             </a>
-            <a href="mailto:info@ddcookers.com" className="flex items-center space-x-2 hover:text-primary transition font-semibold">
+            <a href="mailto:info@ddcookers.com" className="flex items-center space-x-2 font-semibold hover:text-white">
               <Mail className="h-3.5 w-3.5 text-primary" />
               <span>info@ddcookers.com</span>
             </a>
           </div>
           
           {/* Right: Location & Operating Hours */}
-          <div className="hidden md:flex items-center space-x-6 text-foreground/60 font-medium">
+          <div className="hidden md:flex items-center space-x-6 font-medium text-bone/65">
             <span className="flex items-center space-x-1.5">
               <MapPin className="h-3.5 w-3.5 text-primary/70" />
               <span>Kovalam, Agastheeswaram</span>
@@ -67,12 +67,12 @@ export default function Navbar() {
  
       {/* 2. Main Navigation Bar */}
       <div
-        className={`backdrop-blur-md border-b border-border/40 transition-all duration-300 ${
-          isScrolled ? 'bg-card/90 py-2 shadow-lg' : 'bg-card/40 py-3.5'
+          className={`border-b border-border/80 bg-card/95 backdrop-blur-md transition-all duration-200 ${
+          isScrolled ? 'py-1 shadow-md' : 'py-1.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-14">
             
             {/* Logo on Left */}
             <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3 group">
@@ -86,26 +86,27 @@ export default function Navbar() {
                   priority
                 />
               </div>
-              <span className="text-lg sm:text-xl md:text-2xl font-bold tracking-wider uppercase font-serif text-foreground group-hover:text-brass transition duration-300">
+                <span className="text-lg font-bold uppercase text-foreground transition-colors group-hover:text-brass sm:text-xl">
                 DD Cookers
               </span>
             </Link>
  
             {/* Navigation Links (Centered) */}
-            <nav className="hidden lg:flex space-x-6 items-center">
+            <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
               {navLinks.map((link) => (
                 <div key={link.name} className="relative group">
                   <Link
                     href={link.href}
-                    className={`text-[10px] uppercase tracking-widest font-extrabold transition-colors duration-200 relative py-1 ${
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                    className={`relative py-2 text-xs font-semibold transition-colors ${
                       isActive(link.href)
                         ? 'text-brass'
-                        : 'text-foreground/80 hover:text-brass'
+                        : 'text-foreground/80 hover:text-brass after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-carmine after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100'
                     }`}
                   >
                     {link.name}
                     {isActive(link.href) && (
-                      <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-brass" />
+                      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-carmine" />
                     )}
                   </Link>
                 </div>
@@ -113,27 +114,31 @@ export default function Navbar() {
             </nav>
  
             {/* CTA Button on Right */}
-            <div className="hidden lg:flex items-center">
+            <div className="hidden items-center gap-4 lg:flex">
               <button
                 onClick={openQuote}
-                className="px-6 py-2.5 border border-brass text-brass hover:bg-carmine hover:border-carmine hover:text-bone font-bold uppercase tracking-widest text-[9px] transition-all duration-300 cursor-pointer min-h-[44px] flex items-center justify-center"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-carmine px-4 text-sm font-semibold text-bone transition-all duration-200 hover:-translate-y-0.5 hover:bg-bordeaux hover:shadow-md active:translate-y-0"
               >
-                Inquire
+                <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                Request a quote
               </button>
             </div>
  
             {/* Mobile CTA + hamburger menu button */}
-            <div className="flex lg:hidden items-center space-x-2">
+            <div className="flex items-center gap-2 lg:hidden">
               <button
                 onClick={openQuote}
-                className="px-3 py-2 border border-brass text-brass hover:bg-carmine hover:border-carmine hover:text-bone font-bold uppercase tracking-widest text-[9px] transition-all duration-300 cursor-pointer min-h-[44px] flex items-center justify-center rounded-lg"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-carmine px-3 text-xs font-semibold text-bone transition-all duration-200 hover:-translate-y-0.5 hover:bg-bordeaux hover:shadow-md active:translate-y-0"
               >
-                Inquire
+                <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                <span className="hidden min-[360px]:inline">Quote</span>
               </button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2.5 border border-border rounded-lg hover:bg-foreground/5 text-foreground cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-foreground hover:bg-background"
                 aria-label="Toggle navigation menu"
+                aria-expanded={isOpen}
+                aria-controls="mobile-navigation"
               >
                 {isOpen ? <X className="h-5 w-5 text-brass" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -148,16 +153,17 @@ export default function Navbar() {
         <>
           <div
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 top-[60px] sm:top-[68px] bg-black/40 backdrop-blur-xs z-40 lg:hidden animate-fade-in"
+            className="fixed inset-0 top-[69px] lg:top-[98px] bg-black/40 backdrop-blur-xs z-40 lg:hidden animate-fade-in"
           />
-          <div className="lg:hidden bg-card border-b border-border shadow-2xl animate-fade-in absolute w-full left-0 z-45 transition-colors duration-300 rounded-b-2xl">
+          <div id="mobile-navigation" className="absolute left-0 z-45 w-full border-b border-border bg-card shadow-lg lg:hidden animate-fade-in">
             <div className="px-5 pt-3 pb-6 space-y-2">
               {navLinks.map((link) => (
                 <div key={link.name}>
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 text-xs uppercase tracking-wider font-bold rounded-xl min-h-[44px] transition-all ${
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                    className={`flex min-h-11 items-center justify-between rounded-md px-4 py-3 text-sm font-semibold transition-colors ${
                       isActive(link.href)
                         ? 'text-brass bg-brass/10 border-l-4 border-brass font-extrabold'
                         : 'hover:bg-foreground/5 text-foreground/80'
@@ -171,21 +177,21 @@ export default function Navbar() {
               <hr className="border-border/60 my-3" />
               <div className="space-y-2.5 pt-1">
                 <a
-                  href="tel:+91 94431 56789"
-                  className="flex items-center justify-center space-x-2 py-3 border border-border rounded-xl text-xs uppercase tracking-widest font-bold text-foreground hover:bg-foreground/5 min-h-[44px] transition-colors"
+                  href="tel:+918754257970"
+                  className="flex items-center justify-center space-x-2 py-3 border border-border rounded-xl text-sm font-medium text-foreground hover:bg-foreground/5 min-h-[44px] transition-colors"
                 >
                   <Phone className="h-4 w-4 text-brass" />
-                  <span>+91 94431 56789</span>
+                  <span>+91 87542 57970</span>
                 </a>
                 <button
                   onClick={() => {
                     setIsOpen(false);
                     openQuote();
                   }}
-                  className="w-full flex items-center justify-center space-x-2 px-4 py-3.5 bg-carmine text-white rounded-xl font-bold uppercase tracking-widest text-[10px] cursor-pointer min-h-[44px] hover:brightness-105 shadow-md shadow-carmine/20 transition-all"
+                  className="w-full flex items-center justify-center space-x-2 px-4 py-3.5 bg-carmine text-white rounded-xl font-medium text-sm cursor-pointer min-h-[44px] hover:brightness-105 transition-all"
                 >
                   <MessageSquare className="h-4 w-4" />
-                  <span>Request Instant Quote</span>
+                  <span>Request instant quote</span>
                 </button>
               </div>
             </div>

@@ -2,6 +2,24 @@
 
 DD Cookers is a premier full-stack catering and event hospitality web platform built for exceptional speed, pristine luxury aesthetics, and seamless lead generation in Tirunelveli and Tamil Nadu.
 
+## Project Structure
+
+```text
+src/
+	app/
+		(site)/       Customer-facing pages and their shared navigation layout
+		(admin)/      Admin dashboard routes under /admin
+		api/          Shared API endpoints
+		layout.tsx    Root document, metadata, fonts, global CSS, and providers
+	components/     Shared interface components
+	context/        Authentication and quote state
+	lib/            Database and authentication utilities
+prisma/           Database schema and seed data
+public/           Static assets
+```
+
+The `(site)` and `(admin)` folders are Next.js route groups, so they organize layouts without changing existing URLs. API routes remain shared under `/api`.
+
 ---
 
 ## 🚀 Performance Architecture & Image Optimization
@@ -69,7 +87,7 @@ An administrative operations suite for the catering management team. Features li
 
 ## 🛠️ Technology Stack
 - **Framework**: Next.js 16.3 (Turbopack, App Router, React 19)
-- **Styling**: Tailwind CSS (Custom Luxury Ivory, Crimson `#A61C24` & Brass `#B58446` Palette)
+- **Styling**: Tailwind CSS (Warm Ivory, Crimson `#9D2932` & Brass `#8A642E` Palette)
 - **Database & ORM**: SQLite / PostgreSQL with Prisma ORM
 - **Icons**: Lucide React (Optimized tree-shaking imports)
 - **Fonts**: Google Fonts (`Geist` Sans & `Fraunces` Luxury Serif with `display: swap`)

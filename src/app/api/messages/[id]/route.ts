@@ -1,14 +1,12 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { cookies } from 'next/headers';
-import { verifyJWT } from '@/lib/jwt';
+import { isAdmin, readJsonBody, badRequest, unauthorized } from '@/lib/apiGuard';
 
-async function isAdmin() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('token')?.value;
-  if (!token) return false;
-  const payload = await verifyJWT(token);
-  return payload?.role === 'ADMIN';
+// Same shapes the admin dashboard filters on (MessagesAdminClient).
+const ALLOWED_STATUS = ['UNREAD', 'RESOLVED'];
+
+interface StatusBody {
+  status?: unknown;
 }
 
 export async function PATCH(
@@ -16,28 +14,34 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const authorized = await isAdmin();
-    if (!authorized) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    if (!(await isAdmin())) return unauthorized();
 
     const { id } = await params;
-    const { status } = await req.json();
+    const parsed = await readJsonBody<StatusBody>(req, 1024);
+    if (parsed.response) return parsed.response;
 
-    if (!status) {
-      return NextResponse.json({ error: 'Missing status payload' }, { status: 400 });
+    const status =
+      typeof parsed.body?.status === 'string' ? parsed.body.status.toUpperCase() : '';
+    if (!ALLOWED_STATUS.includes(status)) {
+      return badRequest('Invalid message status.');
     }
 
-    const updatedMessage = await prisma.contactMessage.update({
-      where: { id },
-      data: { status: status.toUpperCase() },
-    });
-
-    return NextResponse.json({
-      success: true,
-      message: `Message status updated to ${status}.`,
-      contactMessage: updatedMessage,
-    });
+    try {
+      const updatedMessage = await prisma.contactMessage.update({
+        where: { id },
+        data: { status },
+      });
+      return NextResponse.json({
+        success: true,
+        message: `Message status updated to ${status}.`,
+        contactMessage: updatedMessage,
+      });
+    } catch (error) {
+      if ((error as { code?: string })?.code === 'P2025') {
+        return NextResponse.json({ error: 'Message not found.' }, { status: 404 });
+      }
+      throw error;
+    }
   } catch (error) {
     console.error('Update Message API Error:', error);
     return NextResponse.json({ error: 'Failed to update message status.' }, { status: 500 });
@@ -45,20 +49,24 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  req: Request,
+  _req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const authorized = await isAdmin();
-    if (!authorized) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    if (!(await isAdmin())) return unauthorized();
 
     const { id } = await params;
 
-    await prisma.contactMessage.delete({
-      where: { id },
-    });
+    try {
+      await prisma.contactMessage.delete({
+        where: { id },
+      });
+    } catch (error) {
+      if ((error as { code?: string })?.code === 'P2025') {
+        return NextResponse.json({ error: 'Message not found.' }, { status: 404 });
+      }
+      throw error;
+    }
 
     return NextResponse.json({
       success: true,
