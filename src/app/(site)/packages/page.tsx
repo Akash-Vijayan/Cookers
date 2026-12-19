@@ -4,14 +4,17 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { prisma } from '@/lib/db';
 import { Check, Users } from 'lucide-react';
 import PageIntro from '@/components/PageIntro';
+import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
+import FaqSection from '@/components/FaqSection';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Catering Packages & Per-Plate Pricing | DD Cookers Tirunelveli",
-  description: "Browse DD Cookers Silver, Gold, and Platinum catering packages. All-inclusive per-plate pricing for weddings, house warmings, and corporate feasts.",
-  alternates: {
-    canonical: "https://ddcookers.com/packages",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Catering Packages & Per-Plate Prices',
+  description:
+    'Browse DD Cookers Silver, Gold, and Platinum catering packages with per-plate prices for weddings and feasts. Call or WhatsApp 918754257970.',
+  path: '/packages',
+});
 
 async function getPackages() {
   'use cache';
@@ -27,6 +30,29 @@ async function getPackages() {
   }
 }
 
+const PACKAGE_FAQS = [
+  {
+    question: 'What does DD Cookers charge per plate?',
+    answer:
+      'Our packages cost ₹499 per plate for Silver, ₹999 for Gold, and ₹1799 for Platinum. Traditional catering starts at ₹350 per plate. The final price depends on your menu, guest count, and live counters.',
+  },
+  {
+    question: 'Which package suits my event?',
+    answer:
+      'Silver fits small parties up to 50 guests, Gold suits company events and mid-sized weddings up to 150 guests, and Platinum is made for large weddings and grand celebrations up to 300 guests.',
+  },
+  {
+    question: 'Can I change the menu inside a package?',
+    answer:
+      'Yes. Our chefs can change dishes, add live counters, or build a fully custom package around your guest list, diet needs, and budget.',
+  },
+  {
+    question: 'How do I book a package?',
+    answer:
+      'Pick a package and book online, or call or WhatsApp 918754257970. Our team confirms your date and menu within 24 hours.',
+  },
+];
+
 export default async function PackagesPage() {
   const packagesList = await getPackages();
 
@@ -34,31 +60,31 @@ export default async function PackagesPage() {
     {
       id: 'silver',
       name: 'Silver Package',
-      description: 'Ideal for intimate gatherings, small birthdays, or cozy family get-togethers.',
+      description: 'Great for small get-togethers, birthdays, or cozy family parties.',
       price: 499,
       guestCapacity: 50,
       menuHighlights: '2 Starters, 3 Main Courses, 1 Dessert, 1 Beverage',
-      servicesIncluded: 'Buffet Table Setup, Basic Ceramic Crockery, 2 Servers, Trash Management',
+      servicesIncluded: 'Buffet Table Setup, Basic Ceramic Crockery, 2 Servers, Trash Cleaning',
       isFeatured: false,
     },
     {
       id: 'gold',
       name: 'Gold Package',
-      description: 'Our most popular choice. Great for corporate events, grand birthdays, and mid-sized weddings.',
+      description: 'Our most popular choice. Great for company events, grand birthdays, and mid-sized weddings.',
       price: 999,
       guestCapacity: 150,
       menuHighlights: '4 Starters, 5 Main Courses, 2 Desserts, 2 Beverages, 1 Live Counter',
-      servicesIncluded: 'Premium Buffet Decoration, Fine Ceramic Crockery, 4 Servers, Live Station Chef, Waste Disposal',
+      servicesIncluded: 'Quality Buffet Decoration, Fine Ceramic Crockery, 4 Servers, Live Station Chef, Waste Removal',
       isFeatured: true,
     },
     {
       id: 'platinum',
       name: 'Platinum Package',
-      description: 'A lavish, luxury menu tailored for large weddings, elite corporate galas, and grand celebrations.',
+      description: 'A big, rich menu made for large weddings, company events, and grand celebrations.',
       price: 1799,
       guestCapacity: 300,
       menuHighlights: '6 Starters, 7 Main Courses, 3 Desserts, 3 Beverages, 2 Live Counters, Custom Salad Bar',
-      servicesIncluded: 'Luxury Floral Buffet Setup, Fine-Bone China & Premium Cutlery, 8 Servers, Event Supervisor, Live Chefs',
+      servicesIncluded: 'Grand Floral Buffet Setup, Fine-Bone China & Quality Cutlery, 8 Servers, Event Supervisor, Live Chefs',
       isFeatured: false,
     },
   ];
@@ -67,12 +93,29 @@ export default async function PackagesPage() {
 
   return (
     <div className="bg-background min-h-screen text-foreground pb-16">
+      <BreadcrumbsJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Packages', path: '/packages' },
+        ]}
+      />
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/packages')}#faq`,
+          mainEntity: PACKAGE_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
+      />
       
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Packages' }]}
         eyebrow="Pricing plans"
-        title={<>Catering <span className="font-serif font-normal italic text-brass">packages</span></>}
-        description="Choose a plan that fits your guest capacity and menu preferences, or request a custom event quote."
+        title={<>Wedding catering <span className="font-serif font-normal italic text-brass">packages & per-plate prices</span></>}
+        description="Choose a plan that fits your guest count and menu likes, or ask for a custom event quote."
       />
 
       <div className="mx-auto mt-12 max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8">
@@ -109,13 +152,13 @@ export default async function PackagesPage() {
                   </p>
                   <p className="text-xs text-foreground/70 mt-1 flex items-center space-x-1">
                     <Users className="h-3.5 w-3.5 shrink-0" />
-                    <span>Optimized for up to {pkg.guestCapacity} guests</span>
+                    <span>Great for up to {pkg.guestCapacity} guests</span>
                   </p>
                 </div>
 
                 {/* Highlights */}
                 <div className="space-y-4">
-                  <h3 className="font-bold text-xs uppercase text-foreground/70 tracking-wider">Menu Inclusions</h3>
+                  <h3 className="font-bold text-xs uppercase text-foreground/70 tracking-wider">What&apos;s in the Menu</h3>
                   <ul className="space-y-2.5 text-sm">
                     {pkg.menuHighlights.split(',').map((highlight) => (
                       <li key={highlight} className="flex items-start space-x-2.5">
@@ -128,7 +171,7 @@ export default async function PackagesPage() {
 
                 {/* Services Inclusions */}
                 <div className="space-y-4 pt-4 border-t border-border/60">
-                  <h3 className="font-bold text-xs uppercase text-foreground/70 tracking-wider">Services Inclusions</h3>
+                  <h3 className="font-bold text-xs uppercase text-foreground/70 tracking-wider">What&apos;s Included</h3>
                   <ul className="space-y-2.5 text-sm">
                     {pkg.servicesIncluded.split(',').map((svc) => (
                       <li key={svc} className="flex items-start space-x-2.5">
@@ -164,18 +207,26 @@ export default async function PackagesPage() {
             </span>
             <h3 className="text-3xl font-extrabold tracking-tight text-foreground">Custom Event Packages</h3>
             <p className="text-foreground/75 text-sm md:text-base leading-relaxed">
-              We cater events of all shapes and sizes. If our standard packages don&apos;t match your menu ideas, guest count, or budget, our master chefs can draft custom recipes and custom pricing just for you.
+              We cater events of all sizes. If our standard packages don&apos;t match your menu ideas, guest count, or budget, our master chefs can make custom recipes and custom prices just for you.
             </p>
             <div className="pt-4">
               <Link
                 href="/booking"
                 className="inline-flex items-center space-x-2 px-6 py-3 bg-carmine hover:bg-carmine/90 text-bone font-bold rounded-xl shadow-md transition-all"
               >
-                <span>Draft Custom Plan</span>
+                <span>Get a Custom Plan</span>
               </Link>
             </div>
           </div>
         </div>
+
+        {/* Visible FAQ — same PACKAGE_FAQS array feeds the FAQPage JSON-LD above */}
+        <FaqSection
+          faqs={PACKAGE_FAQS}
+          heading="Package questions"
+          intro="Answers about prices, menu changes, and booking your date."
+          id="packages-faq-heading"
+        />
 
       </div>
     </div>

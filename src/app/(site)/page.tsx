@@ -16,30 +16,20 @@ import GalleryLightbox from '@/components/GalleryLightbox';
 import SignatureMenuTeaser from '@/components/SignatureMenuTeaser';
 import StatsSection from '@/components/StatsSection';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL } from '@/lib/seo';
+import { SITE_NAME, SITE_URL, pageMeta } from '@/lib/seo';
+
+const HOME_TITLE = 'Wedding Caterers in Tirunelveli';
 
 export const metadata: Metadata = {
-  title: "Best Catering Service & Wedding Caterer in Tirunelveli",
-  description: "DD Cookers provides premium traditional catering services in Tirunelveli since 2008. Specializing in weddings, corporate galas, house warmings, and grand banquets.",
-  alternates: {
-    canonical: "https://ddcookers.com/",
-  },
-  openGraph: {
-    title: "DD Cookers | Best Catering Service & Wedding Caterer in Tirunelveli",
-    description: "Premium food, authentic spice blends, and 50+ professional servers since 2008.",
-    url: "https://ddcookers.com/",
-    siteName: "DD Cookers",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
-        width: 1200,
-        height: 630,
-        alt: "DD Cookers Banquet Feast",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
+  ...pageMeta({
+    title: HOME_TITLE,
+    description:
+      'DD Cookers offers traditional catering in Tirunelveli since 2008. Weddings, company events, and family feasts. Call or WhatsApp 918754257970.',
+    path: '/',
+  }),
+  // Absolute title bypasses the "%s | DD Cookers" template so the brand
+  // is never appended twice on the home page.
+  title: { absolute: `${HOME_TITLE} | DD Cookers` },
 };
 
 export default function HomePage() {
@@ -47,31 +37,31 @@ export default function HomePage() {
     {
       name: "Senthil Nathan",
       rating: 5,
-      text: "The catering for our wedding was spectacular! All our guests loved the traditional taste, especially the live dessert stations. Highly recommended!",
+      text: "The catering for our wedding was wonderful! All our guests loved the traditional taste, especially the live dessert stations. Highly recommended!",
       date: "August 2026"
     },
     {
       name: "Priya Rajan",
       rating: 5,
-      text: "Professional corporate event setup. Punctual service, hygienic containers, and excellent menu customisation options. Will hire again.",
+      text: "Professional company event setup. On-time service, clean containers, and good menu change options. Will hire again.",
       date: "July 2026"
     },
     {
       name: "Murugan Subramanian",
       rating: 5,
-      text: "We ordered the House Warming buffet package. Superb flavor, generous portions, and clean setup. Outstanding hospitality!",
+      text: "We ordered the House Warming buffet package. Great taste, big portions, and a clean setup. Wonderful service!",
       date: "June 2026"
     },
     {
       name: "Kavitha Ramesh",
       rating: 4,
-      text: "Skilled cooking crew and amazing setup. The chat and live counters kept the kids entertained. Value for money is top-tier.",
+      text: "Skilled cooking team and amazing setup. The chat and live counters kept the kids entertained. Worth every rupee.",
       date: "May 2026"
     },
     {
       name: "Arun Kumar",
       rating: 5,
-      text: "Masterful flavors and beautiful presentation. Their team took care of everything from banquet setups to waste management. 10/10 service.",
+      text: "Great tastes and beautiful presentation. Their team took care of everything, from buffet setup to cleaning. 10/10 service.",
       date: "April 2026"
     }
   ];
@@ -87,7 +77,7 @@ export default function HomePage() {
     },
     {
       url: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
-      caption: "Handcrafted Artisan Dessert Counters"
+      caption: "Freshly Made Dessert Counters"
     },
     {
       url: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
@@ -175,18 +165,18 @@ export default function HomePage() {
                 <div className="inline-flex items-center space-x-2 px-3.5 py-1 border border-brass/40 rounded-full">
                   <span className="h-1.5 w-1.5 rounded-full bg-brass" />
                   <span className="text-[11px] sm:text-xs font-medium tracking-wide text-brass">
-                    Premier caterer in Tirunelveli since 2008
+                    Trusted caterer in Tirunelveli since 2008
                   </span>
                 </div>
 
-                {/* Bold Serif Headline */}
+                {/* Bold Serif Headline — the H1 carries the main keyword */}
                 <h1 className="max-w-[19ch] text-balance font-serif text-4xl font-normal leading-[1.14] text-foreground sm:text-5xl lg:text-6xl">
-                  Serving <span className="italic font-normal text-brass underline decoration-brass/30 underline-offset-8">Smiles</span> & Unforgettable Feasts For Your Special Days.
+                  Great Cooking That Makes Your Special Days <span className="italic font-normal text-brass underline decoration-brass/30 underline-offset-8">Unforgettable</span>.
                 </h1>
 
-                {/* Supporting Paragraph */}
+                {/* Supporting Subtext */}
                 <p className="text-base font-light leading-[1.6] text-foreground/75 sm:text-lg lg:text-xl">
-                  Bringing authentic South Indian flavors, joyful hospitality, and traditional warmth to your weddings, corporate galas, and family celebrations across Tirunelveli.
+                  Traditional South Indian recipes, freshly cooked and served with a smile. DD Cookers handles your cooking, catering, and stalls so you can enjoy the celebration.
                 </p>
               </div>
 
@@ -208,8 +198,14 @@ export default function HomePage() {
       <section className="relative bg-stats-bg/45 py-16 text-center sm:py-20">
         <div className="max-w-5xl mx-auto px-4">
           <span className="text-brass text-xs font-semibold tracking-wide uppercase block mb-4">Our Core Promise</span>
-          <p lang="ta" className="font-tamil-script text-2xl font-medium leading-[1.55] text-foreground sm:text-3xl md:text-4xl">
-            &quot;சுவையும் தரமும் எங்கள் அடையாளம்!&quot;
+          {/* Tamil quote: only the Tamil glyphs carry the Noto font — the
+              ASCII quotes/spaces/exclamation stay in Fraunces so the browser
+              never fetches Noto's 37KB latin subset for 5 characters. */}
+          <p lang="ta" className="font-serif text-2xl font-medium leading-[1.55] text-foreground sm:text-3xl md:text-4xl">
+            &quot;<span className="font-tamil-script">சுவையும்</span>{' '}
+            <span className="font-tamil-script">தரமும்</span>{' '}
+            <span className="font-tamil-script">எங்கள்</span>{' '}
+            <span className="font-tamil-script">அடையாளம்</span>!&quot;
           </p>
           <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-brass to-transparent mx-auto mt-7" />
         </div>
@@ -220,13 +216,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <span className="text-brass text-xs font-semibold tracking-wide uppercase block">
-              Curated Menu Packages
+              Our Menu Packages
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">
-              Explore Our <span className="italic text-brass font-normal">Signature Feasts</span>
+              Explore Our <span className="italic text-brass font-normal">Popular Feasts</span>
             </h2>
             <p className="text-foreground/75 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-light">
-              From authentic wedding banana leaf dining to high-end corporate buffets, explore curated menus tailored to perfection.
+              From traditional wedding banana leaf meals to big company buffets, pick a menu that fits your event.
             </p>
           </div>
 
@@ -242,10 +238,10 @@ export default function HomePage() {
             Our Specialties
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground pt-2">
-            Specialized <span className="font-serif italic text-brass">Catering</span> Solutions
+            Reliable <span className="font-serif italic text-brass">Catering</span> Services
           </h2>
           <p className="text-foreground/75 text-sm leading-relaxed max-w-lg mx-auto">
-            Choose the perfect service style for your upcoming celebration. We maintain rigorous standards for every plate size.
+            Pick the service style that fits your celebration. We keep the same high standards for every meal.
           </p>
         </div>
 
@@ -262,10 +258,10 @@ export default function HomePage() {
               </div>
               <span className="text-xs font-medium text-muted-foreground block">Cooking service</span>
               <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
-                Pure Culinary Cooking
+                Pure Traditional Cooking
               </h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
-                Provide your raw materials and grocery list. Our master chefs prepare authentic, mouth-watering feasts at your location or in our central kitchen.
+                You give us the ingredients and grocery list. Our expert cooks make tasty, traditional feasts at your place or in our central kitchen.
               </p>
             </div>
             <div className="pt-6 border-t border-border/40 mt-6 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform relative z-10">
@@ -287,10 +283,10 @@ export default function HomePage() {
               </div>
               <span className="text-xs font-medium text-muted-foreground block">Catering service</span>
               <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
-                Full-Service Catering
+                Complete Catering Service
               </h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
-                End-to-end event dining. Includes food preparation, transport, uniformed servers, luxury buffet counters, banana leaf setups, and waste management.
+                Complete food service for your event: cooking, transport, uniformed servers, buffet counters, banana leaf setup, and cleaning.
               </p>
             </div>
             <div className="pt-6 border-t border-border/40 mt-6 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform relative z-10">
@@ -313,7 +309,7 @@ export default function HomePage() {
                 Live Food Stalls
               </h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
-                Interactive live cooking stalls and street food counters. Engage guests with hot sizzlers, chaat counters, and custom live preparation stations.
+                Fun live cooking stalls and street food counters. Your guests watch hot sizzlers, chaat, and more being made fresh in front of them.
               </p>
             </div>
             <div className="pt-6 border-t border-border/40 mt-6 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform relative z-10">
@@ -330,13 +326,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <span className="text-brass text-xs font-semibold tracking-wide uppercase block">
-              Seamless Event Workflow
+              Easy Event Process
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">
-              Our 4-Step <span className="italic text-brass font-normal">Culinary Experience</span>
+              Our 4 Simple <span className="italic text-brass font-normal">Steps</span>
             </h2>
             <p className="text-foreground/75 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto font-light">
-              How we transform your event vision into a memorable feast from initial consultation to final table cleanup.
+              How we turn your event plan into a great feast, from the first call to the final cleanup.
             </p>
           </div>
 
@@ -351,7 +347,7 @@ export default function HomePage() {
                 Consultation & Tasting
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                We align on your guest headcount, preferences, and dietary requirements. Enjoy a complimentary menu tasting session.
+                We plan your guest count, food choices, and diet needs. Enjoy a free menu tasting session.
               </p>
             </div>
 
@@ -364,7 +360,7 @@ export default function HomePage() {
                 Ingredients & Sourcing
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                We procure 100% fresh, premium spices, cold-pressed oils, and farm vegetables strictly on event morning for maximum flavor.
+                We buy 100% fresh spices, oils, and farm vegetables on the morning of your event for the best taste.
               </p>
             </div>
 
@@ -377,7 +373,7 @@ export default function HomePage() {
                 Master Chefs & Setup
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Our kitchen crew arrives early at your venue to set up luxury chafing counters, banana leaf dining tables, or live counters.
+                Our team reaches your venue early to set up food counters, banana leaf tables, or live stalls.
               </p>
             </div>
 
@@ -387,10 +383,10 @@ export default function HomePage() {
                 04
               </div>
               <h3 className="font-bold text-lg text-foreground group-hover:text-brass transition">
-                Flawless Service & Cleaning
+                Great Service & Clean-Up
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Our 50+ uniformed staff handle table serving, guest warmth, refills, and complete eco-friendly waste management post-event.
+                Our 50+ uniformed staff serve at the tables, help your guests, refill dishes, and clean up everything after the event.
               </p>
             </div>
 
@@ -407,7 +403,7 @@ export default function HomePage() {
             <div className="relative aspect-[4/3] bg-card rounded-3xl overflow-hidden shadow-xl border border-border">
               <Image
                 src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
-                alt="Gourmet Catering Food"
+                alt="Tasty Catering Food"
                 fill
                 sizes="(max-width: 1023px) 100vw, 640px"
                 className="object-cover hover:scale-102 transition duration-500"
@@ -421,13 +417,13 @@ export default function HomePage() {
 
           <div className="space-y-8">
             <span className="text-brass text-xs font-semibold tracking-wide uppercase block border-b border-border pb-2 w-fit">
-              Our Scale & Capability
+              Our Kitchen & Team
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight font-serif">
-              Fully Equipped for <span className="italic text-brass">Grand Occasions</span>
+              Fully Equipped for <span className="italic text-brass">Grand Events</span>
             </h2>
             <p className="text-foreground/80 leading-relaxed text-sm font-light">
-              Our central kitchen spans over 2000+ sq. ft., optimized for mass cooking with industrial hygiene controls. We have a daily preparation capacity of 5000+ meals, backed by a dedicated team of 50+ professional servers and 8+ master culinary chefs.
+              Our central kitchen is over 2000 sq. ft., built for large-scale cooking with strict hygiene standards. We can make 5000+ meals every day, with 50+ trained servers and 8+ expert chefs.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-bold text-foreground/85">
               <div className="flex items-center space-x-2">
@@ -440,11 +436,11 @@ export default function HomePage() {
               </div>
               <div className="flex items-center space-x-2">
                 <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>Efficient Delivery & Logistics</span>
+                <span>On-Time Delivery & Transport</span>
               </div>
               <div className="flex items-center space-x-2">
                 <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>Scalable Event Inclusions</span>
+                <span>Flexible Event Options</span>
               </div>
               <div className="flex items-center space-x-2">
                 <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
@@ -452,7 +448,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center space-x-2">
                 <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>ISO Quality Assurance Certified</span>
+                <span>ISO Certified Quality</span>
               </div>
             </div>
           </div>
@@ -464,8 +460,8 @@ export default function HomePage() {
       <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
           <div className="space-y-3">
-            <span className="text-brass text-xs font-semibold tracking-wide uppercase block">Visual Portfolio</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">Moments from <span className="italic text-brass">Our Feasts</span></h2>
+            <span className="text-brass text-xs font-semibold tracking-wide uppercase block">Photo Gallery</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">Moments from <span className="italic text-brass">Our Events</span></h2>
           </div>
           <Link
             href="/gallery"
@@ -490,10 +486,10 @@ export default function HomePage() {
                 Why Choose Us
               </span>
               <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground pt-2 font-serif">
-                Signature <span className="italic font-normal text-brass">Standards</span>
+                Our <span className="italic font-normal text-brass">Standards</span>
               </h2>
               <p className="text-foreground/75 text-sm leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-                We focus on food quality, infrastructure, and presentation details to elevate your celebrations.
+                We focus on food quality, clean kitchens, and neat presentation to make your celebrations better.
               </p>
             </div>
 
@@ -505,7 +501,7 @@ export default function HomePage() {
                 <div className="space-y-1">
                   <h3 className="font-semibold text-lg text-foreground">Authentic Taste</h3>
                   <p className="text-xs text-foreground/70 leading-relaxed font-light">
-                    Traditional cooking procedures and custom spice blends managed by our seasoned kitchen team to ensure home-cooked authentic flavor.
+                    Traditional cooking methods and special spice mixes from our experienced kitchen team give you a real home-style taste.
                   </p>
                 </div>
               </div>
@@ -515,9 +511,9 @@ export default function HomePage() {
                   <MapPin className="h-6 w-6 text-carmine" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="font-semibold text-lg text-foreground">Solid Infrastructure</h3>
+                  <h3 className="font-semibold text-lg text-foreground">Big Central Kitchen</h3>
                   <p className="text-xs text-foreground/70 leading-relaxed font-light">
-                    A massive 2000+ sq. ft. central kitchen setup, high-grade transportation fleets, and professional insulation to deliver hot meals.
+                    A big 2000+ sq. ft. central kitchen, good transport vehicles, and hot-box carriers that deliver meals hot.
                   </p>
                 </div>
               </div>
@@ -527,9 +523,9 @@ export default function HomePage() {
                   <ChefHat className="h-6 w-6 text-carmine" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="font-semibold text-lg text-foreground">Skilled Chefs Team</h3>
+                  <h3 className="font-semibold text-lg text-foreground">Experienced Chefs</h3>
                   <p className="text-xs text-foreground/70 leading-relaxed font-light">
-                    Our kitchen board includes experienced chefs specializing in multi-cuisine banquets, traditional gravies, and live snack setups.
+                    Our team has experienced chefs who specialise in all kinds of banquets, traditional gravies, and live snack counters.
                   </p>
                 </div>
               </div>
@@ -541,7 +537,7 @@ export default function HomePage() {
             <div className="relative w-full max-w-sm aspect-square rounded-full overflow-hidden border border-brass/35 ring-8 ring-brass/20 shadow-2xl bg-card flex items-center justify-center">
               <Image
                 src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80"
-                alt="Gourmet Curry Platter"
+                alt="Delicious Curry Platter"
                 fill
                 /* Container is max-w-sm (384px) at every breakpoint. */
                 sizes="384px"

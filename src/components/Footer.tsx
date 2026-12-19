@@ -74,12 +74,12 @@ export default function Footer() {
         {/* Services Quick Links */}
         <div>
           <h3 className="mb-5 border-l-2 border-brass pl-3 text-xs font-semibold uppercase tracking-wide text-bone">
-            Catering Offerings
+            Our Catering Services
           </h3>
           <ul className="space-y-1 text-sm font-medium text-bone/75">
             <li>
               <Link href="/services/cooking" className="inline-block py-1.5 hover:text-brass transition duration-200 hover:translate-x-1">
-                Cooking Solutions
+                Traditional Cooking
               </Link>
             </li>
             <li>
@@ -94,7 +94,7 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/services" className="inline-block py-1.5 hover:text-brass transition duration-200 hover:translate-x-1">
-                All Catering Specialties
+                All Catering Services
               </Link>
             </li>
           </ul>
@@ -167,7 +167,8 @@ export default function Footer() {
       {/* Copyright */}
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-sm text-bone/60 sm:px-6 md:flex-row md:items-center lg:px-8">
         <p>&copy; <CopyrightYear /> DD Cookers Catering. All rights reserved.</p>
-        <div className="flex space-x-6">
+        {/* pr keeps these links clear of the floating chat/call buttons */}
+        <div className="flex space-x-6 pr-14 md:pr-20">
           <Link href="/contact" className="inline-block py-1.5 hover:text-bone">Inquire Now</Link>
           <Link href="/about" className="inline-block py-1.5 hover:text-bone">Our Profile</Link>
         </div>

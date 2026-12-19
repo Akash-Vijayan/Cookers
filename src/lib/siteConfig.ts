@@ -7,7 +7,7 @@ export const ADMIN_UI_ENABLED = false;
 
 export const SITE_NAME = 'DD Cookers';
 export const SITE_TAGLINE =
-  'Crafting premium catering experiences and live cooking theater for weddings, corporate events, and private family dinners in Tirunelveli.';
+  'Good catering and live cooking counters for weddings, company events, and family dinners in Tirunelveli.';
 
 export const SOCIAL = {
   // TODO: replace with your real Instagram username

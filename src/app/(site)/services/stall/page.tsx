@@ -5,30 +5,32 @@ import type { Metadata } from 'next';
 import { Check, Phone } from 'lucide-react';
 import InquireServiceButton from '@/components/InquireServiceButton';
 import ServiceJsonLd from '@/components/ServiceJsonLd';
+import FaqSection from '@/components/FaqSection';
+import AreasWeServe from '@/components/AreasWeServe';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Interactive Live Food Stalls | DD Cookers Tirunelveli",
-  description: "Live food stalls and interactive cooking counters in Tirunelveli. Dosa, chaat, live barbecue, popcorn, cotton candy, and dessert bars for events.",
-  alternates: {
-    canonical: "https://ddcookers.com/services/stall",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Live Food Stalls & Counters',
+  description:
+    'Live food stalls and cooking counters in Tirunelveli: dosa, chaat, barbecue, popcorn, cotton candy, and dessert bars. Get a free quote.',
+  path: '/services/stall',
+});
 
 export default function StallServicePage() {
   const features = [
-    "Interactive live cooking stations and custom street food counters",
-    "Live hot dosa grills, spicy pani puri, and chat counters",
+    "Live cooking stations and custom street food counters",
+    "Live hot dosa grills, spicy pani puri, and chaat counters",
     "Traditional hot pudding boilers and filter coffee counters",
-    "Experienced counter chefs delivering exciting cooking theater",
-    "Clean, customized wooden or premium gold-accented stall designs",
-    "Scalable setups ideal for birthday private parties and grand wedding receptions"
+    "Experienced counter chefs putting on exciting cooking shows",
+    "Clean, custom wooden or gold-accented stall designs",
+    "Setups that fit small birthday parties and grand wedding receptions"
   ];
 
   return (
     <div className="bg-background min-h-screen text-foreground pt-28 lg:pt-36 pb-16">
       <ServiceJsonLd
         name="Live Food Stalls"
-        description="Interactive live cooking stations and street-food counters in Tirunelveli — dosa grills, pani puri, chaat, filter coffee, and custom stall designs."
+        description="Live cooking stations and street-food counters in Tirunelveli — dosa grills, pani puri, chaat, filter coffee, and custom stall designs."
         slug="/services/stall"
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
@@ -45,13 +47,13 @@ export default function StallServicePage() {
         {/* Header Title */}
         <div className="space-y-4 text-center lg:text-left">
           <span className="text-brass-ink text-xs uppercase font-extrabold tracking-widest bg-brass/10 border border-brass/20 px-3 py-1 rounded-full">
-            Specialized Services
+            Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Live <span className="font-serif italic text-brass">Stalls</span>
+            Live food stalls <span className="font-serif italic text-brass">& cooking counters</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
-            Interactive food theater and live-cooked delicacies. Add excitement to your events with our customizable street counters and live snack setups.
+            Fun live food shows and fresh hot snacks. Add excitement to your events with our custom street counters and live snack setups.
           </p>
         </div>
 
@@ -87,14 +89,14 @@ export default function StallServicePage() {
               <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Quote</span>
               <h3 className="font-extrabold text-lg text-foreground">Custom Live Stalls</h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
-                Configure your live stations. We support small family gathers and massive corporate conventions.
+                Set up your live stations. We handle small family get-togethers and big company events.
               </p>
             </div>
             
             <div className="space-y-3 text-xs font-bold text-foreground/85">
               <div className="flex justify-between border-b border-border/50 pb-2.5">
                 <span className="text-foreground/70">Stall Design Options</span>
-                <span>Traditional Wooden or Premium Metallic</span>
+                <span>Traditional Wooden or Gold Metallic</span>
               </div>
               <div className="flex justify-between border-b border-border/50 pb-2.5">
                 <span className="text-foreground/70">Live Counters Included</span>
@@ -121,6 +123,46 @@ export default function StallServicePage() {
             </div>
           </div>
         </div>
+
+        {/* How we serve your event */}
+        <div className="space-y-4">
+          <h2 className="font-serif text-2xl font-bold text-foreground">
+            How we serve your event
+          </h2>
+          <p className="text-sm leading-relaxed text-foreground/75">
+            Pick the counters your guests will enjoy — dosa grills, chaat, barbecue, popcorn,
+            cotton candy, or dessert bars. We bring the stall, equipment, and counter chefs,
+            set everything up before your guests arrive, cook live in front of them, and pack
+            up after the event. See the dishes on our{' '}
+            <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link> and
+            our <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">per-plate catering packages</Link>.
+          </p>
+        </div>
+
+        <AreasWeServe />
+
+        <FaqSection
+          faqs={[
+            {
+              question: 'Which live counters do you set up?',
+              answer:
+                'Hot dosa grills, pani puri and chaat counters, live barbecue, popcorn, cotton candy, filter coffee, and custom dessert bars.',
+            },
+            {
+              question: 'How much does a live food stall cost?',
+              answer:
+                'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918754257970 for a free quote.',
+            },
+            {
+              question: 'Do stalls work for small parties too?',
+              answer:
+                'Yes. We set up stalls for small birthday parties and grand wedding receptions alike. We plan the counter mix around your space and budget.',
+            },
+          ]}
+          heading="Live stall questions"
+          intro="Answers about live counters, pricing, and event sizes."
+          id="stall-faq-heading"
+        />
 
       </div>
     </div>

@@ -4,26 +4,26 @@ import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import PageIntro from '@/components/PageIntro';
 import JsonLd from '@/components/JsonLd';
-import { BUSINESS, absoluteUrl } from '@/lib/seo';
+import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
+import { BUSINESS, absoluteUrl, pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Contact Us & Location | DD Cookers Catering Kovalam",
-  description: "Get in touch with DD Cookers catering team. Address: 6/20, Chukkuparai Therivilai, Agastheeswaram, Kovalam, Tamil Nadu 629701. Call +91 87542 57970.",
-  alternates: {
-    canonical: absoluteUrl("/contact"),
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Contact & Location (Kovalam)',
+  description:
+    'Get in touch with DD Cookers. Address: 6/20, Chukkuparai Therivilai, Agastheeswaram, Kovalam, Tamil Nadu 629701. Call or WhatsApp 918754257970.',
+  path: '/contact',
+});
 
 const FAQS = [
   {
     question: "How much does catering cost per plate in Tirunelveli?",
     answer:
-      "DD Cookers catering packages start from ₹350 per plate for a traditional South Indian wedding feast and scale up to premium multi-course banquets. Final pricing depends on guest count, menu selection, live counters, and service style. Share your event details for an exact quote.",
+      "DD Cookers catering starts at ₹350 per plate for a traditional South Indian wedding meal, and goes up to bigger multi-course banquets. The final price depends on guest count, menu, live counters, and service style. Share your event details for an exact quote.",
   },
   {
     question: "How far in advance should I book a caterer for my wedding?",
     answer:
-      "We recommend booking 2 to 3 months ahead for wedding catering, as peak season dates fill quickly. For house warmings and corporate events, 2 to 4 weeks is usually sufficient. Last-minute requests are welcome subject to availability.",
+      "We recommend booking 2 to 3 months ahead for wedding catering, as peak season dates fill up fast. For house warmings and corporate events, 2 to 4 weeks is usually enough. Last-minute requests are welcome if we have a free date.",
   },
   {
     question: "Which areas does DD Cookers serve?",
@@ -33,7 +33,7 @@ const FAQS = [
   {
     question: "Do you provide live cooking counters and banana leaf feasts?",
     answer:
-      "Yes. DD Cookers is known for live cooking theater, including live snack counters, dessert stations, and traditional Elai Sappadu banana leaf feasts served with uniformed staff and full setup.",
+      "Yes. DD Cookers is well-known for live cooking shows, including live snack counters, dessert stations, and traditional Elai Sappadu banana leaf feasts served with uniformed staff and full setup.",
   },
   {
     question: "What are your operating hours?",
@@ -43,7 +43,7 @@ const FAQS = [
   {
     question: "Do you cater corporate events and house warmings?",
     answer:
-      "Yes. Alongside weddings, we cater corporate dinners, birthday parties, house warmings, and private family gatherings with customizable menus and complete event logistics.",
+      "Yes. Alongside weddings, we cater corporate dinners, birthday parties, house warmings, and private family gatherings with custom menus and full event support.",
   },
 ];
 
@@ -75,12 +75,18 @@ export default function ContactPage() {
   return (
     <div className="bg-background min-h-screen text-foreground pb-16">
       <JsonLd data={[faqJsonLd, contactJsonLd]} />
+      <BreadcrumbsJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact' },
+        ]}
+      />
 
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]}
         eyebrow="Get in touch"
         title={<>Contact <span className="font-serif font-normal italic text-brass">DD Cookers</span></>}
-        description="Have an upcoming wedding, house warming, or corporate feast? Call or message our team for a personalized menu estimate."
+        description="Have a wedding, house warming, or corporate feast coming up? Call or message our team for a personal menu estimate."
       />
 
       {/* Main Grid */}

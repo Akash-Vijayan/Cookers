@@ -71,7 +71,7 @@ function CounterItem({ label, target, suffix }: StatItemProps) {
 export default function StatsSection() {
   const stats = [
     {
-      label: 'Years of Heritage',
+      label: 'Years of Experience',
       target: 18,
       suffix: '+',
     },

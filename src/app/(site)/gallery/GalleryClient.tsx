@@ -153,7 +153,7 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
         eyebrow="Our past events"
-        title={<>Events <span className="font-serif font-normal italic text-brass">in frame</span></>}
+        title={<>Photos from real weddings & <span className="font-serif font-normal italic text-brass">events we catered</span></>}
         description="A look back at the weddings, receptions, house warmings, and corporate celebrations we've catered across Tirunelveli."
       />
 

@@ -5,30 +5,32 @@ import type { Metadata } from 'next';
 import { Check, Phone } from 'lucide-react';
 import InquireServiceButton from '@/components/InquireServiceButton';
 import ServiceJsonLd from '@/components/ServiceJsonLd';
+import FaqSection from '@/components/FaqSection';
+import AreasWeServe from '@/components/AreasWeServe';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Bulk Cooking & Master Chef Services | DD Cookers Tirunelveli",
-  description: "Bulk culinary cooking services in Tirunelveli. Traditional recipes prepared under master chef supervision for grand weddings and temple festivals.",
-  alternates: {
-    canonical: "https://ddcookers.com/services/cooking",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Bulk Cooking & Master Chef Services',
+  description:
+    'Bulk cooking in Tirunelveli by master chefs. Traditional recipes for grand weddings, temple festivals, and family functions. Call 918754257970.',
+  path: '/services/cooking',
+});
 
 export default function CookingServicePage() {
   const features = [
-    "Traditional bulk preparation setups managed by seasoned master chefs",
-    "Strict industrial hygiene controls and kitchen safety compliance",
-    "Custom recipe adjustments and scalable cooking operations",
-    "Locally-sourced fresh ingredients, raw spices, and pure cooking oils",
-    "Large-capacity cookware and thermal vessel transportation support",
-    "Master kitchen board oversight for grand marriage and temple feast quantities"
+    "Traditional bulk cooking setups run by experienced master chefs",
+    "Strict hygiene rules and kitchen safety standards",
+    "Custom recipe changes and cooking for any group size",
+    "Fresh local ingredients, raw spices, and pure cooking oils",
+    "Big cookware and hot vessel transport support",
+    "Master kitchen team handles grand wedding and temple feast sizes"
   ];
 
   return (
     <div className="bg-background min-h-screen text-foreground pt-28 lg:pt-36 pb-16">
       <ServiceJsonLd
-        name="Cooking Solutions"
-        description="Traditional bulk cooking at scale in Tirunelveli — master chefs, industrial hygiene, custom recipes, and large-capacity preparation for 50 to 5000+ guests."
+        name="Cooking Services"
+        description="Traditional bulk cooking in Tirunelveli — master chefs, strict hygiene, custom recipes, and big-batch preparation for 50 to 5000+ guests."
         slug="/services/cooking"
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
@@ -45,13 +47,13 @@ export default function CookingServicePage() {
         {/* Header Title */}
         <div className="space-y-4 text-center lg:text-left">
           <span className="text-brass-ink text-xs uppercase font-extrabold tracking-widest bg-brass/10 border border-brass/20 px-3 py-1 rounded-full">
-            Specialized Services
+            Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Cooking <span className="font-serif italic text-brass">Solutions</span>
+            Bulk cooking & master chef <span className="font-serif italic text-brass">service in Tirunelveli</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
-            Experience traditional culinary excellence at scale. We specialize in bulk cooking, authentic recipes, and expert chef teams to make your feast truly exceptional.
+            Enjoy traditional cooking the traditional way, in any quantity. We cook in bulk with old family recipes and trained chef teams to make your feast great.
           </p>
         </div>
 
@@ -87,7 +89,7 @@ export default function CookingServicePage() {
               <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Quote</span>
               <h3 className="font-extrabold text-lg text-foreground">Custom Cooking Packages</h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
-                Plan your exact menu sizing and ingredient profile. We support bulk cooking events from 50 to 5000+ guests in Tirunelveli.
+                Plan your exact menu size and ingredients. We handle bulk cooking events from 50 to 5000+ guests in Tirunelveli.
               </p>
             </div>
             
@@ -98,11 +100,11 @@ export default function CookingServicePage() {
               </div>
               <div className="flex justify-between border-b border-border/50 pb-2.5">
                 <span className="text-foreground/70">Ingredient Options</span>
-                <span>Client Provided or DD Sourced</span>
+                <span>You Provide or We Buy</span>
               </div>
               <div className="flex justify-between pb-2">
-                <span className="text-foreground/70">Chef Inclusions</span>
-                <span className="text-brass">Master Culinary Crew</span>
+                <span className="text-foreground/70">Chef Team</span>
+                <span className="text-brass">Master Cooking Team</span>
               </div>
             </div>
 
@@ -121,6 +123,46 @@ export default function CookingServicePage() {
             </div>
           </div>
         </div>
+
+        {/* How we serve your event */}
+        <div className="space-y-4">
+          <h2 className="font-serif text-2xl font-bold text-foreground">
+            How we serve your event
+          </h2>
+          <p className="text-sm leading-relaxed text-foreground/75">
+            Tell us your function type, guest count, and venue. Our master chefs plan the
+            menu, buy fresh ingredients on the morning of your event, and cook in big batches
+            with traditional cookware. The food travels hot to your venue, where our team
+            serves or hands it over as a buffet. Check the dishes on our{' '}
+            <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link> or
+            pick a ready <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">catering package</Link>.
+          </p>
+        </div>
+
+        <AreasWeServe />
+
+        <FaqSection
+          faqs={[
+            {
+              question: 'What group sizes can your cooking team handle?',
+              answer:
+                'We cook for 50 guests at small functions up to 5000+ meals a day for big weddings, temple festivals, and company events.',
+            },
+            {
+              question: 'Do you buy the ingredients or do I?',
+              answer:
+                'Both options are open. You can give us your grocery list, or our team buys fresh spices, oils, and vegetables from local vendors on the day of your event.',
+            },
+            {
+              question: 'Where does bulk cooking take place?',
+              answer:
+                'At our 2000+ sq. ft. central kitchen in Kovalam, Agastheeswaram, or on site at your venue when the function needs live cooking.',
+            },
+          ]}
+          heading="Cooking questions"
+          intro="Answers about bulk cooking, ingredients, and pricing."
+          id="cooking-faq-heading"
+        />
 
       </div>
     </div>

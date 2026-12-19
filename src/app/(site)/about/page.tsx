@@ -1,16 +1,18 @@
 import React from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { Target, Flame, Heart, ShieldAlert, ChefHat } from 'lucide-react';
+import { Target, Flame, Heart, ShieldAlert, ChefHat, Check } from 'lucide-react';
 import PageIntro from '@/components/PageIntro';
+import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "About Us | DD Cookers Catering Services Tirunelveli",
-  description: "Learn about DD Cookers history, central kitchen capabilities, food safety protocols, and master culinary chefs serving Tirunelveli since 2008.",
-  alternates: {
-    canonical: "https://ddcookers.com/about",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'About DD Cookers: Caterers since 2008',
+  description:
+    'Learn about DD Cookers, our central kitchen, food safety rules, and expert chefs serving Tirunelveli since 2008. Call or WhatsApp 918754257970.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   const chefs = [
@@ -20,37 +22,54 @@ export default function AboutPage() {
       designation: "Executive Head Chef",
       specialty: "Traditional Banquets & Slow Grills",
       experience: 15,
-      bio: "Chef Velu spent over a decade perfecting authentic Indian and continental recipes. He curates the main event buffets.",
+      bio: "Chef Velu spent over a decade perfecting real Indian and continental recipes. He picks the dishes for our main event buffets.",
       imageUrl: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80",
     },
     {
       id: '2',
       name: "Sous Chef Karthik",
       designation: "Sous Chef",
-      specialty: "Interactive Live Cooking Stations",
+      specialty: "Live Cooking Stations",
       experience: 9,
-      bio: "Chef Karthik runs our famous live tossing pasta, pizza, and noodle stations with theatrical flare and fast pacing.",
-      imageUrl: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+      bio: "Chef Karthik runs our famous live pasta, pizza, and noodle stations with fun show-style cooking and fast service.",
+      imageUrl: "https://images.unsplash.com/photo-1721924960760-bb134eb9c679?auto=format&fit=crop&w=600&q=80",
     },
     {
       id: '3',
       name: "Chef Deepa",
       designation: "Pastry & Dessert Chef",
-      specialty: "Artisanal Confectionery & Sweet Bars",
+      specialty: "Handmade Sweets & Sweet Bars",
       experience: 10,
-      bio: "Chef Deepa curates our sweet spreads, cotton candy machines, popcorn bars, and traditional hot pudding counters.",
-      imageUrl: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80",
+      bio: "Chef Deepa picks our sweet spreads, cotton candy machines, popcorn bars, and traditional hot pudding counters.",
+      imageUrl: "https://images.unsplash.com/photo-1709396759790-9051f0c1801a?auto=format&fit=crop&w=600&q=80",
     },
   ];
 
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <BreadcrumbsJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ]}
+      />
+      <JsonLd
+        data={{
+          '@type': 'AboutPage',
+          '@id': `${absoluteUrl('/about')}#about`,
+          name: 'About DD Cookers',
+          description:
+            'DD Cookers is a traditional catering and live cooking service in Tirunelveli, running since 2008 with a central kitchen, master chefs, and 50+ trained servers.',
+          url: absoluteUrl('/about'),
+          about: { '@id': `${absoluteUrl('/')}#business` },
+        }}
+      />
       
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
-        eyebrow="Our heritage"
+        eyebrow="Our story"
         title={<>About <span className="font-serif font-normal italic text-brass">DD Cookers</span></>}
-        description="Pioneering premium catering experiences and live cooking stations in Tirunelveli since 2008."
+        description="Bringing top catering and live cooking stations to Tirunelveli since 2008."
       />
 
       {/* 2. Story & Timeline */}
@@ -61,10 +80,10 @@ export default function AboutPage() {
             Serving Happiness Since <span className="font-serif italic text-brass">2008</span>
           </h2>
           <p className="text-foreground/80 leading-relaxed text-sm md:text-base">
-            DD Cookers was established in 2008 at Tirunelveli with a single core vision: to combine delicious authentic flavors with engaging live cooking theater. Over the years, we grew from preparing local birthday setups to delivering multi-cuisine buffet menus for large wedding receptions and corporate gatherings.
+            DD Cookers started in 2008 in Tirunelveli with one clear goal: to bring delicious, authentic flavors together with fun live cooking shows. Over the years, we grew from small birthday parties to multi-cuisine buffet menus for big wedding receptions and corporate events.
           </p>
           <p className="text-foreground/75 leading-relaxed text-sm">
-            We operate out of a modern kitchen center equipped with thermal carriers to serve hot dishes. Whether it is an intimate housewarming of 50 guests or a grand reception of 1000+, we treat every event with the same culinary care.
+            We work from a modern central kitchen with hot-food carriers to serve hot dishes. Whether it is a small housewarming of 50 guests or a grand reception of 1000+, we give every event the same cooking care.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
             <div className="border-l-4 border-brass pl-4">
@@ -73,7 +92,7 @@ export default function AboutPage() {
             </div>
             <div className="border-l-4 border-carmine pl-4">
               <h3 className="font-extrabold text-lg text-carmine">Kitchen Scale</h3>
-              <p className="text-xs text-foreground/70 mt-1">Optimized for up to 5000+ daily meals.</p>
+              <p className="text-xs text-foreground/70 mt-1">Set up for up to 5000+ meals a day.</p>
             </div>
           </div>
         </div>
@@ -98,7 +117,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-extrabold text-lg text-brass">Our Mission</h3>
             <p className="text-xs text-foreground/70 leading-relaxed">
-              To design outstanding and hygienic event buffets through premium local ingredients, master cooking methods, and custom menus.
+              To make great, clean event buffets with top local ingredients, expert cooking methods, and custom menus.
             </p>
           </div>
 
@@ -108,7 +127,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-extrabold text-lg text-brass">Our Vision</h3>
             <p className="text-xs text-foreground/70 leading-relaxed">
-              To be the premier catering brand in Tirunelveli, recognized for blending multi-cuisine setups with live, theatrical snack stations.
+              To be the top catering brand in Tirunelveli, known for mixing multi-cuisine setups with live, show-style snack stations.
             </p>
           </div>
 
@@ -118,7 +137,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-extrabold text-lg text-brass">Core Values</h3>
             <p className="text-xs text-foreground/70 leading-relaxed">
-              Total food safety, ingredient transparency, prompt event coordination, and dedicated hospitality for every guest.
+              Complete food safety, clear ingredient info, quick event planning, and warm service for every guest.
             </p>
           </div>
 
@@ -133,17 +152,28 @@ export default function AboutPage() {
               <ShieldAlert className="h-6 w-6 text-brass" />
             </div>
             <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-bone">
-              Food Safety & Clean Kitchen Protocol
+              Food Safety & Clean Kitchen Rules
             </h3>
-            <p className="text-bone/90 text-sm md:text-base leading-relaxed">
-              Hygiene is our highest parameter. We execute strict kitchen checks, thermal sanitization of cookware, and routine health clearance for all staff. From storage to buffet presentation, food is handled under clean, climate-controlled guidelines.
+            <p className="text-bone text-sm md:text-base leading-relaxed">
+              Hygiene comes first for us. We run strict kitchen checks, heat-clean all cookware, and check staff health regularly. From storage to the buffet table, food is kept clean and at the right temperature.
             </p>
           </div>
-          <div className="bg-black/20 p-6 rounded-2xl border border-white/20 space-y-3.5 text-xs backdrop-blur-md">
-            <p className="font-bold border-b border-white/20 pb-2 text-brass">Our Commitments:</p>
-            <p className="flex items-center space-x-2">✔ <span>Sourced fresh daily from local vendors</span></p>
-            <p className="flex items-center space-x-2">✔ <span>Sanitized transport & thermal delivery containers</span></p>
-            <p className="flex items-center space-x-2">✔ <span>Biodegradable tableware & strict waste clearing</span></p>
+          <div className="bg-black/40 p-6 rounded-2xl border border-white/25 space-y-4 text-sm backdrop-blur-md">
+            <p className="font-bold border-b border-white/25 pb-2 text-bone tracking-wide">
+              Our Commitments:
+            </p>
+            <p className="flex items-start space-x-2.5 leading-relaxed text-bone">
+              <Check className="h-4 w-4 text-brass shrink-0 mt-0.5" />
+              <span>Sourced fresh daily from local vendors</span>
+            </p>
+            <p className="flex items-start space-x-2.5 leading-relaxed text-bone">
+              <Check className="h-4 w-4 text-brass shrink-0 mt-0.5" />
+              <span>Clean transport & hot-food delivery containers</span>
+            </p>
+            <p className="flex items-start space-x-2.5 leading-relaxed text-bone">
+              <Check className="h-4 w-4 text-brass shrink-0 mt-0.5" />
+              <span>Biodegradable tableware & strict waste clearing</span>
+            </p>
           </div>
         </div>
       </section>
@@ -152,12 +182,12 @@ export default function AboutPage() {
       <section id="chefs" className="py-20 bg-card/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Kitchen Artisans</span>
+            <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Our Kitchen Team</span>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground">
               Meet Our <span className="font-serif italic text-brass">Master Chefs</span>
             </h2>
             <p className="text-foreground/70 text-sm leading-relaxed">
-              Our kitchen team brings decades of combined cooking experience to draft unique recipes for your guests.
+              Our kitchen team brings decades of combined cooking experience to create special recipes for your guests.
             </p>
           </div>
 

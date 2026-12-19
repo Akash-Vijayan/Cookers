@@ -173,7 +173,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
       
       {/* Progress Header */}
       <div className="text-center mb-12 space-y-3 w-full flex flex-col items-center">
-        <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Booking Engine</span>
+        <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Book Online</span>
         <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
           Plan Your Event <span className="font-serif italic text-brass">Catering</span>
         </h1>
@@ -236,11 +236,11 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                 <div className="space-y-5">
                   <h2 className="font-extrabold text-lg flex items-center space-x-2 text-foreground">
                     <Sparkles className="h-5 w-5 text-brass shrink-0" />
-                    <span>Step 1: Event Context</span>
+                    <span>Step 1: About Your Event</span>
                   </h2>
 
                   <div>
-                    <label htmlFor="bw-event-type" className="block text-xs font-bold uppercase text-brass tracking-wider mb-2">Event Style</label>
+                    <label htmlFor="bw-event-type" className="block text-xs font-bold uppercase text-brass tracking-wider mb-2">Event Type</label>
                     <select
                       id="bw-event-type"
                       value={eventType}
@@ -302,7 +302,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                 <div className="space-y-5">
                   <h2 className="font-extrabold text-lg flex items-center space-x-2 text-foreground">
                     <Users className="h-5 w-5 text-brass shrink-0" />
-                    <span>Step 2: Capacity & Menu Plan</span>
+                    <span>Step 2: Guests &amp; Menu Plan</span>
                   </h2>
 
                   <div>
@@ -349,8 +349,8 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                             : 'border-border bg-card'
                         }`}
                       >
-                        <p className="font-bold text-sm text-foreground">Custom Structure</p>
-                        <p className="text-xs text-brass mt-1 font-medium">Capped plate price: ₹250/guest</p>
+                        <p className="font-bold text-sm text-foreground">Custom Plan</p>
+                        <p className="text-xs text-brass mt-1 font-medium">Max plate price: ₹250/guest</p>
                       </div>
                     </div>
                   </div>
@@ -366,7 +366,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                   </h2>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase text-brass tracking-wider mb-3">Live counters & extensions</label>
+                    <label className="block text-xs font-bold uppercase text-brass tracking-wider mb-3">Live counters & extras</label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       {services
                         .filter((s) => s.category.toLowerCase() !== 'catering')
@@ -487,14 +487,14 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                     </div>
                     {selectedAddons.length > 0 && (
                       <div className="flex justify-between border-b border-border/80 pb-2">
-                        <span className="text-foreground/70 font-bold uppercase">Selected Addons:</span>
+                        <span className="text-foreground/70 font-bold uppercase">Selected Extras:</span>
                         <span className="font-bold text-brass text-right truncate max-w-[180px]">{selectedAddons.join(', ')}</span>
                       </div>
                     )}
                   </div>
 
                   <p className="text-xs text-foreground/70 leading-relaxed italic">
-                    By submitting, you agree to our event terms. Estimated pricing details are shown adjacent. Our chef coordinator will verify items and issue a final confirmation.
+                    By submitting, you agree to our event terms. The estimated price is shown on the side. Our chef team will check the items and confirm everything with you.
                   </p>
                 </div>
               )}
@@ -544,20 +544,20 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
           </div>
 
           <div className="space-y-4 text-xs">
-            <div className="flex justify-between">
-              <span className="text-foreground/70 font-semibold">{guestCount} Guests x ₹{pricePerGuest}/plate</span>
-              <span className="font-bold text-foreground">₹{cateringBasePrice.toLocaleString()}</span>
+            <div className="flex items-start justify-between gap-3">
+              <span className="text-foreground/70 font-semibold leading-snug min-w-0">{guestCount} Guests x ₹{pricePerGuest}/plate</span>
+              <span className="font-bold text-foreground shrink-0">₹{cateringBasePrice.toLocaleString()}</span>
             </div>
             
             {selectedAddons.length > 0 && (
               <div className="space-y-2 pt-2.5 border-t border-border/60">
-                <span className="text-foreground/70 font-bold uppercase block mb-1">Addons Subtotal</span>
+                <span className="text-foreground/70 font-bold uppercase block mb-1">Extras Subtotal</span>
                 {selectedAddons.map((addon) => {
                   const s = services.find((sv) => sv.name === addon);
                   return (
-                    <div key={addon} className="flex justify-between pl-2 font-medium">
-                      <span className="text-foreground/70">{addon}</span>
-                      <span>+₹{s ? s.basePrice.toLocaleString() : 0}</span>
+                    <div key={addon} className="flex items-start justify-between gap-3 pl-2 font-medium">
+                      <span className="text-foreground/70 leading-snug min-w-0">{addon}</span>
+                      <span className="shrink-0">+₹{s ? s.basePrice.toLocaleString() : 0}</span>
                     </div>
                   );
                 })}

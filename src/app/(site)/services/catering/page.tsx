@@ -5,30 +5,32 @@ import type { Metadata } from 'next';
 import { Check, Calendar } from 'lucide-react';
 import InquireServiceButton from '@/components/InquireServiceButton';
 import ServiceJsonLd from '@/components/ServiceJsonLd';
+import FaqSection from '@/components/FaqSection';
+import AreasWeServe from '@/components/AreasWeServe';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Full-Service Event Catering | DD Cookers Tirunelveli",
-  description: "End-to-end event catering in Tirunelveli. Includes floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and complete waste clearing.",
-  alternates: {
-    canonical: "https://ddcookers.com/services/catering",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Complete Wedding Catering Service',
+  description:
+    'Complete event catering in Tirunelveli: floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleaning. Get a quote.',
+  path: '/services/catering',
+});
 
 export default function CateringServicePage() {
   const features = [
-    "Elegant buffet setups with custom decorations and styling",
-    "Experienced, uniformed server teams and event logistics staff",
-    "Premium ceramic plates, polished cutlery, and serving warmers",
-    "Multi-cuisine wedding banquets and corporate lunch setups",
-    "Complete post-event waste management and sanitization protocols",
-    "Tailored menu customizations surrounding group dietary restrictions"
+    "Beautiful buffet setups with custom decorations and styling",
+    "Trained, uniformed server teams and event staff",
+    "Quality ceramic plates, polished cutlery, and serving warmers",
+    "Multi-cuisine wedding banquets and lunch setups",
+    "Complete post-event waste cleaning and hygiene standards",
+    "Menu customizations made to fit your group's diet needs"
   ];
 
   return (
     <div className="bg-background min-h-screen text-foreground pt-28 lg:pt-36 pb-16">
       <ServiceJsonLd
         name="Catering Services"
-        description="Premium full-service event catering in Tirunelveli — buffet setups, uniformed servers, fine crockery, banana leaf spreads, and complete cleanup."
+        description="Complete event catering in Tirunelveli — buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleanup."
         slug="/services/catering"
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
@@ -45,13 +47,13 @@ export default function CateringServicePage() {
         {/* Header Title */}
         <div className="space-y-4 text-center lg:text-left">
           <span className="text-brass-ink text-xs uppercase font-extrabold tracking-widest bg-brass/10 border border-brass/20 px-3 py-1 rounded-full">
-            Specialized Services
+            Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Catering <span className="font-serif italic text-brass">Services</span>
+            Complete catering <span className="font-serif italic text-brass">service in Tirunelveli</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
-            Premium hospitality and professional serving logistics. We handle all elements of food layout, crockery, and cleanups for your celebrations.
+            Top-quality care and professional serving. We take care of food layout, crockery, and cleanups for your celebrations.
           </p>
         </div>
 
@@ -70,7 +72,7 @@ export default function CateringServicePage() {
 
         {/* Inclusions Split */}
         <div className="bg-card border border-border rounded-3xl p-8 space-y-6">
-          <h2 className="font-bold text-xl text-foreground">What Is Included in Full-Service Catering:</h2>
+          <h2 className="font-bold text-xl text-foreground">What You Get With Complete Catering Service:</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {features.map((item, idx) => (
               <div key={idx} className="flex items-start space-x-3 text-xs font-semibold text-foreground/90">
@@ -87,7 +89,7 @@ export default function CateringServicePage() {
         <div className="bg-gradient-to-r from-[#B32E33] to-[#6E151A] text-bone rounded-3xl p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h3 className="font-bold text-lg">Planning a Grand Celebration?</h3>
-            <p className="text-xs text-bone/80">Get customized pricing for your guest count and menu selections.</p>
+            <p className="text-sm text-bone/90">Get pricing made for your guest count and menu choices.</p>
           </div>
           <div className="flex items-center space-x-3 shrink-0">
             <InquireServiceButton
@@ -103,6 +105,45 @@ export default function CateringServicePage() {
             </Link>
           </div>
         </div>
+
+        {/* How we serve your event */}
+        <div className="space-y-4">
+          <h2 className="font-serif text-2xl font-bold text-foreground">
+            How we serve your event
+          </h2>
+          <p className="text-sm leading-relaxed text-foreground/75">
+            Share your date, venue, and guest count. Our team suggests a menu and sends a free
+            quote. On the day, we reach the venue early, set up the buffet, serve your guests
+            with uniformed staff, and clear everything after the meal. Browse the full food
+            list on our <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link> or
+            compare <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">per-plate catering packages</Link> before you decide.
+          </p>
+        </div>
+
+        <AreasWeServe />
+
+        <FaqSection
+          faqs={[
+            {
+              question: 'What is included in complete catering service?',
+              answer:
+                'Buffet setup with decorations, uniformed servers, quality crockery and cutlery, banana leaf spreads on request, hot-food transport, and full cleaning after the event.',
+            },
+            {
+              question: 'How much does wedding catering cost per plate in Tirunelveli?',
+              answer:
+                'Traditional catering starts at ₹350 per plate, and our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. The final price depends on your menu and guest count.',
+            },
+            {
+              question: 'How far ahead should I book wedding catering?',
+              answer:
+                'Two to three months ahead is best for wedding dates, since peak season fills fast. For house warmings and company events, two to four weeks is usually enough.',
+            },
+          ]}
+          heading="Catering questions"
+          intro="Answers about catering prices, inclusions, and booking."
+          id="catering-faq-heading"
+        />
 
       </div>
     </div>

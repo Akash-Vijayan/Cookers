@@ -44,11 +44,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DD Cookers | Best Catering Service & Wedding Caterer in Tirunelveli",
+    default: "DD Cookers | Wedding Caterers in Tirunelveli",
     template: "%s | DD Cookers",
   },
   description:
-    "DD Cookers is the premier catering service in Tirunelveli since 2008. We provide delicious, hygienic, and affordable catering for weddings, birthday parties, corporate events, and private family dinners.",
+    "DD Cookers is a top catering service in Tirunelveli since 2008. We provide tasty, hygienic, and low-cost catering for weddings, birthday parties, company events, and family dinners.",
   keywords: [
     "Caterers in Tirunelveli",
     "Best Caterers in Tirunelveli",
@@ -64,29 +64,32 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/"),
   },
   manifest: "/manifest.webmanifest",
+  // TODO(Google Search Console): paste the verification code here once the
+  // domain is live and the site is added to Search Console, e.g.
+  // verification: { google: "XXXXXXXXXXXXXXXX" },
   openGraph: {
-    title: "DD Cookers | Premium Catering & Events in Tirunelveli",
+    title: "DD Cookers | Wedding Caterers in Tirunelveli",
     description:
-      "Premium food, setups, and servers since 2008. Get your custom quote today.",
+      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918754257970 for a free quote.",
     url: SITE_URL,
     siteName: "DD Cookers",
     images: [
       {
-        url: absoluteUrl("/images/hero-bg.jpg"),
-        width: 1024,
-        height: 592,
-        alt: "DD Cookers catering spread",
+        url: absoluteUrl("/images/og-default.jpg"),
+        width: 1200,
+        height: 630,
+        alt: "DD Cookers — wedding catering in Tirunelveli",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DD Cookers | Premium Catering & Events in Tirunelveli",
+    title: "DD Cookers | Wedding Caterers in Tirunelveli",
     description:
-      "Premium food, setups, and servers since 2008. Get your custom quote today.",
-    images: [absoluteUrl("/images/hero-bg.jpg")],
+      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918754257970 for a free quote.",
+    images: [absoluteUrl("/images/og-default.jpg")],
   },
   robots: {
     index: true,
@@ -140,11 +143,9 @@ export default function RootLayout({
       "@type": "City",
       name: area,
     })),
-    sameAs: [
-      "https://www.instagram.com/ddcookers",
-      "https://www.facebook.com/",
-      "https://www.youtube.com/",
-    ],
+    // Real profile URLs only — placeholder homepages hurt entity trust.
+    // TODO: add Facebook/YouTube URLs here once the client confirms them.
+    sameAs: ["https://www.instagram.com/ddcookers"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Catering Services & Packages",

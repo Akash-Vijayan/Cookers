@@ -81,7 +81,7 @@ export default function GalleryLightbox({ images }: GalleryLightboxProps) {
             </div>
             <div className="text-center text-white max-w-lg">
               <span className="text-brass text-xs font-bold uppercase tracking-wider block mb-1">
-                Visual Portfolio
+                Photo Gallery
               </span>
               <p className="text-base font-medium leading-relaxed">
                 {images[lightboxIndex].caption}

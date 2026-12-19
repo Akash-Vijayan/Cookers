@@ -4,15 +4,15 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { prisma } from '@/lib/db';
 import MenuClient from './MenuClient';
 import JsonLd from '@/components/JsonLd';
-import { absoluteUrl } from '@/lib/seo';
+import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Catering Menu & Food Items | DD Cookers Tirunelveli",
-  description: "Explore DD Cookers extensive catering menu including traditional South Indian tiffin, royal biryani, non-veg gravies, live snack counters, and artisan desserts.",
-  alternates: {
-    canonical: "https://ddcookers.com/menu",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Catering Menu & Food Prices',
+  description:
+    'See the full DD Cookers catering menu with per-plate prices: South Indian tiffin, royal biryani, live snack counters, and desserts. Get a free quote.',
+  path: '/menu',
+});
 
 // Tagged so the admin menu API can invalidate it with revalidateTag('menu-items').
 async function getMenuItems() {
@@ -83,6 +83,12 @@ export default async function MenuPage() {
   return (
     <div className="bg-background min-h-screen">
       {menuItems.length > 0 && <JsonLd data={menuJsonLd} />}
+      <BreadcrumbsJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Menu', path: '/menu' },
+        ]}
+      />
       <MenuClient initialItems={menuItems} />
     </div>
   );

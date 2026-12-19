@@ -31,23 +31,23 @@ const MENU_PACKAGES: MenuPackage[] = [
     tabLabel: 'Royal Wedding Feast',
     title: 'Grand South Indian Wedding Banquet',
     subtitle: 'Elai Sappadu (Traditional Banana Leaf Feast)',
-    tagline: 'An authentic multi-course celebration prepared with 100% traditional recipes',
-    startingPrice: '₹350',
+    tagline: 'A full multi-course feast made with 100% traditional recipes',
+    startingPrice: '350',
     servings: '100 to 5,000+ Guests',
-    popularFor: 'Weddings & Reception Galas',
+    popularFor: 'Weddings & Receptions',
     heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1000&q=80',
     keyDishes: [
       { name: 'Special Tirunelveli Wheat Halwa', description: 'Made with 100% pure cow ghee & Thamirabarani river water recipe', tag: 'Signature' },
-      { name: 'Seeraga Samba Mutton Biryani', description: 'Slow-cooked in copper thaauli over authentic wood fire', tag: 'Bestseller' },
-      { name: 'Traditional Ennai Kathirikai', description: 'Smoky roasted brinjal curry with stone-ground sesame masala', tag: 'Heritage' },
-      { name: 'Kathirikai Gotsu & Poriyal', description: 'Fresh seasonal vegetables cooked with hand-ground spices', tag: 'Authentic' },
-      { name: 'Elaneer Payasam & Jigarthanda', description: 'Chilled tender coconut dessert & artisanal milk beverage', tag: 'Chef Special' }
+      { name: 'Seeraga Samba Mutton Biryani', description: 'Slow-cooked in a copper pot over a real wood fire', tag: 'Bestseller' },
+      { name: 'Traditional Ennai Kathirikai', description: 'Smoky roasted brinjal curry with stone-ground sesame spice', tag: 'Traditional' },
+      { name: 'Kathirikai Gotsu & Poriyal', description: 'Fresh seasonal vegetables cooked with hand-ground spices', tag: 'Home Style' },
+      { name: 'Elaneer Payasam & Jigarthanda', description: 'Chilled tender coconut dessert & cool milk drink', tag: 'Chef Special' }
     ],
     highlights: [
-      'Authentic Banana Leaf (Elai) Setup & Service',
-      '50+ Uniformed Professional Servers',
+      'Traditional Banana Leaf (Elai) Setup & Service',
+      '50+ Uniformed Servers',
       'Unlimited Refills & Traditional Welcome Drinks',
-      'Eco-Friendly Waste Disposal & Table Cleaning'
+      'Table Clean-Up & Eco-Friendly Waste Disposal'
     ]
   },
   {
@@ -55,23 +55,23 @@ const MENU_PACKAGES: MenuPackage[] = [
     category: 'corporate',
     tabLabel: 'Corporate Banquet',
     title: 'Executive Corporate & Conference Buffet',
-    subtitle: 'Contemporary Multi-Cuisine Dining',
-    tagline: 'Punctual, hygienic, and premium presentation tailored for corporate excellence',
-    startingPrice: '₹450',
-    servings: '50 to 2,000+ Delegates',
-    popularFor: 'Corporate Meetings, Product Launches & Galas',
+    subtitle: 'Modern Dining With Many Food Types',
+    tagline: 'On time, hygienic, and neatly presented for company events',
+    startingPrice: '450',
+    servings: '50 to 2,000+ Guests',
+    popularFor: 'Company Meetings, Product Launches & Events',
     heroImage: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=80',
     keyDishes: [
       { name: 'Butter Chicken & Paneer Tikka Masala', description: 'Rich creamy gravy prepared with fresh cream & spices', tag: 'North Special' },
-      { name: 'Ghee Rice & Artisan Naan Spread', description: 'Fragrant basmati rice garnished with fried cashews & herbs', tag: 'Popular' },
+      { name: 'Ghee Rice & Naan Spread', description: 'Fragrant basmati rice garnished with fried cashews & herbs', tag: 'Popular' },
       { name: 'Live Grill & Kebab Counter', description: 'Sizzling hot paneer, chicken, and fish skewers grilled live', tag: 'Live Station' },
-      { name: 'Exotic Fruit Platter & Mousse', description: 'Fresh seasonal sliced fruits & Belgian chocolate mousse cups', tag: 'Dessert' }
+      { name: 'Fresh Fruit Platter & Mousse', description: 'Fresh seasonal sliced fruits & Belgian chocolate mousse cups', tag: 'Dessert' }
     ],
     highlights: [
-      'Chafing Dish Warmers & Luxury Crockery',
-      'Dedicated On-site Event Manager',
-      'Custom Diet Options (Jain, Vegan, Gluten-Free)',
-      'Strict ISO Food Safety & Hygiene Protocols'
+      'Hot Food Warmers & Good Tableware',
+      'Event Manager at Your Venue',
+      'Diet Options (Jain, Vegan, Gluten-Free)',
+      'Strict ISO Food Safety & Hygiene Standards'
     ]
   },
   {
@@ -80,8 +80,8 @@ const MENU_PACKAGES: MenuPackage[] = [
     tabLabel: 'House Warming & Pooja',
     title: 'Auspicious Griha Pravesam Pure Veg Spread',
     subtitle: 'Sattvic Traditional Cooking',
-    tagline: 'Pure vegetarian recipes prepared with devotion, hygiene, and unmatched flavor',
-    startingPrice: '₹280',
+    tagline: 'Pure vegetarian recipes cooked with care, hygiene, and great taste',
+    startingPrice: '280',
     servings: '30 to 1,000+ Guests',
     popularFor: 'House Warmings, Upanayanam & Temple Functions',
     heroImage: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80',
@@ -95,31 +95,31 @@ const MENU_PACKAGES: MenuPackage[] = [
       '100% Pure Vegetarian Kitchen Guarantee',
       'No Garlic/Onion Menu Customization Available',
       'Compact & Clean Setup for Home Spaces',
-      'Timely Delivery for Auspicious Muhurtham Hours'
+      'On-Time Delivery for the Muhurtham Hour'
     ]
   },
   {
     id: 'live-stalls',
     category: 'live-stalls',
     tabLabel: 'Live Stalls & Snacks',
-    title: 'Interactive Live Cooking Stalls & Chaat',
-    subtitle: 'Fun & Engaging Event Counters',
-    tagline: 'Sizzling live counters that delight guests with hot, fresh, instant delicacies',
-    startingPrice: '₹200',
+    title: 'Live Cooking Stalls & Chaat',
+    subtitle: 'Fun Event Counters',
+    tagline: 'Hot live counters that serve fresh snacks in seconds',
+    startingPrice: '200',
     servings: '100+ Guests',
     popularFor: 'Birthday Parties, Sangeet & Evening Receptions',
     heroImage: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80',
     keyDishes: [
       { name: 'Delhi Chaat & Pani Puri Counter', description: 'Crispy puris filled with spicy mint water, tamarind chutney & potato', tag: 'Live Chaat' },
       { name: 'Hot Dosa & Uthappam Station', description: 'Crispy paper dosas, podi dosas & cheese uthappams cooked live', tag: 'Live Counter' },
-      { name: 'Kulfi & Ice Cream Parlor Counter', description: 'Matka kulfi, falooda & artisanal scooped ice creams', tag: 'Sweet Counter' },
+      { name: 'Kulfi & Ice Cream Parlor Counter', description: 'Matka kulfi, falooda & scooped ice creams', tag: 'Sweet Counter' },
       { name: 'Mocktail & Fresh Juice Bar', description: 'Chilled watermelon, mint mojito & tender coconut punches', tag: 'Refreshment' }
     ],
     highlights: [
       'Uniformed Chef Stalls with Themed Decor',
       'High-Speed Live Cooking Stations',
       'Custom Counter Combinations',
-      'Child-Friendly & Interactive Food Setup'
+      'Fun Food Setup for Kids'
     ]
   }
 ];
@@ -172,7 +172,9 @@ export default function SignatureMenuTeaser() {
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
                 <div>
                   <p className="text-[11px] font-medium text-white/80">Starts from</p>
-                  <p className="text-2xl font-serif font-bold">{currentPkg.startingPrice} <span className="text-xs font-normal font-sans opacity-80">/ plate</span></p>
+                  {/* ₹ in sans keeps Fraunces from pulling its 34KB latin-ext
+                      subset for a single currency glyph */}
+                  <p className="text-2xl font-serif font-bold"><span className="font-sans">₹</span>{currentPkg.startingPrice} <span className="text-xs font-normal font-sans opacity-80">/ plate</span></p>
                 </div>
                 <div className="text-right">
                   <p className="text-[11px] font-medium text-white/80">Serves</p>

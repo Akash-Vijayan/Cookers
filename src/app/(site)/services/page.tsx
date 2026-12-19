@@ -5,14 +5,43 @@ import type { Metadata } from 'next';
 import { ChevronRight, CheckCircle2 } from 'lucide-react';
 import InquireServiceButton from '@/components/InquireServiceButton';
 import PageIntro from '@/components/PageIntro';
+import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
+import FaqSection from '@/components/FaqSection';
+import AreasWeServe from '@/components/AreasWeServe';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Catering & Cooking Services | DD Cookers Tirunelveli",
-  description: "Explore DD Cookers catering services: Pure Culinary Cooking, Full-Service Banquet Catering, and Interactive Live Food Stalls in Tirunelveli.",
-  alternates: {
-    canonical: "https://ddcookers.com/services",
+export const metadata: Metadata = pageMeta({
+  title: 'Catering & Cooking Services',
+  description:
+    'Explore DD Cookers services: traditional cooking, complete catering, and live food stalls for 50 to 1000+ guests in Tirunelveli. Get a free quote.',
+  path: '/services',
+});
+
+// Visible FAQ below — FAQPage JSON-LD is generated from this same array
+// so the schema and the page can never drift apart.
+const SERVICE_FAQS = [
+  {
+    question: 'What catering services does DD Cookers offer?',
+    answer:
+      'We offer three services: traditional bulk cooking, complete event catering with servers and buffet setup, and live food stalls for weddings and parties.',
   },
-};
+  {
+    question: 'How much does catering cost per plate in Tirunelveli?',
+    answer:
+      'Catering starts at ₹350 per plate for a traditional South Indian meal. Our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. Share your event details for an exact quote.',
+  },
+  {
+    question: 'Which areas does DD Cookers serve?',
+    answer:
+      'We serve Tirunelveli, Nagercoil, Kovalam, and Kanyakumari from our base in Kovalam, Agastheeswaram. Contact us to confirm coverage for your event venue.',
+  },
+  {
+    question: 'How do I get a free quote?',
+    answer:
+      'Call or WhatsApp 918754257970, or use our online booking form to send your event details. Our team calls you within 24 hours with a quote.',
+  },
+];
 
 export default function ServicesPage() {
   const services = [
@@ -20,33 +49,50 @@ export default function ServicesPage() {
       title: "Cooking",
       slug: "cooking",
       img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-      description: "Professional bulk cooking solutions. Our expert kitchen crew prepares authentic dishes with traditional tastes and strict hygiene controls under master chef supervision.",
-      highlights: ["Master Chef Supervision", "Fresh Local Ingredients", "Traditional Cookware & Spices"]
+      description: "Bulk cooking done well. Our trained kitchen crew makes real dishes with traditional tastes and strict hygiene rules under master chef care.",
+      highlights: ["Master Chef Care", "Fresh Local Ingredients", "Traditional Cookware & Spices"]
     },
     {
       title: "Catering",
       slug: "catering",
       img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80",
-      description: "Full-service banquet and event catering. Elegant buffet styling, premium ceramic ware, and dedicated table service crew for grand celebrations.",
-      highlights: ["Floral Buffet Setup & Styling", "Dedicated Table Service Crew", "Premium Crockery & Cutlery Included"]
+      description: "Complete banquet and event catering. Beautiful buffet styling, quality ceramic plates, and a dedicated table service team for grand celebrations.",
+      highlights: ["Floral Buffet Setup & Styling", "Dedicated Table Service Crew", "Quality Crockery & Cutlery Included"]
     },
     {
       title: "Stall",
       slug: "stall",
       img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80",
-      description: "Interactive live cooking stalls and street food counters. Engage guests with hot sizzlers, chaat counters, and custom live preparation stations.",
-      highlights: ["Live Sizzler & Dosa Counters", "Interactive Street Food Stalls", "Custom Live Dessert Bars"]
+      description: "Live cooking stalls and street food counters. Your guests watch hot sizzlers, chaat, and custom live cooking stations.",
+      highlights: ["Live Sizzler & Dosa Counters", "Live Street Food Stalls", "Custom Live Dessert Bars"]
     }
   ];
 
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <BreadcrumbsJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]}
+      />
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/services')}#faq`,
+          mainEntity: SERVICE_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
+      />
       
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
-        eyebrow="Our offerings"
+        eyebrow="What we offer"
         title={<>Catering <span className="font-serif font-normal italic text-brass">services</span></>}
-        description="Professional cooking, full-service catering, and live food stalls for groups from 50 to 1000+ guests in Tirunelveli."
+        description="Pro cooking, complete catering, and live food stalls for groups of 50 to 1000+ guests in Tirunelveli."
       />
 
       {/* Services List Grid */}
@@ -110,20 +156,58 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Editorial content: inclusions, process, areas, FAQ */}
+      <section className="space-y-12 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-card border border-border rounded-3xl p-8 space-y-4">
+            <h2 className="text-2xl font-bold font-serif text-foreground">
+              What&apos;s included with every event
+            </h2>
+            <p className="text-sm leading-relaxed text-foreground/75">
+              Every DD Cookers booking includes fresh ingredients bought the morning of your
+              event, trained uniformed servers, buffet counters with crockery, hot-food
+              transport, and full cleaning after the meal. You can see the full food list on
+              our <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link>, or
+              compare our <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">per-plate packages</Link> before you book.
+            </p>
+          </div>
+          <div className="bg-card border border-border rounded-3xl p-8 space-y-4">
+            <h2 className="text-2xl font-bold font-serif text-foreground">
+              How we serve your event
+            </h2>
+            <p className="text-sm leading-relaxed text-foreground/75">
+              Tell us your date, guest count, and venue. Our team suggests a menu and sends a
+              free quote. Once you confirm, we taste-test the menu, cook fresh on the day, set
+              up your counters, serve your guests, and clean up everything after the meal.{' '}
+              <Link href="/booking" className="font-semibold text-brass hover:text-carmine transition">Start your booking online</Link> in a few simple steps.
+            </p>
+          </div>
+        </div>
+
+        <AreasWeServe />
+
+        <FaqSection
+          faqs={SERVICE_FAQS}
+          heading="Service questions"
+          intro="Quick answers about DD Cookers services, prices, and coverage."
+          id="services-faq-heading"
+        />
+      </section>
+
       {/* CTA section */}
       <section className="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="bg-card border border-border text-foreground rounded-3xl p-8 md:p-12 text-center shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
             <span className="bg-carmine/10 text-carmine border border-carmine/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-              Bespoke Event Planning
+              Custom Event Planning
             </span>
             <h3 className="text-3xl font-extrabold tracking-tight text-foreground">Need a custom menu card design?</h3>
             <p className="text-foreground/75 text-sm leading-relaxed">
-              If our standard service layouts do not cover your event plan, our chef board can draft custom plating profiles, ingredients lists, and server schedules tailored for you.
+              If our standard layouts do not match your event plan, our chef team can make custom plating ideas, ingredient lists, and server plans just for you.
             </p>
             <div className="pt-4">
               <InquireServiceButton
-                label="Inquire For Custom Plan"
+                label="Ask For Custom Plan"
                 className="px-6 py-3 bg-carmine hover:bg-carmine/90 text-bone font-bold rounded-xl shadow-md transition cursor-pointer"
               />
             </div>

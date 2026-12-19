@@ -90,11 +90,11 @@ export default function FloatingWidgets() {
               <div className="flex justify-between items-start">
                 <div className="space-y-1.5">
                   <span className="text-brass text-xs font-medium block">
-                    Bespoke inquiries
+                    Free Quote
                   </span>
                   <h3 className="font-serif italic text-3xl text-foreground">Create Your Feast</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Provide event details for your celebration in Tirunelveli, and our director chef will contact you directly.
+                    Tell us about your event in Tirunelveli, and our head chef will call you directly.
                   </p>
                 </div>
                 <button
@@ -113,7 +113,7 @@ export default function FloatingWidgets() {
                   </div>
                   <h4 className="font-serif italic text-2xl text-foreground">Request Received</h4>
                   <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                    Thank you. We will evaluate our availability and reach out to you within 12 hours.
+                    Thank you. We will check our dates and call you back within 12 hours.
                   </p>
                 </div>
               ) : (
@@ -207,7 +207,7 @@ export default function FloatingWidgets() {
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Venue, catering expectations, custom menu preferences..."
+                      placeholder="Venue, food wishes, menu changes you want..."
                       className="w-full bg-input-bg border border-border focus:border-carmine focus:ring-1 focus:ring-carmine/30 focus:shadow-[0_0_10px_rgba(179,46,51,0.2)] text-xs text-foreground px-4 py-3 outline-none transition rounded-none resize-none"
                     />
                   </div>
@@ -217,7 +217,7 @@ export default function FloatingWidgets() {
                     disabled={loading}
                     className="w-full py-3.5 bg-carmine hover:bg-bordeaux text-white font-medium text-sm transition-colors duration-200 cursor-pointer flex items-center justify-center space-x-2 min-h-[44px] group rounded-xl"
                   >
-                    <span>{loading ? 'Sending request...' : 'Submit inquiry'}</span>
+                    <span>{loading ? 'Sending request...' : 'Send request'}</span>
                     {!loading && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />}
                   </button>
                 </form>

@@ -37,7 +37,7 @@ export default function HeroQuoteForm() {
         <div className="space-y-4">
           <div className="border-b border-border/60 pb-3 flex items-center justify-between">
             <span className="block text-left text-sm font-semibold text-foreground">
-              Bespoke Catering Estimate
+              Free Catering Estimate
             </span>
             <span className="text-xs font-medium text-foreground/70">
               Fast 2-min calculation
@@ -51,7 +51,7 @@ export default function HeroQuoteForm() {
               </div>
               <h3 className="text-base font-bold text-foreground font-serif">Estimate Request Received!</h3>
               <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                Our catering manager will reach out via WhatsApp / phone shortly with a custom menu estimate.
+                Our catering manager will call you on WhatsApp or phone soon with a free menu estimate.
               </p>
             </div>
           ) : (
@@ -99,11 +99,19 @@ export default function HeroQuoteForm() {
                       onChange={(e) => setHeroEvent(e.target.value)}
                       className="w-full cursor-pointer appearance-none rounded-md border border-border bg-input-bg py-2 pl-4 pr-10 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     >
-                      <option value="Wedding">Wedding Catering</option>
-                      <option value="Corporate">Corporate Feast</option>
+                      <option value="Birthday">Birthday</option>
+                      <option value="Wedding">Wedding</option>
+                      <option value="Engagement">Engagement</option>
                       <option value="House Warming">House Warming</option>
-                      <option value="Birthday">Birthday Stall</option>
-                      <option value="Other">Other Event</option>
+                      <option value="Office Event">Office Event</option>
+                      <option value="Temple Function">Temple Function</option>
+                      <option value="Baby Shower">Baby Shower</option>
+                      <option value="Puberty Function">Puberty Function</option>
+                      <option value="Anniversary">Anniversary</option>
+                      <option value="Family Function">Family Function</option>
+                      <option value="Reception">Reception</option>
+                      <option value="Memorial Function">Memorial Function</option>
+                      <option value="Other Events">Other Events</option>
                     </select>
                     <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-brass pointer-events-none" />
                   </div>
@@ -184,7 +192,7 @@ export default function HeroQuoteForm() {
           href="/menu"
           className="inline-flex items-center space-x-2 py-1.5 text-sm font-medium text-brass hover:text-primary transition group"
         >
-          <span>Explore plated menus</span>
+          <span>Explore our menus</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
         </Link>
         <span className="text-border">•</span>

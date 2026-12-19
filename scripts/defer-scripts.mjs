@@ -74,6 +74,16 @@ function extractFontFaces() {
     if (!css.includes('@font-face')) continue;
     const next = css.replace(FONT_FACE_RE, (rule) => {
       if (!/\burl\(/.test(rule)) return rule; // keep local()-only fallbacks
+      // Noto Serif Tamil is only ever rendered with pure-Tamil text (the home
+      // page pull-quote), yet Chrome still fetched its 37KB latin subset on
+      // every home load — the face's unicode-range starts with `u+00??`, and
+      // layout decides to fetch it even when no ASCII glyph maps to the
+      // family. Drop the non-Tamil subsets (latin, latin-ext); the Tamil
+      // subset (u+0b82…) covers every glyph we actually render, and any
+      // stray ASCII in this family falls back to the local() metric face.
+      if (/font-family:"Noto Serif Tamil"/.test(rule) && !/u\+0b82/i.test(rule)) {
+        return '';
+      }
       faces.push(rule);
       return '';
     });

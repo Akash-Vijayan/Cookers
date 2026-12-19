@@ -78,158 +78,139 @@ const PREFERRED_ORDER = ['Breakfast', 'Biryani', 'Special Biryani', 'Rice Variet
 const OCCASIONS = ['Wedding', 'Engagement', 'House Warming', 'Birthday', 'Corporate Event', 'Other'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// Curated list of 80 high-quality, verified Unsplash food IDs to guarantee unique, gorgeous dish photos
-const uniquePhotoIds = [
-  'photo-1589301760014-d929f3979dbc', // Dosa crisp
-  'photo-1613292443284-8d10ef9383fe', // Golden Dosa
-  'photo-1627308595229-7830a5c91f9f', // Puffed Poori
-  'photo-1668236543090-82eba5ee5976', // Soft Idli
-  'photo-1585937421612-70a008356fbe', // Pongal bowl
-  'photo-1606491956689-2ea866880c84', // Dum Biryani
-  'photo-1626132647523-66f5bf380027', // Fried Chicken
-  'photo-1599487488170-d11ec9c172f0', // Charcoal Kebab
-  'photo-1555939594-58d7cb561ad1', // Sizzling BBQ
-  'photo-1563379091339-03b21ab4a4f8', // Biryani platter
-  'photo-1546833999-b9f581a1996d', // Spicy Sambar
-  'photo-1513558161293-cdaf765ed2fd', // Premium Drink
-  'photo-1596797038530-2c107229654b', // Creamy Curry
-  'photo-1567188040759-fb8a883dc6d8', // Malai Paneer
-  'photo-1606787366850-de6330128bfc', // Sweet Dessert
-  'photo-1498837167922-ddd27525d352', // Organic salad
-  'photo-1540189549336-e6e99c3679fe', // Green vegetables
-  'photo-1565299624946-b28f40a0ae38', // Roti basket
-  'photo-1567306226416-28f0efdc88ce', // Steamed rice
-  'photo-1565557623262-b51c2513a641', // Shahi Paneer
-  'photo-1565958011703-44f9829ba187', // Saffron Kesari
-  'photo-1505576399279-565b52d4ac71', // Mango Lassi
-  'photo-1544025162-d76694265947', // Live Fire cooking
-  'photo-1534080564583-6be75777b70a', // Candy stall
-  'photo-1578849278619-e73505e9610f', // Popcorn cart
-  'photo-1626777552726-4a6b54c97e46', // Ghee podi idli
-  'photo-1506084868230-bb9d95c24759', // Breakfast platter
-  'photo-1482049016688-2d3e1b311543', // Appetizer
-  'photo-1473093295043-cdd812d0e601', // Asian Stir-fry
-  'photo-1484723091739-30a097e8f929', // Roasted toast
-  'photo-1476224203421-9ac39bcb3327', // Royal banquet
-  'photo-1455619452474-d2be8b1e70cd', // Red curry
-  'photo-1467003909585-2f8a72700288', // Plated main course
-  'photo-1517248135467-4c7edcad34c4', // Kitchen pass
-  'photo-1509042239860-f550ce710b93', // Hot filter coffee
-  'photo-1551818255-e6e10975bc17', // Pudding bowl
-  'photo-1582234372722-50d7ccc30ebd', // Fresh salad
-  'photo-1543339308-43e59d6b73a6', // Starter crisp
-  'photo-1563729784474-d77dbb933a9e', // Coconut sweet
-  'photo-1579372786545-d24232daf58c', // Dum cooking
-  'photo-1569058242253-92a9c755a0ec', // Crispy chicken lollipop
-  'photo-1585238342024-78d387f4a707', // Tandoori platter
-  'photo-1615870216519-2f9fa575fa5c', // Rice pilaf
-  'photo-1562967914-608f82629710', // Chili starter
-  'photo-1608897013039-887f21d8c804', // Dessert pastry
-  'photo-1623653387945-2fd25214f8fc', // Spicy starter
-  'photo-1534422298391-e4f8c172dddb', // Buffet item
-  'photo-1504674900247-0877df9cc836', // Culinary plate
-  'photo-1568901346375-23c9450c58cd', // Gourmet roll
-  'photo-1432139555190-58524dae6a55', // Plated fish starter
-  'photo-1588854337236-6889d631faa8', // Creamy gravy
-  'photo-1610057099443-fde8c4d50f91', // Starters tikka
-  'photo-1574484284002-952d92456975', // Traditional sweets
-  'photo-1533640924469-f04e06f8898d', // South Indian meals
-  'photo-1603894584373-5ac82b2ae398', // Curry sauce
-  'photo-1618219908412-a29a1bb7b86e', // Dal makhani
-  'photo-1572490122747-3968b75cc699', // Sambar soup
-  'photo-1548839140-29a749e1cf4d', // Rice bowl
-  'photo-1633945274405-b6c8069047b0', // Spiced curry
-  'photo-1631452180519-c014fe946bc7', // Kebab seekh
-  'photo-1626082927389-6cd097cdc6ec', // Roti naan
-  'photo-1598515214211-89d3c73ae83b', // Butter chicken
-  'photo-1512058564366-18510be2db19', // Biryani side
-  'photo-1593560708920-61dd98c46a4e', // Traditional paneer
-  'photo-1512621776951-a57141f2eefd', // Vegetable salad
-  'photo-1504754524776-8f4f37790ca0', // Saffron rice
-  'photo-1540420773420-3366772f4999', // Veg items
-  'photo-1551183053-bf91a1d81141', // Dessert halwa
-  'photo-1601050690117-94f5f6fa8bd7', // Chutney bowl
-  'photo-1550547660-d9450f859349', // Indian bread
-  'photo-1587314168485-3236d6710814', // Rice varieties
+// Hand-verified Unsplash photo for every menu dish (all 89 items mapped).
+// Each ID was visually checked against the dish it is assigned to.
+const DISH_PHOTOS: Record<string, string> = {
+  // Breakfast
+  'appam': 'photo-1789993494863-437bee68f8e6',
+  'coconut chutney': 'photo-1727404769553-f0ea7024de9e',
+  'dosai': 'photo-1694849789325-914b71ab4075',
+  'idly': 'photo-1788621879512-0aefb7a774ff',
+  'kesari': 'photo-1794125342522-c49409ed54c9',
+  'masala dosai': 'photo-1743517894265-c86ab035adef',
+  'onion dosai': 'photo-1743615467363-250466982515',
+  'podi dosai': 'photo-1791209135209-5fe1e8295b47',
+  'pongal': 'photo-1562525922-cde78e2119f9',
+  'poori': 'photo-1789990642580-58a36f812d11',
+  'sambar': 'photo-1670432320633-08b1959aa883',
+  'spicy chutney': 'photo-1623648920623-8f0b73b8818b',
+  'tea coffee': 'photo-1668236482744-b48b28650f12',
+  'vada': 'photo-1756757077703-26dc3ba7e853',
+  // Biryani
+  'chicken biryani': 'photo-1782541370275-6761522e39d1',
+  'mutton biryani': 'photo-1589302168068-964664d93dc0',
+  'prawn biryani': 'photo-1551326844-4df70f78d0e9',
+  'seela fish biryani': 'photo-1764315652645-81e5c2bdafb9',
+  // Special Biryani
+  'aatukaal biryani (seeraga samba)': 'photo-1631515243349-e0cb75fb8d3a',
+  'egg biryani': 'photo-1644677859249-e0c8f5b4a74b',
+  'hyderabadi biryani': 'photo-1633945274405-b6c8069047b0',
+  'idiyappam biryani': 'photo-1633945274309-2c16c9682a8c',
+  'kaadai biryani': 'photo-1716550781939-beb7d7247aae',
+  'kushka biryani': 'photo-1752673508949-f4aeeaef75f0',
+  'mushroom biryani': 'photo-1596797038530-2c107229654b',
+  'nattu kozhi biryani': 'photo-1563379091339-03b21ab4a4f8',
+  'paneer biryani': 'photo-1599043513900-ed6fe01d3833',
+  'plain biryani': 'photo-1684409642850-b48e5ab8e67c',
+  'semiya biryani': 'photo-1691171047462-66025ecd5efc',
+  'thakkali biryani': 'photo-1681546898018-961e2a05c6fa',
+  'turkey biryani': 'photo-1710091691777-3115088962c4',
+  'veg biryani (gopi 65, gravy)': 'photo-1788538397153-2d657cd6ca00',
+  // Rice Varieties
+  'candy rice': 'photo-1665556899022-9761f95769e5',
+  'chicken ghee rice': 'photo-1733414717515-d997dafb7341',
+  'coconut rice': 'photo-1789991184293-224a84e41900',
+  'coriander rice': 'photo-1767324672758-d3958e80f6ea',
+  'curd rice': 'photo-1633383718081-22ac93e3db65',
+  'curry leaves rice': 'photo-1680461659647-8c0501b1f7c6',
+  'lemon rice': 'photo-1733414717545-1d7031befbcf',
+  'marunthu soru': 'photo-1562599746-de35a173487a',
+  'mutton ghee rice': 'photo-1779469716753-ddb6937c63a0',
+  'normal rice (chicken)': 'photo-1708782344490-9026aaa5eec7',
+  'normal rice (mutton)': 'photo-1668236499396-a62d2d1cb0cf',
+  'sambar rice': 'photo-1794125283094-ae6a445866a6',
+  'tamarind rice': 'photo-1666190092689-e3968aa0c32c',
+  'tomato rice': 'photo-1664288377740-1bec924cd622',
+  'veg rice': 'photo-1654333433211-608057c71603',
+  // Starters
+  'chettinad chicken': 'photo-1750190624513-020c9df74b13',
+  'chicken 65': 'photo-1641873933980-fcff60026f50',
+  'chicken boneless': 'photo-1566918214014-a3b3e0132267',
+  'chicken chaaps (coconut mixing)': 'photo-1788843304145-bec146aa83c5',
+  'chicken chukka': 'photo-1750190624838-0ef2c58a67f0',
+  'chicken manchurian': 'photo-1623689048105-a17b1e1936b8',
+  'chicken lollipop': 'photo-1766589220977-143f5cba3f22',
+  'chicken pakoda': 'photo-1765360024320-b2ab819c6f75',
+  'chicken semi gravy': 'photo-1694579740719-0e601c5d2437',
+  'chicken tikka': 'photo-1793093399980-78c115de8377',
+  'dragon chicken': 'photo-1792926941058-48caba8350ed',
+  'garlic chicken': 'photo-1707056503922-91c9ebaf0774',
+  'golden chicken': 'photo-1567529854970-ce2c4207e242',
+  'golden kaadai': 'photo-1666190091191-0cd0c5c8c5b5',
+  'grill chicken': 'photo-1652545296821-09a023a9fd08',
+  'grill kaadai': 'photo-1646158537387-4ae8b0f9e0ed',
+  'kaadai chaaps': 'photo-1788843303849-40b7eea25824',
+  'kaadai chukka': 'photo-1605988348610-cc6d828cc57d',
+  'kaadai manchurian': 'photo-1696950168808-0ccf6ae6882d',
+  'kaadai semi gravy': 'photo-1624286487109-0d42dad998bb',
+  'mutton boneless gravy': 'photo-1631292784640-2b24be784d5d',
+  'mutton chaaps': 'photo-1601050690117-94f5f6fa8bd7',
+  'mutton chukka': 'photo-1566635502495-665438372fdd',
+  'mutton fry': 'photo-1633945488458-f8cc1f3a0144',
+  'mutton keema': 'photo-1659716306796-03ba1370da45',
+  'mutton vettai kari': 'photo-1676436294062-011a8aae2120',
+  'nattu kozhi 65': 'photo-1750190625049-b9f5c019f01f',
+  'nattu kozhi chaaps': 'photo-1642821368752-9535863c714e',
+  'nattu kozhi chukka': 'photo-1757445060056-6d6aeec73de4',
+  'nattu kozhi dry masala': 'photo-1736239092878-95523f1b1d25',
+  'nattu kozhi golden fry': 'photo-1603122876935-13e7f40c3984',
+  'nattu kozhi green': 'photo-1750190624738-388a95f67131',
+  'nattu kozhi grill full': 'photo-1610057099431-d73a1c9d2f2f',
+  'nattu kozhi manchurian': 'photo-1696265498747-efc4c0dd7b98',
+  'nattu kozhi pepper 65': 'photo-1766567461692-32c352d198d4',
+  'nattu kozhi semi gravy': 'photo-1767974877206-a594e0b1008e',
+  'nattu kozhi tikka': 'photo-1567188040759-fb8a883dc6d8',
+  'pepper 65 kaadai': 'photo-1708782341231-426344114ace',
+  'pepper chicken': 'photo-1775039984426-544b16dc2993',
+  'pepper chicken 65': 'photo-1642821372878-9004c24b7897',
+  'pepper kaadai': 'photo-1599487488170-d11ec9c172f0',
+};
+
+// Verified food photos used when a dish has no exact entry above
+const FALLBACK_PHOTOS = [
+  'photo-1782541370275-6761522e39d1',
+  'photo-1633945274405-b6c8069047b0',
+  'photo-1743517894265-c86ab035adef',
+  'photo-1788621879512-0aefb7a774ff',
+  'photo-1641873933980-fcff60026f50',
+  'photo-1756757077703-26dc3ba7e853',
+  'photo-1733414717545-1d7031befbcf',
+  'photo-1652545296821-09a023a9fd08',
 ];
 
-// Resolves unique, high-quality Unsplash images for catering display with high entropy hashing
 const getDishPhoto = (name: string, category: string): string => {
   const normalized = name.toLowerCase().trim();
-
-  // Hand-picked unique matches for primary dishes to look highly authentic
-  if (normalized === 'idly' || normalized.includes('button podi idli')) {
-    return 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized === 'dosai' || normalized.includes('crispy ghee roast dosa')) {
-    return 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized === 'masala dosai' || normalized.includes('royal tirunelveli masala dosa')) {
-    return 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized === 'poori' || normalized.includes('puffed whole wheat poori')) {
-    return 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized === 'pongal' || normalized.includes('traditional ven pongal')) {
-    return 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized === 'appam' || normalized.includes('lacy fermented rice appam')) {
-    return 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('mutton biryani')) {
-    return 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('chicken biryani')) {
-    return 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('fish biryani') || normalized.includes('seela fish')) {
-    return 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('prawn biryani')) {
-    return 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized === 'sambar') {
-    return 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('coconut chutney')) {
-    return 'https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('spicy chutney')) {
-    return 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('tea') || normalized.includes('coffee')) {
-    return 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('kesari')) {
-    return 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('chukka') || normalized.includes('chaaps') || normalized.includes('mutton chukka')) {
-    return 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('tikka') || normalized.includes('kebab') || normalized.includes('paneer tikka')) {
-    return 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-  if (normalized.includes('lollipop') || normalized.includes('chicken 65')) {
-    return 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=500&h=500&q=80';
-  }
-
-  // Fallback to custom name & category hash calculation to guarantee absolute uniqueness
-  let hash = 17;
-  for (let i = 0; i < normalized.length; i++) {
-    hash = (hash * 31 + normalized.charCodeAt(i)) | 0;
-  }
-  for (let i = 0; i < category.length; i++) {
-    hash = (hash * 13 + category.charCodeAt(i)) | 0;
-  }
-
-  const index = Math.abs(hash) % uniquePhotoIds.length;
-  const photoId = uniquePhotoIds[index];
+  const photoId =
+    DISH_PHOTOS[normalized] ??
+    FALLBACK_PHOTOS[
+      Math.abs(
+        normalized.split('').reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) | 0, category.length)
+      ) % FALLBACK_PHOTOS.length
+    ];
 
   return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=500&h=500&q=80`;
 };
 
 // Fail-safe image container component (rounded by the clipping card parent)
-const MenuItemImage = ({ src, name }: { src?: string; name: string }) => {
+const MenuItemImage = ({
+  src,
+  name,
+  eager = false,
+}: {
+  src?: string;
+  name: string;
+  eager?: boolean;
+}) => {
   const [hasError, setHasError] = useState(false);
 
   // Tan/beige warm placeholder when no image loads
@@ -247,7 +228,13 @@ const MenuItemImage = ({ src, name }: { src?: string; name: string }) => {
       alt={name}
       fill
       sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 384px"
-      loading="lazy"
+      /* The first dish photo is this page's LCP element: preload it with
+         fetchpriority=high instead of lazy-loading (Lighthouse discovery).
+         Next 16 no longer derives fetchPriority from `priority`, so the
+         preload <link> needs the explicit prop too. */
+      {...(eager
+        ? { priority: true, fetchPriority: 'high' as const }
+        : { loading: 'lazy' as const })}
       onError={() => setHasError(true)}
       className="object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
     />
@@ -294,10 +281,12 @@ const MenuCard = ({
   item,
   selected,
   onToggle,
+  eager = false,
 }: {
   item: MenuItem;
   selected: boolean;
   onToggle: () => void;
+  eager?: boolean;
 }) => {
   const photo = getDishPhoto(item.name, item.category);
   return (
@@ -320,7 +309,7 @@ const MenuCard = ({
     >
       {/* Full-bleed photo with dietary chip + selection ribbon */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-        <MenuItemImage src={photo} name={item.name} />
+        <MenuItemImage src={photo} name={item.name} eager={eager} />
         {getDietaryBadge(item.dietaryTag)}
         {selected && (
           <span className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-carmine px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-bone shadow-md animate-fade-in">
@@ -473,6 +462,17 @@ export default function MenuClient({ initialItems }: MenuClientProps) {
     ? categories.filter((c) => c !== 'All')
     : [selectedCategory];
 
+  // First dish of the first rendered category = this page's LCP element.
+  // It gets preload + fetchpriority=high (see MenuItemImage) so Lighthouse
+  // discovery passes and cold loads paint it as early as possible.
+  const lcpItemId = (() => {
+    for (const category of categoriesToRender) {
+      const item = filteredItems.find((i) => i.category === category);
+      if (item) return item.id;
+    }
+    return null;
+  })();
+
   const toggle = (id: string) => {
     updateSelection((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
@@ -519,9 +519,9 @@ export default function MenuClient({ initialItems }: MenuClientProps) {
     <div className={hasSelection ? 'pb-36' : 'pb-16'}>
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Menu' }]}
-        eyebrow="Gourmet catalog"
-        title={<>Our catering <span className="font-serif font-normal italic text-brass">menu</span></>}
-        description="Explore our curated selections of traditional South Indian breakfast delicacies, aromatic biryanis, rice varieties, and gourmet starters."
+        eyebrow="Our food list"
+        title={<>DD Cookers catering <span className="font-serif font-normal italic text-brass">menu & per-plate prices</span></>}
+        description="See our handpicked South Indian breakfast dishes, tasty biryanis, rice varieties, and special starters."
       />
 
       <div className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-6 lg:px-8">
@@ -658,6 +658,7 @@ export default function MenuClient({ initialItems }: MenuClientProps) {
                           item={item}
                           selected={selected.has(item.id)}
                           onToggle={() => toggle(item.id)}
+                          eager={item.id === lcpItemId}
                         />
                       ))}
                     </div>

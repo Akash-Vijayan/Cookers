@@ -1,14 +1,15 @@
 import type { MetadataRoute } from 'next';
 import { cacheLife } from 'next/cache';
+import { absoluteUrl } from '@/lib/seo';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   'use cache';
   // Regenerated daily so `lastModified` stays fresh without running per request.
   cacheLife('days');
 
-  const baseUrl = 'https://ddcookers.com';
   const currentDate = new Date().toISOString();
 
+  // The 11 public pages only — /admin and /api must never appear here.
   const routes = [
     '',
     '/about',
@@ -24,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: absoluteUrl(route),
     lastModified: currentDate,
     changeFrequency: route === '' ? 'daily' : 'weekly',
     priority: route === '' ? 1.0 : 0.8,
