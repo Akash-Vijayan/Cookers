@@ -45,9 +45,9 @@ export default function Navbar() {
               <Phone className="h-3.5 w-3.5 text-primary" />
               <span>+91 87542 57970</span>
             </a>
-            <a href="mailto:info@ddcookers.com" className="flex items-center space-x-2 font-semibold hover:text-white">
+            <a href="mailto:ddcookers@gmail.com" className="flex items-center space-x-2 font-semibold hover:text-white">
               <Mail className="h-3.5 w-3.5 text-primary" />
-              <span>info@ddcookers.com</span>
+              <span>ddcookers@gmail.com</span>
             </a>
           </div>
           
@@ -55,7 +55,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-6 font-medium text-bone/65">
             <span className="flex items-center space-x-1.5">
               <MapPin className="h-3.5 w-3.5 text-primary/70" />
-              <span>Kovalam, Agastheeswaram</span>
+              <span>Yezhusattupathu, Kanyakumari</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <Clock className="h-3.5 w-3.5 text-primary/70" />

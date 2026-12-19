@@ -19,8 +19,8 @@ export const SOCIAL = {
 export const CONTACT = {
   phone: '+91 87542 57970',
   phoneHref: 'tel:+918754257970',
-  email: 'info@ddcookers.com',
-  emailHref: 'mailto:info@ddcookers.com',
-  address: '6/20, Chukkuparai Therivilai, Agastheeswaram, Kovalam, Tamil Nadu 629701',
+  email: 'ddcookers@gmail.com',
+  emailHref: 'mailto:ddcookers@gmail.com',
+  address: '6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari-629702, Tamil Nadu',
   hours: 'Mon-Sun (09:00 AM - 10:00 PM)',
 };

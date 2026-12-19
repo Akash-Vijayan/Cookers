@@ -19,7 +19,7 @@ export default function AreasWeServe() {
         <strong className="font-semibold text-foreground/90">Nagercoil</strong>,{' '}
         <strong className="font-semibold text-foreground/90">Kovalam</strong>, and{' '}
         <strong className="font-semibold text-foreground/90">Kanyakumari</strong>, plus nearby
-        places across Tamil Nadu. Our kitchen is based in Kovalam, Agastheeswaram, and we travel
+        places across Tamil Nadu. Our kitchen is based in Yezhusattupathu, Kanyakumari, and we travel
         to your venue with hot-food carriers and full setup.{' '}
         <Link href="/contact" className="font-semibold text-brass hover:text-carmine transition">
           Contact our team

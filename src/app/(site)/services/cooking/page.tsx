@@ -156,7 +156,7 @@ export default function CookingServicePage() {
             {
               question: 'Where does bulk cooking take place?',
               answer:
-                'At our 2000+ sq. ft. central kitchen in Kovalam, Agastheeswaram, or on site at your venue when the function needs live cooking.',
+                'At our 2000+ sq. ft. central kitchen in Yezhusattupathu, Kanyakumari, or on site at your venue when the function needs live cooking.',
             },
           ]}
           heading="Cooking questions"

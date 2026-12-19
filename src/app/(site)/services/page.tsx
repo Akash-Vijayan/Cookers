@@ -34,7 +34,7 @@ const SERVICE_FAQS = [
   {
     question: 'Which areas does DD Cookers serve?',
     answer:
-      'We serve Tirunelveli, Nagercoil, Kovalam, and Kanyakumari from our base in Kovalam, Agastheeswaram. Contact us to confirm coverage for your event venue.',
+      'We serve Tirunelveli, Nagercoil, Kovalam, and Kanyakumari from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.',
   },
   {
     question: 'How do I get a free quote?',

@@ -20,7 +20,7 @@ export const BUSINESS = {
   tagline:
     'Traditional catering and live cooking counters in Tirunelveli since 2008.',
   telephone: '+91 87542 57970',
-  email: 'info@ddcookers.com',
+  email: 'ddcookers@gmail.com',
   priceRange: '₹₹',
   currenciesAccepted: 'INR',
   paymentAccepted: 'Cash, UPI, Bank transfer',
@@ -29,14 +29,14 @@ export const BUSINESS = {
   logo: `${SITE_URL}/images/logo.png`,
   // Verified address (matches contact page + existing CateringService schema)
   address: {
-    streetAddress: '6/20, Chukkuparai Therivilai, Agastheeswaram',
-    addressLocality: 'Kovalam',
+    streetAddress: '6/20, Chukkuparai Therivilai, Yezhusattupathu',
+    addressLocality: 'Kanyakumari',
     addressRegion: 'Tamil Nadu',
-    postalCode: '629701',
+    postalCode: '629702',
     addressCountry: 'IN',
   },
   geo: {
-    // Kovalam, Agastheeswaram, Tamil Nadu — approximate coordinates
+    // Kanyakumari, Tamil Nadu — approximate coordinates
     latitude: 8.0627,
     longitude: 77.5556,
   },

@@ -8,9 +8,9 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 import { BUSINESS, absoluteUrl, pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contact & Location (Kovalam)',
+  title: 'Contact & Location (Kanyakumari)',
   description:
-    'Get in touch with DD Cookers. Address: 6/20, Chukkuparai Therivilai, Agastheeswaram, Kovalam, Tamil Nadu 629701. Call or WhatsApp 918754257970.',
+    'Get in touch with DD Cookers. Address: 6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari 629702, Tamil Nadu. Call or WhatsApp 918754257970.',
   path: '/contact',
 });
 
@@ -28,7 +28,7 @@ const FAQS = [
   {
     question: "Which areas does DD Cookers serve?",
     answer:
-      "We serve Tirunelveli, Kovalam, Nagercoil, and surrounding areas across Tamil Nadu from our base in Kovalam, Agastheeswaram. Contact us to confirm coverage for your event venue.",
+      "We serve Tirunelveli, Kovalam, Nagercoil, and surrounding areas across Tamil Nadu from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.",
   },
   {
     question: "Do you provide live cooking counters and banana leaf feasts?",
@@ -103,8 +103,8 @@ export default function ContactPage() {
                 <h2 className="font-bold text-foreground text-base">Office Address</h2>
                 <p className="text-xs text-foreground/70 mt-1 leading-relaxed">
                   6/20, Chukkuparai Therivilai,<br />
-                  Agastheeswaram, Kovalam,<br />
-                  Tamil Nadu 629701
+                  Yezhusattupathu, Kanyakumari-629702,<br />
+                  Tamil Nadu
                 </p>
               </div>
             </div>
@@ -134,8 +134,8 @@ export default function ContactPage() {
               <div>
                 <h2 className="font-bold text-foreground text-base">Email Queries</h2>
                 <p className="text-xs text-foreground/70 mt-1 leading-relaxed">
-                  <a href="mailto:info@ddcookers.com" className="inline-flex py-2 hover:text-brass transition text-foreground font-medium">
-                    info@ddcookers.com
+                  <a href="mailto:ddcookers@gmail.com" className="inline-flex py-2 hover:text-brass transition text-foreground font-medium">
+                    ddcookers@gmail.com
                   </a>
                 </p>
               </div>
