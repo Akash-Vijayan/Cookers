@@ -1,12 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { cacheLife, cacheTag } from 'next/cache';
-import { prisma } from '@/lib/db';
 import Link from 'next/link';
 import BookingWizard from './BookingWizard';
 import FaqSection from '@/components/FaqSection';
 import AreasWeServe from '@/components/AreasWeServe';
 import { pageMeta } from '@/lib/seo';
+import { PACKAGES, SERVICES } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
   title: 'Online Catering Quote Calculator',
@@ -15,28 +14,11 @@ export const metadata: Metadata = pageMeta({
   path: '/booking',
 });
 
-async function getBookingFormOptions() {
-  'use cache';
-  cacheTag('packages', 'services');
-  // Build-time data: the Vercel runtime has no database, so a background
-  // re-render would cache empty options. Refreshes on the next deploy.
-  cacheLife({ revalidate: 315360000 });
-  try {
-    const packages = await prisma.package.findMany({
-      orderBy: { price: 'asc' },
-    });
-    const services = await prisma.service.findMany({
-      orderBy: { name: 'asc' },
-    });
-    return { packages, services };
-  } catch (error) {
-    console.error('Error fetching booking wizard options:', error);
-    return { packages: [], services: [] };
-  }
-}
+// Content comes from src/lib/site-data.mjs — no database needed.
 
-export default async function BookingPage() {
-  const { packages, services } = await getBookingFormOptions();
+export default function BookingPage() {
+  const packages = PACKAGES;
+  const services = SERVICES;
 
   // No Suspense here: BookingWizard no longer reads useSearchParams, so it
   // prerenders fully — the h1 paints with the HTML instead of after hydration.

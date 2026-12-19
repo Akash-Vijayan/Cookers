@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import { Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 
+// WhatsApp business number (digits only, country code included)
+const WHATSAPP_NUMBER = '918754257970';
+
 export default function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -11,34 +14,26 @@ export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [waUrl, setWaUrl] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setSuccess(false);
     setLoading(true);
 
-    try {
-      const res = await fetch('/api/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message }),
-      });
+    // No backend: the message opens in WhatsApp, prefilled, so it reaches
+    // us directly from the visitor's own device.
+    const text = ['Hi DD Cookers!', '', `Name: ${name}`, `Contact: ${email}`, '', message].join('\n');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    setWaUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
 
-      if (res.ok) {
-        setSuccess(true);
-        setName('');
-        setEmail('');
-        setMessage('');
-      } else {
-        const data = await res.json();
-        setError(data.error || 'Failed to send message.');
-      }
-    } catch {
-      setError('An error occurred. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+    setLoading(false);
+    setSuccess(true);
+    setName('');
+    setEmail('');
+    setMessage('');
   };
 
   return (
@@ -46,9 +41,19 @@ export default function ContactForm() {
       <h3 className="text-xl font-bold text-foreground">Send Us a Direct Message</h3>
 
       {success && (
-        <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-2xl flex items-center space-x-3 text-xs font-semibold">
-          <CheckCircle2 className="h-5 w-5 shrink-0" />
-          <span>Thank you! Your message has been sent successfully. We will contact you soon.</span>
+        <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-2xl space-y-2 text-xs font-semibold">
+          <div className="flex items-center space-x-3">
+            <CheckCircle2 className="h-5 w-5 shrink-0" />
+            <span>Thank you! WhatsApp has opened with your message — press Send to share it with us. We will contact you soon.</span>
+          </div>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline text-emerald-500 hover:text-emerald-600"
+          >
+            Open WhatsApp again
+          </a>
         </div>
       )}
 

@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Calendar, ArrowRight, Check } from 'lucide-react';
 
+// WhatsApp business number (digits only, country code included)
+const WHATSAPP_NUMBER = '918754257970';
+
 export default function HeroQuoteForm() {
   const [heroName, setHeroName] = useState('');
   const [heroPhone, setHeroPhone] = useState('');
@@ -13,13 +16,28 @@ export default function HeroQuoteForm() {
   const [heroLocation, setHeroLocation] = useState('');
   const [heroSuccess, setHeroSuccess] = useState(false);
   const [heroLoading, setHeroLoading] = useState(false);
+  const [heroWaUrl, setHeroWaUrl] = useState('');
 
   const handleHeroSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setHeroLoading(true);
 
-    // Estimate request captured for follow-up (kept out of the console —
-    // names/phone numbers are personal data).
+    // No backend: the estimate request opens in WhatsApp, prefilled, so it
+    // reaches our catering manager directly (also kept out of the console).
+    const text = [
+      'Hi DD Cookers! I would like a free catering estimate.',
+      '',
+      `Name: ${heroName}`,
+      `Phone: ${heroPhone}`,
+      `Event: ${heroEvent}`,
+      `Guests: ${heroGuests}`,
+      `Venue: ${heroLocation}`,
+      `Date: ${heroDate}`,
+    ].join('\n');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    setHeroWaUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setHeroLoading(false);
     setHeroSuccess(true);
@@ -49,10 +67,18 @@ export default function HeroQuoteForm() {
               <div className="h-12 w-12 bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto">
                 <Check className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-foreground font-serif">Estimate Request Received!</h3>
+              <h3 className="text-base font-bold text-foreground font-serif">Your Estimate Is Ready!</h3>
               <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                Our catering manager will call you on WhatsApp or phone soon with a free menu estimate.
+                WhatsApp has opened with your details — press Send, and our catering manager will call you with a free menu estimate.
               </p>
+              <a
+                href={heroWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-xs font-semibold text-brass hover:text-primary transition"
+              >
+                Open WhatsApp to send it now
+              </a>
             </div>
           ) : (
             <form onSubmit={handleHeroSubmit} className="space-y-3">

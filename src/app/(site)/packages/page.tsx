@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { cacheLife, cacheTag } from 'next/cache';
-import { prisma } from '@/lib/db';
 import { Check, Users } from 'lucide-react';
 import PageIntro from '@/components/PageIntro';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 import FaqSection from '@/components/FaqSection';
 import JsonLd from '@/components/JsonLd';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
+import { PACKAGES } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
   title: 'Catering Packages & Per-Plate Prices',
@@ -15,22 +14,6 @@ export const metadata: Metadata = pageMeta({
     'Browse DD Cookers Silver, Gold, and Platinum catering packages with per-plate prices for weddings and feasts. Call or WhatsApp 918754257970.',
   path: '/packages',
 });
-
-async function getPackages() {
-  'use cache';
-  cacheTag('packages');
-  // Build-time data: the Vercel runtime has no database, so a background
-  // re-render would cache the fallback list. Refreshes on the next deploy.
-  cacheLife({ revalidate: 315360000 });
-  try {
-    return await prisma.package.findMany({
-      orderBy: { price: 'asc' },
-    });
-  } catch (error) {
-    console.error('Fetch packages error:', error);
-    return [];
-  }
-}
 
 const PACKAGE_FAQS = [
   {
@@ -55,43 +38,9 @@ const PACKAGE_FAQS = [
   },
 ];
 
-export default async function PackagesPage() {
-  const packagesList = await getPackages();
-
-  const defaultPackages = [
-    {
-      id: 'silver',
-      name: 'Silver Package',
-      description: 'Great for small get-togethers, birthdays, or cozy family parties.',
-      price: 499,
-      guestCapacity: 50,
-      menuHighlights: '2 Starters, 3 Main Courses, 1 Dessert, 1 Beverage',
-      servicesIncluded: 'Buffet Table Setup, Basic Ceramic Crockery, 2 Servers, Trash Cleaning',
-      isFeatured: false,
-    },
-    {
-      id: 'gold',
-      name: 'Gold Package',
-      description: 'Our most popular choice. Great for company events, grand birthdays, and mid-sized weddings.',
-      price: 999,
-      guestCapacity: 150,
-      menuHighlights: '4 Starters, 5 Main Courses, 2 Desserts, 2 Beverages, 1 Live Counter',
-      servicesIncluded: 'Quality Buffet Decoration, Fine Ceramic Crockery, 4 Servers, Live Station Chef, Waste Removal',
-      isFeatured: true,
-    },
-    {
-      id: 'platinum',
-      name: 'Platinum Package',
-      description: 'A big, rich menu made for large weddings, company events, and grand celebrations.',
-      price: 1799,
-      guestCapacity: 300,
-      menuHighlights: '6 Starters, 7 Main Courses, 3 Desserts, 3 Beverages, 2 Live Counters, Custom Salad Bar',
-      servicesIncluded: 'Grand Floral Buffet Setup, Fine-Bone China & Quality Cutlery, 8 Servers, Event Supervisor, Live Chefs',
-      isFeatured: false,
-    },
-  ];
-
-  const plans = packagesList.length > 0 ? packagesList : defaultPackages;
+export default function PackagesPage() {
+  // Single source of truth: src/lib/site-data.mjs — no database needed.
+  const plans = PACKAGES;
 
   return (
     <div className="bg-background min-h-screen text-foreground pb-16">

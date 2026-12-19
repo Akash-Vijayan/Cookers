@@ -4,6 +4,9 @@ import React, { useEffect, useSyncExternalStore, useState } from 'react';
 import Link from 'next/link';
 import { Users, MapPin, ArrowRight, ArrowLeft, Send, CheckCircle2, IndianRupee, Sparkles } from 'lucide-react';
 
+// WhatsApp business number (digits only, country code included)
+const WHATSAPP_NUMBER = '918754257970';
+
 interface Package {
   id: string;
   name: string;
@@ -75,6 +78,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [waUrl, setWaUrl] = useState('');
 
   // Pricing calculations
   const selectedPkg = packages.find((p) => p.id === packageId);
@@ -110,7 +114,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
     setStepChoice(step - 1);
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     setError('');
 
     if (!customerName.trim() || !customerPhone.trim()) {
@@ -118,39 +122,31 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
       return;
     }
 
+    // No backend: the booking request opens in WhatsApp, prefilled, so it
+    // reaches our team directly from the visitor's own device.
     setLoading(true);
-
-    try {
-      const res = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: customerName.trim(),
-          phone: customerPhone.trim(),
-          email: customerEmail.trim() || null,
-          eventType,
-          date,
-          time,
-          venue,
-          guestCount,
-          packageId: packageId || null,
-          estimatedPrice: estimatedTotal,
-          specialRequests: specialRequests || null,
-          optionalServices: selectedAddons.length > 0 ? selectedAddons.join(', ') : null,
-        }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setSuccess(true);
-      } else {
-        setError(data.error || 'Failed to submit booking request.');
-      }
-    } catch {
-      setError('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+    const lines = [
+      'Hi DD Cookers! I would like to request a booking.',
+      '',
+      `Name: ${customerName.trim()}`,
+      `Phone: ${customerPhone.trim()}`,
+      customerEmail.trim() ? `Email: ${customerEmail.trim()}` : '',
+      `Event: ${eventType}`,
+      `Date: ${date} ${time}`,
+      `Venue: ${venue}`,
+      `Guests: ${guestCount}`,
+      selectedPkg
+        ? `Package: ${selectedPkg.name} (₹${selectedPkg.price} per plate)`
+        : 'Package: Custom',
+      `Estimated total: ₹${estimatedTotal.toLocaleString('en-IN')}`,
+      selectedAddons.length > 0 ? `Add-ons: ${selectedAddons.join(', ')}` : '',
+      specialRequests.trim() ? `Notes: ${specialRequests.trim()}` : '',
+    ].filter(Boolean).join('\n');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
+    setWaUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setLoading(false);
+    setSuccess(true);
   };
 
   const eventOptions = [
@@ -217,10 +213,18 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
               <div className="inline-flex bg-brass/15 p-5 rounded-full text-brass">
                 <CheckCircle2 className="h-12 w-12" />
               </div>
-              <h2 className="font-bold text-2xl text-foreground">Booking request received!</h2>
+              <h2 className="font-bold text-2xl text-foreground">Your booking request is ready!</h2>
               <p className="text-sm text-foreground/70 max-w-sm mx-auto">
-                Thank you, {customerName.split(' ')[0]}! Our team will call you on {customerPhone} within 24 hours to confirm the details.
+                Thank you, {customerName.split(' ')[0]}! WhatsApp has opened with your booking details — press Send and our team will call you on {customerPhone} within 24 hours to confirm.
               </p>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-brass hover:text-carmine transition"
+              >
+                Open WhatsApp again
+              </a>
               <Link
                 href="/"
                 className="inline-flex items-center space-x-2 px-6 py-3 bg-carmine hover:bg-carmine/90 text-bone rounded-xl font-medium text-sm transition"

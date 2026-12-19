@@ -3,13 +3,13 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { cacheLife, cacheTag } from 'next/cache';
-import { prisma } from '@/lib/db';
+import { cacheLife } from 'next/cache';
 import GalleryClient from './GalleryClient';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 import FaqSection from '@/components/FaqSection';
 import AreasWeServe from '@/components/AreasWeServe';
 import { pageMeta } from '@/lib/seo';
+import { GALLERY_STOCK } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
   title: 'Event Photo Gallery',
@@ -59,26 +59,13 @@ async function getFolderItems(): Promise<GalleryPhoto[]> {
   }
 }
 
-async function getGalleryItems(): Promise<GalleryPhoto[]> {
-  'use cache';
-  cacheTag('gallery-items');
-  // Build-time data: the Vercel runtime has no database, so a background
-  // re-render would drop the stock photos. Refreshes on the next deploy.
-  cacheLife({ revalidate: 315360000 });
-  try {
-    return await prisma.galleryItem.findMany({
-      orderBy: { createdAt: 'desc' },
-      select: { id: true, imageUrl: true, category: true, caption: true },
-    });
-  } catch (error) {
-    console.error('Fetch gallery items error:', error);
-    return [];
-  }
-}
+// Stock photos come from src/lib/site-data.mjs — no database needed.
 
 export default async function GalleryPage() {
   const folderItems = await getFolderItems();
-  const stockItems = await getGalleryItems();
+  // Reversed to match the old database query (orderBy createdAt: 'desc') so
+  // the photo order stays exactly as visitors currently see it.
+  const stockItems = GALLERY_STOCK.slice().reverse();
 
   return (
     <div className="bg-background min-h-screen">
