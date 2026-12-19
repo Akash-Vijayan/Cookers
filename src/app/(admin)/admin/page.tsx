@@ -249,7 +249,7 @@ export default async function AdminDashboardPage() {
                   <th className="pb-3">Event Style</th>
                   <th className="pb-3">Schedule</th>
                   <th className="pb-3">Guests</th>
-                  <th className="pb-3">Quote</th>
+                  <th className="pb-3">Price</th>
                   <th className="pb-3 text-right">Status</th>
                 </tr>
               </thead>

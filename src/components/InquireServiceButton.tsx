@@ -9,7 +9,7 @@ interface InquireServiceButtonProps {
 }
 
 export default function InquireServiceButton({
-  label = "Quick Quote",
+  label = "Request Booking",
   className = "py-2.5 rounded-xl border border-border hover:bg-foreground/5 text-xs font-bold text-center cursor-pointer transition text-foreground"
 }: InquireServiceButtonProps) {
   const { openQuote } = useQuote();

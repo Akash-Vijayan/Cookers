@@ -18,7 +18,7 @@ const FAQS = [
   {
     question: "How much does catering cost per plate in Tirunelveli?",
     answer:
-      "DD Cookers catering starts at ₹350 per plate for a traditional South Indian wedding meal, and goes up to bigger multi-course banquets. The final price depends on guest count, menu, live counters, and service style. Share your event details for an exact quote.",
+      "DD Cookers catering starts at ₹350 per plate for a traditional South Indian wedding meal, and goes up to bigger multi-course banquets. The final price depends on guest count, menu, live counters, and service style. Share your event details for an exact price.",
   },
   {
     question: "How far in advance should I book a caterer for my wedding?",
@@ -38,7 +38,7 @@ const FAQS = [
   {
     question: "What are your operating hours?",
     answer:
-      "DD Cookers is open Monday to Sunday, 09:00 AM to 10:00 PM. You can call or WhatsApp +91 87542 57970 for a quote during these hours.",
+      "DD Cookers is open Monday to Sunday, 09:00 AM to 10:00 PM. You can call or WhatsApp +91 87542 57970 to book during these hours.",
   },
   {
     question: "Do you cater corporate events and house warmings?",

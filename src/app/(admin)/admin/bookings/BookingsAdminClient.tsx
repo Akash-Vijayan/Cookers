@@ -157,7 +157,7 @@ export default function BookingsAdminClient({ initialBookings }: BookingsAdminCl
             Manage Event <span className="font-serif italic text-brass">Bookings</span>
           </h1>
           <p className="text-sm text-foreground/60 mt-1">
-            Review quote requests, update catering status, and export booking sheets.
+            Review booking requests, update catering status, and export booking sheets.
           </p>
         </div>
         <button

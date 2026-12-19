@@ -66,7 +66,7 @@ export default function PackagesPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Packages' }]}
         eyebrow="Pricing plans"
         title={<>Wedding catering <span className="font-serif font-normal italic text-brass">packages & per-plate prices</span></>}
-        description="Choose a plan that fits your guest count and menu likes, or ask for a custom event quote."
+        description="Choose a plan that fits your guest count and menu likes, or ask for a custom event booking."
       />
 
       <div className="mx-auto mt-12 max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8">

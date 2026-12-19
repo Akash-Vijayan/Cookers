@@ -8,9 +8,9 @@ import { pageMeta } from '@/lib/seo';
 import { PACKAGES, SERVICES } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Online Catering Quote Calculator',
+  title: 'Online Catering Booking Form',
   description:
-    'Book your event catering online with DD Cookers. Pick guest counts, dates, and packages, then send your quote request. Get a free quote today.',
+    'Book your event catering online with DD Cookers. Pick guest counts, dates, and packages, then send your booking request. We reply within 24 hours.',
   path: '/booking',
 });
 
@@ -35,7 +35,7 @@ export default function BookingPage() {
             </h2>
             <p className="text-sm leading-relaxed text-foreground/75">
               Fill the four steps above: your event type, guest count and date, food choices,
-              and contact details. Our team checks the date, sends a free quote within 24
+              and contact details. Our team checks the date, calls you back within 24
               hours, and confirms your booking after a short call. Prefer to talk first? See
               our <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">catering packages</Link> or{' '}
               <Link href="/contact" className="font-semibold text-brass hover:text-carmine transition">contact us</Link> directly.
@@ -59,14 +59,14 @@ export default function BookingPage() {
         <FaqSection
           faqs={[
             {
-              question: 'Is the online quote free?',
+              question: 'Is the online booking free?',
               answer:
                 'Yes. Sending a booking request costs nothing and does not lock you in. We send your price, and you confirm only when you are happy.',
             },
             {
               question: 'What happens after I send my request?',
               answer:
-                'Our team calls you within 24 hours to confirm your date, menu choices, and final price. Your event is booked once you approve the quote.',
+                'Our team calls you within 24 hours to confirm your date, menu choices, and final price. Your event is booked once you confirm it.',
             },
             {
               question: 'Can I change my menu after booking?',
@@ -75,7 +75,7 @@ export default function BookingPage() {
             },
           ]}
           heading="Booking questions"
-          intro="Simple answers about our online catering quote form."
+          intro="Simple answers about our online catering booking form."
           id="booking-faq-heading"
         />
       </div>

@@ -500,7 +500,7 @@ export default function MenuClient({ initialItems }: MenuClientProps) {
       .join('\n\n');
 
     const lines = [
-      'Hello DD Cookers! I would like a quote for these dishes from your menu:',
+      'Hello DD Cookers! I would like to book these dishes from your menu:',
       '',
       sections,
       '',

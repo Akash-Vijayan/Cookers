@@ -120,7 +120,7 @@ export default function Navbar() {
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-carmine px-4 text-sm font-semibold text-bone transition-all duration-200 hover:-translate-y-0.5 hover:bg-bordeaux hover:shadow-md active:translate-y-0"
               >
                 <MessageSquare aria-hidden="true" className="h-4 w-4" />
-                Request a quote
+                Request a booking
               </button>
             </div>
  
@@ -131,7 +131,7 @@ export default function Navbar() {
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-carmine px-3 text-xs font-semibold text-bone transition-all duration-200 hover:-translate-y-0.5 hover:bg-bordeaux hover:shadow-md active:translate-y-0"
               >
                 <MessageSquare aria-hidden="true" className="h-4 w-4" />
-                <span className="hidden min-[360px]:inline">Quote</span>
+                <span className="hidden min-[360px]:inline">Booking</span>
               </button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
@@ -191,7 +191,7 @@ export default function Navbar() {
                   className="w-full flex items-center justify-center space-x-2 px-4 py-3.5 bg-carmine text-white rounded-xl font-medium text-sm cursor-pointer min-h-[44px] hover:brightness-105 transition-all"
                 >
                   <MessageSquare className="h-4 w-4" />
-                  <span>Request instant quote</span>
+                  <span>Request instant booking</span>
                 </button>
               </div>
             </div>

@@ -18,31 +18,39 @@ export default function FloatingWidgets() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [waUrl, setWaUrl] = useState('');
 
-  const handleFormSubmit = async (e: React.FormEvent) => {
+  const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
-    // Mock form submission (kept out of the console — names/phone numbers
-    // are personal data).
-    try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setSuccess(true);
-      setName('');
-      setPhone('');
-      setMessage('');
-      setDate('');
-      setTimeout(() => {
-        setSuccess(false);
-        closeQuote();
-      }, 2500);
-    } catch {
-      setError('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+    // No backend: the request opens WhatsApp, prefilled, so it reaches our
+    // team directly from the visitor's own device.
+    const text = [
+      'Hi DD Cookers! I would like to request a booking.',
+      '',
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Event: ${eventType}`,
+      `Guests: ${guestCount}`,
+      date ? `Date: ${date}` : '',
+      message.trim() ? `Details: ${message.trim()}` : '',
+    ].filter(Boolean).join('\n');
+    const url = `https://wa.me/918754257970?text=${encodeURIComponent(text)}`;
+    setWaUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+
+    setLoading(false);
+    setSuccess(true);
+    setName('');
+    setPhone('');
+    setMessage('');
+    setDate('');
+    setTimeout(() => {
+      setSuccess(false);
+      closeQuote();
+    }, 4000);
   };
 
   return (
@@ -52,7 +60,7 @@ export default function FloatingWidgets() {
       <div className="floating-fab fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4">
         {/* 1. WHATSAPP CHAT BUTTON */}
         <a
-          href="https://api.whatsapp.com/send?phone=+918754257970&text=Hello%20DD%20Cookers%2C%20I'd%20like%20to%20get%20a%20quick%20quote"
+          href="https://api.whatsapp.com/send?phone=+918754257970&text=Hello%20DD%20Cookers%2C%20I'd%20like%20to%20request%20a%20booking"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group shadow-primary/30"
@@ -90,7 +98,7 @@ export default function FloatingWidgets() {
               <div className="flex justify-between items-start">
                 <div className="space-y-1.5">
                   <span className="text-brass text-xs font-medium block">
-                    Free Quote
+                    Booking Request
                   </span>
                   <h3 className="font-serif italic text-3xl text-foreground">Create Your Feast</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -113,8 +121,16 @@ export default function FloatingWidgets() {
                   </div>
                   <h4 className="font-serif italic text-2xl text-foreground">Request Received</h4>
                   <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                    Thank you. We will check our dates and call you back within 12 hours.
+                    WhatsApp has opened with your details — press Send, and we will call you back within 12 hours.
                   </p>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-xs font-semibold text-brass hover:text-carmine transition"
+                  >
+                    Open WhatsApp again
+                  </a>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="space-y-6 text-xs font-semibold">

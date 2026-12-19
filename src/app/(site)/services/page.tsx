@@ -14,7 +14,7 @@ import { absoluteUrl, pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Catering & Cooking Services',
   description:
-    'Explore DD Cookers services: traditional cooking, complete catering, and live food stalls for 50 to 1000+ guests in Tirunelveli. Get a free quote.',
+    'Explore DD Cookers services: traditional cooking, complete catering, and live food stalls for 50 to 1000+ guests in Tirunelveli. Request a booking.',
   path: '/services',
 });
 
@@ -29,7 +29,7 @@ const SERVICE_FAQS = [
   {
     question: 'How much does catering cost per plate in Tirunelveli?',
     answer:
-      'Catering starts at ₹350 per plate for a traditional South Indian meal. Our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. Share your event details for an exact quote.',
+      'Catering starts at ₹350 per plate for a traditional South Indian meal. Our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. Share your event details for an exact price.',
   },
   {
     question: 'Which areas does DD Cookers serve?',
@@ -37,9 +37,9 @@ const SERVICE_FAQS = [
       'We serve Tirunelveli, Nagercoil, Kovalam, and Kanyakumari from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.',
   },
   {
-    question: 'How do I get a free quote?',
+    question: 'How do I make a booking?',
     answer:
-      'Call or WhatsApp 918754257970, or use our online booking form to send your event details. Our team calls you within 24 hours with a quote.',
+      'Call or WhatsApp 918754257970, or use our online booking form to send your event details. Our team calls you within 24 hours to confirm your booking.',
   },
 ];
 
@@ -176,8 +176,8 @@ export default function ServicesPage() {
               How we serve your event
             </h2>
             <p className="text-sm leading-relaxed text-foreground/75">
-              Tell us your date, guest count, and venue. Our team suggests a menu and sends a
-              free quote. Once you confirm, we taste-test the menu, cook fresh on the day, set
+              Tell us your date, guest count, and venue. Our team suggests a menu and sends the
+              full price. Once you confirm, we taste-test the menu, cook fresh on the day, set
               up your counters, serve your guests, and clean up everything after the meal.{' '}
               <Link href="/booking" className="font-semibold text-brass hover:text-carmine transition">Start your booking online</Link> in a few simple steps.
             </p>

@@ -202,7 +202,7 @@ export default function HeroQuoteForm() {
                 disabled={heroLoading}
                 className="group mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center space-x-2 rounded-md bg-carmine py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-bordeaux active:scale-[0.99]"
               >
-                <span>{heroLoading ? 'Submitting request...' : 'Get Instant Quote'}</span>
+                <span>{heroLoading ? 'Submitting request...' : 'Request a Booking'}</span>
                 {!heroLoading && (
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 text-white" />
                 )}

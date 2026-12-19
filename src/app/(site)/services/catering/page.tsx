@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Complete Wedding Catering Service',
   description:
-    'Complete event catering in Tirunelveli: floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleaning. Get a quote.',
+    'Complete event catering in Tirunelveli: floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleaning. Request a booking.',
   path: '/services/catering',
 });
 
@@ -93,7 +93,7 @@ export default function CateringServicePage() {
           </div>
           <div className="flex items-center space-x-3 shrink-0">
             <InquireServiceButton
-              label="Request Quote"
+              label="Request Booking"
               className="px-6 py-3 bg-bone text-cacao font-bold text-xs rounded-xl shadow hover:bg-white transition cursor-pointer"
             />
             <Link
@@ -112,8 +112,8 @@ export default function CateringServicePage() {
             How we serve your event
           </h2>
           <p className="text-sm leading-relaxed text-foreground/75">
-            Share your date, venue, and guest count. Our team suggests a menu and sends a free
-            quote. On the day, we reach the venue early, set up the buffet, serve your guests
+            Share your date, venue, and guest count. Our team suggests a menu and sends the full
+            price. On the day, we reach the venue early, set up the buffet, serve your guests
             with uniformed staff, and clear everything after the meal. Browse the full food
             list on our <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link> or
             compare <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">per-plate catering packages</Link> before you decide.

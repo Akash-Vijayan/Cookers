@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Live Food Stalls & Counters',
   description:
-    'Live food stalls and cooking counters in Tirunelveli: dosa, chaat, barbecue, popcorn, cotton candy, and dessert bars. Get a free quote.',
+    'Live food stalls and cooking counters in Tirunelveli: dosa, chaat, barbecue, popcorn, cotton candy, and dessert bars. Request a booking.',
   path: '/services/stall',
 });
 
@@ -86,7 +86,7 @@ export default function StallServicePage() {
 
           <div className="bg-card border border-border p-6 rounded-3xl space-y-6 shadow-sm">
             <div className="space-y-2">
-              <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Quote</span>
+              <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Request</span>
               <h3 className="font-extrabold text-lg text-foreground">Custom Live Stalls</h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
                 Set up your live stations. We handle small family get-togethers and big company events.
@@ -151,7 +151,7 @@ export default function StallServicePage() {
             {
               question: 'How much does a live food stall cost?',
               answer:
-                'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918754257970 for a free quote.',
+                'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918754257970 to request a booking.',
             },
             {
               question: 'Do stalls work for small parties too?',

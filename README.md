@@ -12,7 +12,7 @@ src/
 		api/          Shared API endpoints
 		layout.tsx    Root document, metadata, fonts, global CSS, and providers
 	components/     Shared interface components
-	context/        Authentication and quote state
+	context/        Authentication and booking-request state
 	lib/            Database and authentication utilities
 prisma/           Database schema and seed data
 public/           Static assets
@@ -36,7 +36,7 @@ The `(site)` and `(admin)` folders are Next.js route groups, so they organize la
 ## 📖 Page Architecture Breakdown (~100 Words per Module)
 
 ### 🏠 1. Homepage (`/`)
-The flagship landing page combines a high-resolution Kanniyakumari coastal sunrise hero background, an authoritative grounded founder portrait, an interactive instant catering quote estimator (`HeroQuoteForm`), animated count-up metrics, a curated package showcase with multi-dish modal teasers, and verified customer testimonials. Designed for maximum conversion and ultra-fast first contentful paint.
+The flagship landing page combines a high-resolution Kanniyakumari coastal sunrise hero background, an authoritative grounded founder portrait, an interactive instant catering booking estimator (`HeroQuoteForm`), animated count-up metrics, a curated package showcase with multi-dish modal teasers, and verified customer testimonials. Designed for maximum conversion and ultra-fast first contentful paint.
 
 ---
 
@@ -120,7 +120,7 @@ gallery stock photos) lives in `src/lib/site-data.mjs` and is baked into the
 static pages at build time. `npm run build` is simply the Next.js build plus
 the defer-scripts transform.
 
-The quote, booking, and contact forms have no backend either — on submit
+The booking, quote, and contact forms have no backend either — on submit
 they open WhatsApp (`wa.me/918754257970`) with the details prefilled, so
 every request reaches the business directly from the visitor's device.
 

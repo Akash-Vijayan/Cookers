@@ -531,7 +531,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                     disabled={loading}
                     className="flex items-center space-x-1.5 px-6 py-3 bg-gradient-to-r from-[#B32E33] to-[#6E151A] hover:brightness-105 text-bone rounded-xl font-bold text-xs transition disabled:opacity-50 cursor-pointer shadow-md"
                   >
-                    <span>{loading ? 'Submitting...' : 'Confirm & Request Quote'}</span>
+                    <span>{loading ? 'Submitting...' : 'Confirm & Request Booking'}</span>
                     <Send className="h-4 w-4" />
                   </button>
                 )}

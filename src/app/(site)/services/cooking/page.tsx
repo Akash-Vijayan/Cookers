@@ -86,7 +86,7 @@ export default function CookingServicePage() {
 
           <div className="bg-card border border-border p-6 rounded-3xl space-y-6 shadow-sm">
             <div className="space-y-2">
-              <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Quote</span>
+              <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Request</span>
               <h3 className="font-extrabold text-lg text-foreground">Custom Cooking Packages</h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
                 Plan your exact menu size and ingredients. We handle bulk cooking events from 50 to 5000+ guests in Tirunelveli.

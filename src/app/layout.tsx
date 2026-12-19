@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DD Cookers | Wedding Caterers in Tirunelveli",
     description:
-      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918754257970 for a free quote.",
+      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918754257970 to book your event.",
     url: SITE_URL,
     siteName: "DD Cookers",
     images: [
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DD Cookers | Wedding Caterers in Tirunelveli",
     description:
-      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918754257970 for a free quote.",
+      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918754257970 to book your event.",
     images: [absoluteUrl("/images/og-default.jpg")],
   },
   robots: {
