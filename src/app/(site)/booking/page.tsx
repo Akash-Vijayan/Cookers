@@ -18,7 +18,9 @@ export const metadata: Metadata = pageMeta({
 async function getBookingFormOptions() {
   'use cache';
   cacheTag('packages', 'services');
-  cacheLife('days');
+  // Build-time data: the Vercel runtime has no database, so a background
+  // re-render would cache empty options. Refreshes on the next deploy.
+  cacheLife({ revalidate: 315360000 });
   try {
     const packages = await prisma.package.findMany({
       orderBy: { price: 'asc' },

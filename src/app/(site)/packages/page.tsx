@@ -19,7 +19,9 @@ export const metadata: Metadata = pageMeta({
 async function getPackages() {
   'use cache';
   cacheTag('packages');
-  cacheLife('days');
+  // Build-time data: the Vercel runtime has no database, so a background
+  // re-render would cache the fallback list. Refreshes on the next deploy.
+  cacheLife({ revalidate: 315360000 });
   try {
     return await prisma.package.findMany({
       orderBy: { price: 'asc' },

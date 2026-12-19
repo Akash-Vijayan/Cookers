@@ -112,3 +112,23 @@ npm run build
 # Start production server
 npm start
 ```
+
+### Production deploys (Vercel etc.)
+
+`npm run build` runs `prisma db push` and seeds an **empty** database before
+`next build`, so the prerendered pages (menu, packages, gallery, booking) ship
+with real content even on a fresh host — no manual database setup needed. If
+the database already has data, the seed is skipped and nothing is wiped.
+
+To seed or reset a database manually:
+
+```bash
+npx prisma db push
+npx prisma db seed
+```
+
+> **Known limitation:** on Vercel the SQLite file only exists during the
+> build (the runtime filesystem is read-only and ephemeral). Page content is
+> baked into the prerendered HTML, but API **writes** — booking and contact
+> form submissions, admin login — fail at runtime until a persistent database
+> (e.g. Vercel Postgres / Neon) is attached.

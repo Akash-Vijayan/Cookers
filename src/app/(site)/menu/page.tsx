@@ -18,7 +18,10 @@ export const metadata: Metadata = pageMeta({
 async function getMenuItems() {
   'use cache';
   cacheTag('menu-items');
-  cacheLife('hours');
+  // The SQLite database exists only during the build on Vercel (the runtime
+  // has no database), so a background re-render would cache an empty menu.
+  // Keep the baked data until the next deploy or an admin revalidateTag.
+  cacheLife({ revalidate: 315360000 });
   try {
     return await prisma.menuItem.findMany({
       orderBy: { name: 'asc' },

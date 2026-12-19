@@ -62,7 +62,9 @@ async function getFolderItems(): Promise<GalleryPhoto[]> {
 async function getGalleryItems(): Promise<GalleryPhoto[]> {
   'use cache';
   cacheTag('gallery-items');
-  cacheLife('days');
+  // Build-time data: the Vercel runtime has no database, so a background
+  // re-render would drop the stock photos. Refreshes on the next deploy.
+  cacheLife({ revalidate: 315360000 });
   try {
     return await prisma.galleryItem.findMany({
       orderBy: { createdAt: 'desc' },
