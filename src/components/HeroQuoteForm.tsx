@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronDown, Calendar, ArrowRight, Check } from 'lucide-react';
 
 // WhatsApp business number (digits only, country code included)
-const WHATSAPP_NUMBER = '918754257970';
+const WHATSAPP_NUMBER = '918508404151';
 
 export default function HeroQuoteForm() {
   const [heroName, setHeroName] = useState('');

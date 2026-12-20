@@ -114,7 +114,7 @@ export default function StallServicePage() {
                 className="w-full py-3 bg-carmine hover:bg-carmine/90 text-bone text-xs font-bold rounded-xl shadow-md transition cursor-pointer flex items-center justify-center space-x-1.5"
               />
               <a
-                href="tel:+918754257970"
+                href="tel:+918508404151"
                 className="w-full py-3 border border-border hover:bg-foreground/5 text-foreground text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1.5"
               >
                 <Phone className="h-4 w-4 text-brass" />
@@ -151,7 +151,7 @@ export default function StallServicePage() {
             {
               question: 'How much does a live food stall cost?',
               answer:
-                'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918754257970 to request a booking.',
+                'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918508404151 to request a booking.',
             },
             {
               question: 'Do stalls work for small parties too?',

@@ -109,7 +109,7 @@ export default async function GalleryPage() {
             {
               question: 'How do I book DD Cookers for my event?',
               answer:
-                'Call or WhatsApp 918754257970, or send your event details through our online booking form. We reply within 24 hours to confirm your booking.',
+                'Call or WhatsApp 918508404151, or send your event details through our online booking form. We reply within 24 hours to confirm your booking.',
             },
           ]}
           heading="Gallery questions"

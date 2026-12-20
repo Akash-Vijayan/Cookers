@@ -39,7 +39,7 @@ const SERVICE_FAQS = [
   {
     question: 'How do I make a booking?',
     answer:
-      'Call or WhatsApp 918754257970, or use our online booking form to send your event details. Our team calls you within 24 hours to confirm your booking.',
+      'Call or WhatsApp 918508404151, or use our online booking form to send your event details. Our team calls you within 24 hours to confirm your booking.',
   },
 ];
 

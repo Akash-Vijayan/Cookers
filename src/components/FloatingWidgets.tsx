@@ -37,7 +37,7 @@ export default function FloatingWidgets() {
       date ? `Date: ${date}` : '',
       message.trim() ? `Details: ${message.trim()}` : '',
     ].filter(Boolean).join('\n');
-    const url = `https://wa.me/918754257970?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/918508404151?text=${encodeURIComponent(text)}`;
     setWaUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
 
@@ -60,7 +60,7 @@ export default function FloatingWidgets() {
       <div className="floating-fab fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4">
         {/* 1. WHATSAPP CHAT BUTTON */}
         <a
-          href="https://api.whatsapp.com/send?phone=+918754257970&text=Hello%20DD%20Cookers%2C%20I'd%20like%20to%20request%20a%20booking"
+          href="https://api.whatsapp.com/send?phone=+918508404151&text=Hello%20DD%20Cookers%2C%20I'd%20like%20to%20request%20a%20booking"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group shadow-primary/30"
@@ -74,7 +74,7 @@ export default function FloatingWidgets() {
 
         {/* 2. STICKY CALL BUTTON (mobile only) */}
         <a
-          href="tel:+918754257970"
+          href="tel:+918508404151"
           className="md:hidden bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center shadow-primary/30"
           aria-label="Call Us"
         >

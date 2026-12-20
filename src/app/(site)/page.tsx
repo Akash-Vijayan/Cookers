@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: HOME_TITLE,
     description:
-      'DD Cookers offers traditional catering in Tirunelveli since 2008. Weddings, company events, and family feasts. Call or WhatsApp 918754257970.',
+      'DD Cookers offers traditional catering in Tirunelveli since 2008. Weddings, company events, and family feasts. Call or WhatsApp 918508404151.',
     path: '/',
   }),
   // Absolute title bypasses the "%s | DD Cookers" template so the brand

@@ -19,7 +19,7 @@ export const BUSINESS = {
   legalName: 'DD Cookers',
   tagline:
     'Traditional catering and live cooking counters in Tirunelveli since 2008.',
-  telephone: '+91 87542 57970',
+  telephone: '+91 85084 04151',
   email: 'ddcookers@gmail.com',
   priceRange: '₹₹',
   currenciesAccepted: 'INR',

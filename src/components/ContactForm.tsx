@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 // WhatsApp business number (digits only, country code included)
-const WHATSAPP_NUMBER = '918754257970';
+const WHATSAPP_NUMBER = '918508404151';
 
 export default function ContactForm() {
   const [name, setName] = useState('');

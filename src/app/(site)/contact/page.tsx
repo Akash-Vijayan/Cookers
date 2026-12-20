@@ -10,7 +10,7 @@ import { BUSINESS, absoluteUrl, pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Contact & Location (Kanyakumari)',
   description:
-    'Get in touch with DD Cookers. Address: 6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari 629702, Tamil Nadu. Call or WhatsApp 918754257970.',
+    'Get in touch with DD Cookers. Address: 6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari 629702, Tamil Nadu. Call or WhatsApp 918508404151.',
   path: '/contact',
 });
 
@@ -38,7 +38,7 @@ const FAQS = [
   {
     question: "What are your operating hours?",
     answer:
-      "DD Cookers is open Monday to Sunday, 09:00 AM to 10:00 PM. You can call or WhatsApp +91 87542 57970 to book during these hours.",
+      "DD Cookers is open Monday to Sunday, 09:00 AM to 10:00 PM. You can call or WhatsApp +91 85084 04151 to book during these hours.",
   },
   {
     question: "Do you cater corporate events and house warmings?",
@@ -118,8 +118,8 @@ export default function ContactPage() {
               <div>
                 <h2 className="font-bold text-foreground text-base">Call / WhatsApp</h2>
                 <p className="text-xs text-foreground/70 mt-1 leading-relaxed">
-                  <a href="tel:+918754257970" className="inline-flex py-2 hover:text-brass transition font-bold text-foreground">
-                    +91 87542 57970
+                  <a href="tel:+918508404151" className="inline-flex py-2 hover:text-brass transition font-bold text-foreground">
+                    +91 85084 04151
                   </a>
                 </p>
               </div>

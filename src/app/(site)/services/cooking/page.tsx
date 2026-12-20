@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Bulk Cooking & Master Chef Services',
   description:
-    'Bulk cooking in Tirunelveli by master chefs. Traditional recipes for grand weddings, temple festivals, and family functions. Call 918754257970.',
+    'Bulk cooking in Tirunelveli by master chefs. Traditional recipes for grand weddings, temple festivals, and family functions. Call 918508404151.',
   path: '/services/cooking',
 });
 
@@ -114,7 +114,7 @@ export default function CookingServicePage() {
                 className="w-full py-3 bg-carmine hover:bg-carmine/90 text-bone text-xs font-bold rounded-xl shadow-md transition cursor-pointer flex items-center justify-center space-x-1.5"
               />
               <a
-                href="tel:+918754257970"
+                href="tel:+918508404151"
                 className="w-full py-3 border border-border hover:bg-foreground/5 text-foreground text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1.5"
               >
                 <Phone className="h-4 w-4 text-brass" />

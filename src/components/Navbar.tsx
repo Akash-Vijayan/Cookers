@@ -41,9 +41,9 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           {/* Left: Contact Info */}
           <div className="flex items-center space-x-6">
-            <a href="tel:+918754257970" className="flex items-center space-x-2 font-semibold hover:text-white">
+            <a href="tel:+918508404151" className="flex items-center space-x-2 font-semibold hover:text-white">
               <Phone className="h-3.5 w-3.5 text-primary" />
-              <span>+91 87542 57970</span>
+              <span>+91 85084 04151</span>
             </a>
             <a href="mailto:ddcookers@gmail.com" className="flex items-center space-x-2 font-semibold hover:text-white">
               <Mail className="h-3.5 w-3.5 text-primary" />
@@ -177,11 +177,11 @@ export default function Navbar() {
               <hr className="border-border/60 my-3" />
               <div className="space-y-2.5 pt-1">
                 <a
-                  href="tel:+918754257970"
+                  href="tel:+918508404151"
                   className="flex items-center justify-center space-x-2 py-3 border border-border rounded-xl text-sm font-medium text-foreground hover:bg-foreground/5 min-h-[44px] transition-colors"
                 >
                   <Phone className="h-4 w-4 text-brass" />
-                  <span>+91 87542 57970</span>
+                  <span>+91 85084 04151</span>
                 </a>
                 <button
                   onClick={() => {

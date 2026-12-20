@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Users, MapPin, ArrowRight, ArrowLeft, Send, CheckCircle2, IndianRupee, Sparkles } from 'lucide-react';
 
 // WhatsApp business number (digits only, country code included)
-const WHATSAPP_NUMBER = '918754257970';
+const WHATSAPP_NUMBER = '918508404151';
 
 interface Package {
   id: string;

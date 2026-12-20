@@ -121,7 +121,7 @@ static pages at build time. `npm run build` is simply the Next.js build plus
 the defer-scripts transform.
 
 The booking, quote, and contact forms have no backend either — on submit
-they open WhatsApp (`wa.me/918754257970`) with the details prefilled, so
+they open WhatsApp (`wa.me/918508404151`) with the details prefilled, so
 every request reaches the business directly from the visitor's device.
 
 The Prisma schema, seed script, and admin API routes stay in the repo for a

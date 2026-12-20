@@ -10,7 +10,7 @@ import { absoluteUrl, pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'About DD Cookers: Caterers since 2008',
   description:
-    'Learn about DD Cookers, our central kitchen, food safety rules, and expert chefs serving Tirunelveli since 2008. Call or WhatsApp 918754257970.',
+    'Learn about DD Cookers, our central kitchen, food safety rules, and expert chefs serving Tirunelveli since 2008. Call or WhatsApp 918508404151.',
   path: '/about',
 });
 

@@ -71,7 +71,7 @@ export default function BookingPage() {
             {
               question: 'Can I change my menu after booking?',
               answer:
-                'Yes. You can change dishes, add or remove live counters, and adjust guest counts until a few days before your event. Just call or WhatsApp 918754257970.',
+                'Yes. You can change dishes, add or remove live counters, and adjust guest counts until a few days before your event. Just call or WhatsApp 918508404151.',
             },
           ]}
           heading="Booking questions"

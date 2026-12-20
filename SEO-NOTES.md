@@ -94,7 +94,7 @@ Target: **title ≤ 60 chars** (including `| DD Cookers`), **description 120–1
 | `/services/cooking` | Double brand, 73 chars | `Bulk Cooking & Master Chef Services \| DD Cookers` | Add location |
 | `/services/stall` | Double brand (54) | `Live Food Stalls & Counters \| DD Cookers` | "Live Stalls" → "Live food stalls & cooking counters" |
 
-Meta description notes: `/gallery` is 166 chars (trim). All others are within range but most lack a CTA — add "Call/WhatsApp 918754257970" or "Get a free quote" style endings where natural (keep plain English).
+Meta description notes: `/gallery` is 166 chars (trim). All others are within range but most lack a CTA — add "Call/WhatsApp 918508404151" or "Get a free quote" style endings where natural (keep plain English).
 
 ---
 
@@ -133,7 +133,7 @@ Meta description notes: `/gallery` is 166 chars (trim). All others are within ra
 ## 6. P0/P1 — Off-site & local SEO (mostly outside the codebase)
 
 1. **Google Search Console + GA4 are not installed** (no `gtag`/verification meta anywhere). Without GSC you cannot see queries, indexing errors, or measure any of this work. Add: verification meta in `src/app/layout.tsx` metadata (or a verification file in `public/`), then submit `sitemap.xml`.
-2. **Google Business Profile** — claim/verify, primary category "Caterer"/"Wedding caterer", NAP **exactly** matching the site schema: *6/20, Chukkuparai Therivilai, Agastheeswaram, Kovalam, Tamil Nadu 629701*, hours Mon–Sun 09:00–22:00, phone +91 87542 57970, real photos, regular posts. This is the single biggest local ranking factor for a catering business.
+2. **Google Business Profile** — claim/verify, primary category "Caterer"/"Wedding caterer", NAP **exactly** matching the site schema: *6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari, Tamil Nadu 629702*, hours Mon–Sun 09:00–22:00, phone +91 85084 04151, real photos, regular posts. This is the single biggest local ranking factor for a catering business.
 3. **Reviews:** systematize genuine Google reviews (review link/QR after each event) and reply to every review.
 4. **Citations / NAP consistency:** same name-address-phone on Justdial, Sulekha, IndiaMart, Facebook, Instagram, wedding directories. Fix `sameAs` placeholders (see §4.1).
 5. **⚠️ Geo/keyword mismatch — client decision needed:** the registered address (PIN **629701**, Kovalam/Agastheeswaram) is in **Kanyakumari district**, while the site's primary keywords are "**Caterers in Tirunelveli**" (Tirunelveli city is ~40 km away). `areaServed` lists both. Decide the primary target:
@@ -171,7 +171,7 @@ Meta description notes: `/gallery` is 166 chars (trim). All others are within ra
 
 - **Keep all 11 pages at Lighthouse 100/100/100/100.** Verify with `npx tsc --noEmit`, `npx eslint`, `npm run build` (**never bare `next build`** — it skips `scripts/defer-scripts.mjs` and regresses LCP/fonts), then a Lighthouse CLI sweep. Metadata/head changes are cheap, but new above-the-fold content or images are not.
 - **Plain, easy English copy.** Keep prices, place names, brand, Tamil/cultural terms and SEO keywords. When editing text only, don't change code structure/`className`/`hrefs`.
-- Phone/WhatsApp everywhere: **918754257970** (`+91 87542 57970`, `tel:+918754257970`) — still temporary while the client tests.
+- Phone/WhatsApp everywhere: **918508404151** (`+91 85084 04151`, `tel:+918508404151`) — still temporary while the client tests.
 - Keep brass/carmine brand, `ADMIN_UI_ENABLED = false`, guest-only booking, no customer registration.
 - Do **not** fabricate reviews/ratings in schema.
 - Don't break `scripts/defer-scripts.mjs` (font subsetting + preload logic) or the menu LCP eager/fetchPriority handling in `src/app/(site)/menu/MenuClient.tsx`.

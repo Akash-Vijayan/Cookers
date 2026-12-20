@@ -11,7 +11,7 @@ import { PACKAGES } from '@/lib/site-data.mjs';
 export const metadata: Metadata = pageMeta({
   title: 'Catering Packages & Per-Plate Prices',
   description:
-    'Browse DD Cookers Silver, Gold, and Platinum catering packages with per-plate prices for weddings and feasts. Call or WhatsApp 918754257970.',
+    'Browse DD Cookers Silver, Gold, and Platinum catering packages with per-plate prices for weddings and feasts. Call or WhatsApp 918508404151.',
   path: '/packages',
 });
 
@@ -34,7 +34,7 @@ const PACKAGE_FAQS = [
   {
     question: 'How do I book a package?',
     answer:
-      'Pick a package and book online, or call or WhatsApp 918754257970. Our team confirms your date and menu within 24 hours.',
+      'Pick a package and book online, or call or WhatsApp 918508404151. Our team confirms your date and menu within 24 hours.',
   },
 ];
 

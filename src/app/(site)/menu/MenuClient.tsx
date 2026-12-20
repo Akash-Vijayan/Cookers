@@ -21,7 +21,7 @@ interface MenuClientProps {
 }
 
 // WhatsApp business number (digits only, country code included)
-const WHATSAPP_NUMBER = '918754257970';
+const WHATSAPP_NUMBER = '918508404151';
 // Persist the visitor's menu selection across page navigations
 const STORAGE_KEY = 'dd-menu-selection';
 
