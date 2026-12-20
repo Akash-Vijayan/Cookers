@@ -3,6 +3,7 @@
 import React, { useEffect, useSyncExternalStore, useState } from 'react';
 import Link from 'next/link';
 import { Users, MapPin, ArrowRight, ArrowLeft, Send, CheckCircle2, IndianRupee, Sparkles } from 'lucide-react';
+import { formatDateLong, formatTime12 } from '@/lib/formatDate';
 
 // WhatsApp business number (digits only, country code included)
 const WHATSAPP_NUMBER = '918508404151';
@@ -126,22 +127,27 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
     // reaches our team directly from the visitor's own device.
     setLoading(true);
     const lines = [
-      'Hi DD Cookers! I would like to request a booking.',
+      'Hi DD Cookers! I visited your website and would like to request a free catering estimate.',
       '',
+      'Contact Details',
       `Name: ${customerName.trim()}`,
       `Phone: ${customerPhone.trim()}`,
-      customerEmail.trim() ? `Email: ${customerEmail.trim()}` : '',
+      ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
+      '',
+      'Event Details',
       `Event: ${eventType}`,
-      `Date: ${date} ${time}`,
-      `Venue: ${venue}`,
       `Guests: ${guestCount}`,
+      `Venue: ${venue}`,
+      `Date: ${formatDateLong(date)}, ${formatTime12(time)}`,
       selectedPkg
         ? `Package: ${selectedPkg.name} (₹${selectedPkg.price} per plate)`
         : 'Package: Custom',
       `Estimated total: ₹${estimatedTotal.toLocaleString('en-IN')}`,
-      selectedAddons.length > 0 ? `Add-ons: ${selectedAddons.join(', ')}` : '',
-      specialRequests.trim() ? `Notes: ${specialRequests.trim()}` : '',
-    ].filter(Boolean).join('\n');
+      ...(selectedAddons.length > 0 ? [`Add-ons: ${selectedAddons.join(', ')}`] : []),
+      ...(specialRequests.trim() ? [`Notes: ${specialRequests.trim()}`] : []),
+      '',
+      'Looking forward to your quotation. Thank you!',
+    ].join('\n');
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
     setWaUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');

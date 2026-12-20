@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useQuote } from '@/context/QuoteContext';
 import { X, Phone, CheckCircle2, MessageSquare, ChevronDown, Calendar, ArrowRight } from 'lucide-react';
+import { formatDateLong } from '@/lib/formatDate';
 
 export default function FloatingWidgets() {
   const { isOpen, closeQuote } = useQuote();
@@ -28,15 +29,20 @@ export default function FloatingWidgets() {
     // No backend: the request opens WhatsApp, prefilled, so it reaches our
     // team directly from the visitor's own device.
     const text = [
-      'Hi DD Cookers! I would like to request a booking.',
+      'Hi DD Cookers! I visited your website and would like to request a free catering estimate.',
       '',
+      'Contact Details',
       `Name: ${name}`,
       `Phone: ${phone}`,
+      '',
+      'Event Details',
       `Event: ${eventType}`,
       `Guests: ${guestCount}`,
-      date ? `Date: ${date}` : '',
-      message.trim() ? `Details: ${message.trim()}` : '',
-    ].filter(Boolean).join('\n');
+      ...(message.trim() ? [`Venue / Details: ${message.trim()}`] : []),
+      ...(date ? [`Date: ${formatDateLong(date)}`] : []),
+      '',
+      'Looking forward to your quotation. Thank you!',
+    ].join('\n');
     const url = `https://wa.me/918508404151?text=${encodeURIComponent(text)}`;
     setWaUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -60,7 +66,7 @@ export default function FloatingWidgets() {
       <div className="floating-fab fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4">
         {/* 1. WHATSAPP CHAT BUTTON */}
         <a
-          href="https://api.whatsapp.com/send?phone=+918508404151&text=Hello%20DD%20Cookers%2C%20I'd%20like%20to%20request%20a%20booking"
+          href="https://api.whatsapp.com/send?phone=+918508404151&text=Hi%20DD%20Cookers!%20I%20visited%20your%20website%20and%20would%20like%20to%20request%20a%20free%20catering%20estimate.%0A%0ALooking%20forward%20to%20your%20quotation.%20Thank%20you!"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group shadow-primary/30"

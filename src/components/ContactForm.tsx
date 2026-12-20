@@ -24,7 +24,18 @@ export default function ContactForm() {
 
     // No backend: the message opens in WhatsApp, prefilled, so it reaches
     // us directly from the visitor's own device.
-    const text = ['Hi DD Cookers!', '', `Name: ${name}`, `Contact: ${email}`, '', message].join('\n');
+    const text = [
+      'Hi DD Cookers! I visited your website and would like to request a free catering estimate.',
+      '',
+      'Contact Details',
+      `Name: ${name}`,
+      `Contact: ${email}`,
+      '',
+      'Event Details',
+      message,
+      '',
+      'Looking forward to your quotation. Thank you!',
+    ].join('\n');
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     setWaUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');

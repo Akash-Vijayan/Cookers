@@ -500,15 +500,19 @@ export default function MenuClient({ initialItems }: MenuClientProps) {
       .join('\n\n');
 
     const lines = [
-      'Hello DD Cookers! I would like to book these dishes from your menu:',
+      'Hi DD Cookers! I visited your website and would like to request a free catering estimate.',
       '',
+      'Menu Items',
       sections,
       '',
     ];
-    if (occasion) lines.push(`Occasion: ${occasion}`);
-    if (eventDate) lines.push(`Date: ${formatEventDate(eventDate)}`);
-    if (guests) lines.push(`Guests: ${guests}`);
-    lines.push('', 'Please share the estimated price. Thank you!');
+    const eventBits = [
+      ...(occasion ? [`Occasion: ${occasion}`] : []),
+      ...(eventDate ? [`Date: ${formatEventDate(eventDate)}`] : []),
+      ...(guests ? [`Guests: ${guests}`] : []),
+    ];
+    if (eventBits.length > 0) lines.push('Event Details', ...eventBits, '');
+    lines.push('Looking forward to your quotation. Thank you!');
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   };

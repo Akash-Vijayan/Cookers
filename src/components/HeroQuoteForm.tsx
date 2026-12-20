@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Calendar, ArrowRight, Check } from 'lucide-react';
+import { formatDateLong } from '@/lib/formatDate';
 
 // WhatsApp business number (digits only, country code included)
 const WHATSAPP_NUMBER = '918508404151';
@@ -25,14 +26,19 @@ export default function HeroQuoteForm() {
     // No backend: the estimate request opens in WhatsApp, prefilled, so it
     // reaches our catering manager directly (also kept out of the console).
     const text = [
-      'Hi DD Cookers! I would like a free catering estimate.',
+      'Hi DD Cookers! I visited your website and would like to request a free catering estimate.',
       '',
+      'Contact Details',
       `Name: ${heroName}`,
       `Phone: ${heroPhone}`,
+      '',
+      'Event Details',
       `Event: ${heroEvent}`,
       `Guests: ${heroGuests}`,
-      `Venue: ${heroLocation}`,
-      `Date: ${heroDate}`,
+      ...(heroLocation.trim() ? [`Venue: ${heroLocation.trim()}`] : []),
+      `Date: ${formatDateLong(heroDate)}`,
+      '',
+      'Looking forward to your quotation. Thank you!',
     ].join('\n');
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     setHeroWaUrl(url);
