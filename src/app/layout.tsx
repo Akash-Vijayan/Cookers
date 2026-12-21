@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Fraunces, Noto_Serif_Tamil } from "next/font/google";
+import { Geist, Fraunces, Noto_Serif_Tamil, Fredoka } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import JsonLd from "@/components/JsonLd";
@@ -33,6 +33,15 @@ const notoSerifTamil = Noto_Serif_Tamil({
   display: "swap",
   // Only used by the home page's Tamil pull-quote, far below the fold.
   // Preloading it on every route added 51.8KB to the LCP request graph.
+  preload: false,
+});
+
+// Brand wordmark font — only the "DD Cookers" name in the navbar and
+// footer uses it, so keep it off the critical path like the other faces.
+const fredoka = Fredoka({
+  variable: "--font-brand",
+  subsets: ["latin"],
+  display: "swap",
   preload: false,
 });
 
@@ -181,7 +190,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${fraunces.variable} ${notoSerifTamil.variable} h-full scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} ${notoSerifTamil.variable} ${fredoka.variable} h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <head>
