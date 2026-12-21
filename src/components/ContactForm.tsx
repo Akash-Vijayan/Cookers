@@ -29,7 +29,7 @@ export default function ContactForm() {
       '',
       'Contact Details',
       `Name: ${name}`,
-      `Contact: ${email}`,
+      `Phone: ${email}`,
       '',
       'Event Details',
       message,
@@ -92,14 +92,14 @@ export default function ContactForm() {
 
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-foreground/75 block">
-            Email / Contact No.
+            Phone / WhatsApp No.
           </label>
           <input
             type="text"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="e.g. you@example.com / +91 98765 43210"
+            placeholder="e.g. +91 98765 43210"
             className="w-full bg-input-bg/90 border border-border/80 focus:border-carmine focus:ring-1 focus:ring-carmine text-xs text-foreground placeholder:text-muted-foreground/40 px-4 py-3 rounded-xl outline-none transition"
           />
         </div>

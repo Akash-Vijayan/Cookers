@@ -20,7 +20,6 @@ export const CONTACT = {
   phone: '+91 85084 04151',
   phoneHref: 'tel:+918508404151',
   email: 'ddcookers@gmail.com',
-  emailHref: 'mailto:ddcookers@gmail.com',
   address: '6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari-629702, Tamil Nadu',
   hours: 'Mon-Sun (09:00 AM - 10:00 PM)',
 };

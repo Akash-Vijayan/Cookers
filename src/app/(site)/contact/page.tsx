@@ -132,11 +132,11 @@ export default function ContactPage() {
                 <Mail className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="font-bold text-foreground text-base">Email Queries</h2>
+                <h2 className="font-bold text-foreground text-base">Email</h2>
                 <p className="text-xs text-foreground/70 mt-1 leading-relaxed">
-                  <a href="mailto:ddcookers@gmail.com" className="inline-flex py-2 hover:text-brass transition text-foreground font-medium">
+                  <span className="inline-flex py-2 text-foreground font-medium">
                     ddcookers@gmail.com
-                  </a>
+                  </span>
                 </p>
               </div>
             </div>

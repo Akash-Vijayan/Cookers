@@ -149,9 +149,9 @@ export default function Footer() {
             </li>
             <li className="flex items-center space-x-3">
               <Mail className="h-4 w-4 text-brass shrink-0" />
-              <a href={CONTACT.emailHref} className="inline-flex items-center py-1.5 text-bone/75 hover:text-brass transition-colors">
+              <span className="inline-flex items-center py-1.5 text-bone/75">
                 {CONTACT.email}
-              </a>
+              </span>
             </li>
             <li className="flex items-center space-x-3 text-bone/75">
               <Clock className="h-4 w-4 text-brass shrink-0" />

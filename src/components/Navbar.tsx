@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useQuote } from '@/context/QuoteContext';
-import { Menu, X, Phone, MessageSquare, Mail, MapPin, Clock } from 'lucide-react';
+import { Menu, X, Phone, MessageSquare, MapPin, Clock } from 'lucide-react';
 
 export default function Navbar() {
   const { openQuote } = useQuote();
@@ -45,9 +45,9 @@ export default function Navbar() {
               <Phone className="h-3.5 w-3.5 text-primary" />
               <span>+91 85084 04151</span>
             </a>
-            <a href="mailto:ddcookers@gmail.com" className="flex items-center space-x-2 font-semibold hover:text-white">
-              <Mail className="h-3.5 w-3.5 text-primary" />
-              <span>ddcookers@gmail.com</span>
+            <a href="https://wa.me/918508404151?text=Hi%20DD%20Cookers!%20I%20visited%20your%20website%20and%20would%20like%20to%20request%20a%20free%20catering%20estimate." className="flex items-center space-x-2 font-semibold hover:text-white">
+              <MessageSquare className="h-3.5 w-3.5 text-primary" />
+              <span>WhatsApp Us</span>
             </a>
           </div>
           
