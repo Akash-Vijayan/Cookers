@@ -181,7 +181,7 @@ export default function HeroQuoteForm() {
                     required
                     value={heroLocation}
                     onChange={(e) => setHeroLocation(e.target.value)}
-                    placeholder="e.g. Palayamkottai"
+                    placeholder="e.g. Nagercoil"
                     className="w-full rounded-md border border-border bg-input-bg px-4 py-2 text-sm text-foreground outline-none transition placeholder:text-foreground/45 focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>

@@ -15,10 +15,10 @@ export default function AreasWeServe() {
         Areas we serve
       </h2>
       <p className="mt-4 text-sm leading-relaxed text-foreground/75">
-        We serve <strong className="font-semibold text-foreground/90">Tirunelveli</strong>,{' '}
-        <strong className="font-semibold text-foreground/90">Nagercoil</strong>,{' '}
-        <strong className="font-semibold text-foreground/90">Kovalam</strong>, and{' '}
-        <strong className="font-semibold text-foreground/90">Kanyakumari</strong>, plus nearby
+        We serve <strong className="font-semibold text-foreground/90">Kanyakumari</strong>{' '}
+        district, including{' '}
+        <strong className="font-semibold text-foreground/90">Nagercoil</strong> and{' '}
+        <strong className="font-semibold text-foreground/90">Kovalam</strong>, plus nearby
         places across Tamil Nadu. Our kitchen is based in Yezhusattupathu, Kanyakumari, and we travel
         to your venue with hot-food carriers and full setup.{' '}
         <Link href="/contact" className="font-semibold text-brass hover:text-carmine transition">

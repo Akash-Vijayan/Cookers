@@ -37,7 +37,7 @@ const MENU_PACKAGES: MenuPackage[] = [
     popularFor: 'Weddings & Receptions',
     heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1000&q=80',
     keyDishes: [
-      { name: 'Special Tirunelveli Wheat Halwa', description: 'Made with 100% pure cow ghee & Thamirabarani river water recipe', tag: 'Signature' },
+      { name: 'Special Kanyakumari Wheat Halwa', description: 'Made with 100% pure cow ghee & Thamirabarani river water recipe', tag: 'Signature' },
       { name: 'Seeraga Samba Mutton Biryani', description: 'Slow-cooked in a copper pot over a real wood fire', tag: 'Bestseller' },
       { name: 'Traditional Ennai Kathirikai', description: 'Smoky roasted brinjal curry with stone-ground sesame spice', tag: 'Traditional' },
       { name: 'Kathirikai Gotsu & Poriyal', description: 'Fresh seasonal vegetables cooked with hand-ground spices', tag: 'Home Style' },

@@ -154,7 +154,7 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
         eyebrow="Our past events"
         title={<>Photos from real weddings & <span className="font-serif font-normal italic text-brass">events we catered</span></>}
-        description="A look back at the weddings, receptions, house warmings, and corporate celebrations we've catered across Tirunelveli."
+        description="A look back at the weddings, receptions, house warmings, and corporate celebrations we've catered across Kanyakumari."
       />
 
       {/* Main Content */}

@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Live Food Stalls & Counters',
   description:
-    'Live food stalls and cooking counters in Tirunelveli: dosa, chaat, barbecue, popcorn, cotton candy, and dessert bars. Request a booking.',
+    'Live food stalls and cooking counters in Kanyakumari: dosa, chaat, barbecue, popcorn, cotton candy, and dessert bars. Request a booking.',
   path: '/services/stall',
 });
 
@@ -30,7 +30,7 @@ export default function StallServicePage() {
     <div className="bg-background min-h-screen text-foreground pt-28 lg:pt-36 pb-16">
       <ServiceJsonLd
         name="Live Food Stalls"
-        description="Live cooking stations and street-food counters in Tirunelveli — dosa grills, pani puri, chaat, filter coffee, and custom stall designs."
+        description="Live cooking stations and street-food counters in Kanyakumari — dosa grills, pani puri, chaat, filter coffee, and custom stall designs."
         slug="/services/stall"
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">

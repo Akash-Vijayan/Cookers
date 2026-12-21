@@ -19,7 +19,7 @@ export default function ServiceJsonLd({ name, description, slug }: ServiceJsonLd
     description,
     serviceType: name,
     url,
-    areaServed: { '@type': 'City', name: 'Tirunelveli' },
+    areaServed: { '@type': 'City', name: 'Kanyakumari' },
     provider: { '@id': `${absoluteUrl('/')}#business` },
   };
 

@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 
 const FAQS = [
   {
-    question: "How much does catering cost per plate in Tirunelveli?",
+    question: "How much does catering cost per plate in Kanyakumari?",
     answer:
       "DD Cookers catering starts at ₹350 per plate for a traditional South Indian wedding meal, and goes up to bigger multi-course banquets. The final price depends on guest count, menu, live counters, and service style. Share your event details for an exact price.",
   },
@@ -28,7 +28,7 @@ const FAQS = [
   {
     question: "Which areas does DD Cookers serve?",
     answer:
-      "We serve Tirunelveli, Kovalam, Nagercoil, and surrounding areas across Tamil Nadu from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.",
+      "We serve all of Kanyakumari district, including Kovalam and Nagercoil, plus surrounding areas across Tamil Nadu from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.",
   },
   {
     question: "Do you provide live cooking counters and banana leaf feasts?",

@@ -18,7 +18,7 @@ export const BUSINESS = {
   name: 'DD Cookers',
   legalName: 'DD Cookers',
   tagline:
-    'Traditional catering and live cooking counters in Tirunelveli since 2010.',
+    'Traditional catering and live cooking counters in Kanyakumari since 2010.',
   telephone: '+91 85084 04151',
   email: 'ddcookers@gmail.com',
   priceRange: '₹₹',
@@ -41,7 +41,7 @@ export const BUSINESS = {
     longitude: 77.5556,
   },
   // Matches the visible "Areas we serve" copy on the site.
-  areaServed: ['Tirunelveli', 'Nagercoil', 'Kovalam', 'Kanyakumari', 'Tamil Nadu'],
+  areaServed: ['Kanyakumari', 'Nagercoil', 'Kovalam', 'Tamil Nadu'],
   // Matches the "Operating Hours" card on the contact page (Mon–Sun, 09:00–22:00)
   openingHours: 'Mo-Su 09:00-22:00',
   openingHoursSpecification: [

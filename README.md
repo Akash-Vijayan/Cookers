@@ -1,6 +1,6 @@
 # DD Cookers — High-Performance Luxury Catering Platform
 
-DD Cookers is a premier full-stack catering and event hospitality web platform built for exceptional speed, pristine luxury aesthetics, and seamless lead generation in Tirunelveli and Tamil Nadu.
+DD Cookers is a premier full-stack catering and event hospitality web platform built for exceptional speed, pristine luxury aesthetics, and seamless lead generation in Kanyakumari and Tamil Nadu.
 
 ## Project Structure
 
@@ -41,7 +41,7 @@ The flagship landing page combines a high-resolution Kanniyakumari coastal sunri
 ---
 
 ### 🏛️ 2. About Us Page (`/about`)
-Showcases DD Cookers' culinary journey since 2010 in Tirunelveli. Features our modern 2000+ sq. ft. central kitchen capability, mass-meal thermal transport capacity (5000+ guests/day), core company values (Purity, Promptness, Culinary Artistry), and profiles of our master chef team with verified kitchen experience badges.
+Showcases DD Cookers' culinary journey since 2010 in Kanyakumari. Features our modern 2000+ sq. ft. central kitchen capability, mass-meal thermal transport capacity (5000+ guests/day), core company values (Purity, Promptness, Culinary Artistry), and profiles of our master chef team with verified kitchen experience badges.
 
 ---
 
@@ -56,7 +56,7 @@ An interactive, ultra-fast searchable digital menu presenting traditional South 
 ---
 
 ### 📸 5. Visual Portfolio & Gallery (`/gallery`)
-A responsive masonry image showcase exhibiting real banquets, lavish floral buffet tables, charcoal grill setups, and live dessert stations across Tirunelveli. Features high-speed category filtering, full-screen lightbox modal preview, and an Instagram community connection card.
+A responsive masonry image showcase exhibiting real banquets, lavish floral buffet tables, charcoal grill setups, and live dessert stations across Kanyakumari. Features high-speed category filtering, full-screen lightbox modal preview, and an Instagram community connection card.
 
 ---
 

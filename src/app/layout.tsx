@@ -44,17 +44,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DD Cookers | Wedding Caterers in Tirunelveli",
+    default: "DD Cookers | Wedding Caterers in Kanyakumari",
     template: "%s | DD Cookers",
   },
   description:
-    "DD Cookers is a top catering service in Tirunelveli since 2010. We provide tasty, hygienic, and low-cost catering for weddings, birthday parties, company events, and family dinners.",
+    "DD Cookers is a top catering service in Kanyakumari since 2010. We provide tasty, hygienic, and low-cost catering for weddings, birthday parties, company events, and family dinners.",
   keywords: [
-    "Caterers in Tirunelveli",
-    "Best Caterers in Tirunelveli",
-    "Catering Services in Tirunelveli",
-    "Wedding Caterers in Tirunelveli",
-    "Wedding Catering services in Tirunelveli",
+    "Caterers in Kanyakumari",
+    "Best Caterers in Kanyakumari",
+    "Catering Services in Kanyakumari",
+    "Wedding Caterers in Kanyakumari",
+    "Wedding Catering services in Kanyakumari",
     "Corporate Catering",
     "House Warming Catering",
   ],
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   // domain is live and the site is added to Search Console, e.g.
   // verification: { google: "XXXXXXXXXXXXXXXX" },
   openGraph: {
-    title: "DD Cookers | Wedding Caterers in Tirunelveli",
+    title: "DD Cookers | Wedding Caterers in Kanyakumari",
     description:
       "Good food, neat setups, and trained servers since 2010. Call or WhatsApp 918508404151 to book your event.",
     url: SITE_URL,
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
         url: absoluteUrl("/images/og-default.jpg"),
         width: 1200,
         height: 630,
-        alt: "DD Cookers — wedding catering in Tirunelveli",
+        alt: "DD Cookers — wedding catering in Kanyakumari",
       },
     ],
     locale: "en_IN",
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DD Cookers | Wedding Caterers in Tirunelveli",
+    title: "DD Cookers | Wedding Caterers in Kanyakumari",
     description:
       "Good food, neat setups, and trained servers since 2010. Call or WhatsApp 918508404151 to book your event.",
     images: [absoluteUrl("/images/og-default.jpg")],

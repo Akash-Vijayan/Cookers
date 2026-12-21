@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Bulk Cooking & Master Chef Services',
   description:
-    'Bulk cooking in Tirunelveli by master chefs. Traditional recipes for grand weddings, temple festivals, and family functions. Call 918508404151.',
+    'Bulk cooking in Kanyakumari by master chefs. Traditional recipes for grand weddings, temple festivals, and family functions. Call 918508404151.',
   path: '/services/cooking',
 });
 
@@ -30,7 +30,7 @@ export default function CookingServicePage() {
     <div className="bg-background min-h-screen text-foreground pt-28 lg:pt-36 pb-16">
       <ServiceJsonLd
         name="Cooking Services"
-        description="Traditional bulk cooking in Tirunelveli — master chefs, strict hygiene, custom recipes, and big-batch preparation for 50 to 5000+ guests."
+        description="Traditional bulk cooking in Kanyakumari — master chefs, strict hygiene, custom recipes, and big-batch preparation for 50 to 5000+ guests."
         slug="/services/cooking"
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
@@ -50,7 +50,7 @@ export default function CookingServicePage() {
             Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Bulk cooking & master chef <span className="font-serif italic text-brass">service in Tirunelveli</span>
+            Bulk cooking & master chef <span className="font-serif italic text-brass">service in Kanyakumari</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
             Enjoy traditional cooking the traditional way, in any quantity. We cook in bulk with old family recipes and trained chef teams to make your feast great.
@@ -89,14 +89,14 @@ export default function CookingServicePage() {
               <span className="text-brass text-[10px] font-black uppercase tracking-wider block">Booking Request</span>
               <h3 className="font-extrabold text-lg text-foreground">Custom Cooking Packages</h3>
               <p className="text-xs text-foreground/70 leading-relaxed">
-                Plan your exact menu size and ingredients. We handle bulk cooking events from 50 to 5000+ guests in Tirunelveli.
+                Plan your exact menu size and ingredients. We handle bulk cooking events from 50 to 5000+ guests in Kanyakumari.
               </p>
             </div>
             
             <div className="space-y-3 text-xs font-bold text-foreground/85">
               <div className="flex justify-between border-b border-border/50 pb-2.5">
                 <span className="text-foreground/70">Service Location</span>
-                <span>Tirunelveli & Surroundings</span>
+                <span>Kanyakumari & Surroundings</span>
               </div>
               <div className="flex justify-between border-b border-border/50 pb-2.5">
                 <span className="text-foreground/70">Ingredient Options</span>

@@ -181,7 +181,7 @@ export const MENU_ITEMS = [
   {
     "id": "aatukaal-biryani-seeraga-samba",
     "name": "Aatukaal Biryani (Seeraga Samba)",
-    "description": "Tirunelveli-style goat leg biryani with aromatic seeraga samba rice.",
+    "description": "Kanyakumari-style goat leg biryani with aromatic seeraga samba rice.",
     "category": "Special Biryani",
     "availability": true,
     "dietaryTag": "NON_VEG",
@@ -226,7 +226,7 @@ export const MENU_ITEMS = [
   {
     "id": "idiyappam-biryani",
     "name": "Idiyappam Biryani",
-    "description": "String hoppers infused with biryani spices — a unique Tirunelveli specialty.",
+    "description": "String hoppers infused with biryani spices — a unique Kanyakumari specialty.",
     "category": "Special Biryani",
     "availability": true,
     "dietaryTag": "NON_VEG",
@@ -334,7 +334,7 @@ export const MENU_ITEMS = [
   {
     "id": "marunthu-soru",
     "name": "Marunthu Soru",
-    "description": "Medicinal rice cooked with herbs and traditional spices — a Tirunelveli specialty.",
+    "description": "Medicinal rice cooked with herbs and traditional spices — a Kanyakumari specialty.",
     "category": "Rice Varieties",
     "availability": true,
     "dietaryTag": "VEG",

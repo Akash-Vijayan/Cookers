@@ -10,17 +10,17 @@
 
 | # | URL | Rendered `<title>` | Len | Meta description len | H1 | Words | JSON-LD |
 |---|-----|--------------------|-----|----------------------|----|-------|---------|
-| 1 | `/` | Best Catering Service & Wedding Caterer in Tirunelveli \| DD Cookers | 67 | 143 | "Serving Smiles & Delicious Feasts For Your Special Days." | 707 | CateringService, WebSite |
-| 2 | `/menu` | Catering Menu & Food Items \| DD Cookers Tirunelveli \| **DD Cookers** | 64 | 132 | "Our catering menu" | 1413 | CateringService, Menu |
-| 3 | `/gallery` | Our Past Events & Photo Gallery \| DD Cookers Catering Tirunelveli \| **DD Cookers** | 78 | **166** | "Events in frame" | 248 | CateringService |
-| 4 | `/about` | About Us \| DD Cookers Catering Services Tirunelveli \| **DD Cookers** | 64 | 124 | "About DD Cookers" | 372 | CateringService |
-| 5 | `/booking` | Online Event Booking & Catering Calculator \| DD Cookers Tirunelveli \| **DD Cookers** | **80** | 159 | "Plan Your Event Catering" | **118** | CateringService |
+| 1 | `/` | Best Catering Service & Wedding Caterer in Kanyakumari \| DD Cookers | 67 | 143 | "Serving Smiles & Delicious Feasts For Your Special Days." | 707 | CateringService, WebSite |
+| 2 | `/menu` | Catering Menu & Food Items \| DD Cookers Kanyakumari \| **DD Cookers** | 64 | 132 | "Our catering menu" | 1413 | CateringService, Menu |
+| 3 | `/gallery` | Our Past Events & Photo Gallery \| DD Cookers Catering Kanyakumari \| **DD Cookers** | 78 | **166** | "Events in frame" | 248 | CateringService |
+| 4 | `/about` | About Us \| DD Cookers Catering Services Kanyakumari \| **DD Cookers** | 64 | 124 | "About DD Cookers" | 372 | CateringService |
+| 5 | `/booking` | Online Event Booking & Catering Calculator \| DD Cookers Kanyakumari \| **DD Cookers** | **80** | 159 | "Plan Your Event Catering" | **118** | CateringService |
 | 6 | `/contact` | Contact Us & Location \| DD Cookers Catering Kovalam \| **DD Cookers** | 64 | 148 | "Contact DD Cookers" | 324 | CateringService, FAQPage, LocalBusiness |
-| 7 | `/packages` | Catering Packages & Per-Plate Pricing \| DD Cookers Tirunelveli \| **DD Cookers** | 75 | 140 | "Catering packages" | 277 | CateringService |
-| 8 | `/services` | Catering & Cooking Services \| DD Cookers Tirunelveli \| **DD Cookers** | 65 | 127 | "Catering services" | 244 | CateringService |
-| 9 | `/services/catering` | Complete Catering Service \| DD Cookers Tirunelveli \| **DD Cookers** | 63 | 150 | "Catering Services" | **164** | CateringService, Service, BreadcrumbList |
-| 10 | `/services/cooking` | Bulk Cooking & Master Chef Services \| DD Cookers Tirunelveli \| **DD Cookers** | 73 | 123 | "Cooking Services" | **194** | CateringService, Service, BreadcrumbList |
-| 11 | `/services/stall` | Live Food Stalls \| DD Cookers Tirunelveli \| **DD Cookers** | 54 | 138 | "Live Stalls" | **195** | CateringService, Service, BreadcrumbList |
+| 7 | `/packages` | Catering Packages & Per-Plate Pricing \| DD Cookers Kanyakumari \| **DD Cookers** | 75 | 140 | "Catering packages" | 277 | CateringService |
+| 8 | `/services` | Catering & Cooking Services \| DD Cookers Kanyakumari \| **DD Cookers** | 65 | 127 | "Catering services" | 244 | CateringService |
+| 9 | `/services/catering` | Complete Catering Service \| DD Cookers Kanyakumari \| **DD Cookers** | 63 | 150 | "Catering Services" | **164** | CateringService, Service, BreadcrumbList |
+| 10 | `/services/cooking` | Bulk Cooking & Master Chef Services \| DD Cookers Kanyakumari \| **DD Cookers** | 73 | 123 | "Cooking Services" | **194** | CateringService, Service, BreadcrumbList |
+| 11 | `/services/stall` | Live Food Stalls \| DD Cookers Kanyakumari \| **DD Cookers** | 54 | 138 | "Live Stalls" | **195** | CateringService, Service, BreadcrumbList |
 
 **What is already good (do not break):**
 - Canonical tag present and correct on **all 11 pages**.
@@ -53,7 +53,7 @@
 ### 2.2 🔴 `og:url` and `og:title` are wrong on 10 of 11 pages
 Only `src/app/(site)/page.tsx` defines `openGraph`. Every other page inherits the layout-level object, so **all subpages share the home page's social tags**:
 - `og:url` = `https://ddcookers.com` on every page (should be the page URL)
-- `og:title` = "DD Cookers | Best Catering Service & Wedding Caterer in Tirunelveli" on every page
+- `og:title` = "DD Cookers | Best Catering Service & Wedding Caterer in Kanyakumari" on every page
 - `twitter:title` / `twitter:description` likewise = home's
 
 Sharing `/packages` on WhatsApp/Twitter/Facebook shows the wrong title and links to the home page.
@@ -65,13 +65,13 @@ Sharing `/packages` on WhatsApp/Twitter/Facebook shows the wrong title and links
 
 ### 2.4 🔴 Title duplication: `| DD Cookers ... | DD Cookers`
 `src/app/layout.tsx` defines `title: { template: "%s | DD Cookers" }` **and** 10 page titles already end with `| DD Cookers ...`. Result, e.g.:
-- `/menu` → `Catering Menu & Food Items | DD Cookers Tirunelveli | DD Cookers`
+- `/menu` → `Catering Menu & Food Items | DD Cookers Kanyakumari | DD Cookers`
 - `/booking` → 80 chars (Google cuts ~at 60)
 
 **Fix:** strip the trailing `| DD Cookers…` from each page's `title` string (keep the location/keyword part); the template appends the brand once. Also shorten long titles (see table in §3).
 
 ### 2.5 🔴 `/admin/login` is indexable with the wrong title
-`curl /admin/login` → `<meta name="robots" content="index, follow"/>` and `<title>DD Cookers | Best Catering Service & Wedding Caterer in Tirunelveli</title>` (it has **no** `metadata` export, so it inherits the home defaults). `robots.txt` disallows `/admin/`, which actually *prevents Google from seeing* any noindex we add — the standard pattern is: **keep the URL crawlable and add `robots: { index: false }`**, or leave the robots.txt block and accept it may still surface as a bare URL.
+`curl /admin/login` → `<meta name="robots" content="index, follow"/>` and `<title>DD Cookers | Best Catering Service & Wedding Caterer in Kanyakumari</title>` (it has **no** `metadata` export, so it inherits the home defaults). `robots.txt` disallows `/admin/`, which actually *prevents Google from seeing* any noindex we add — the standard pattern is: **keep the URL crawlable and add `robots: { index: false }`**, or leave the robots.txt block and accept it may still surface as a bare URL.
 **Fix:** add `export const metadata` to `src/app/(admin)/admin/login/page.tsx` with `robots: { index: false, follow: false }` and a plain title ("Admin Login | DD Cookers"), and remove `/admin/` from the `robots.txt` disallow list so the noindex is honored (keep `/api/` disallowed).
 
 ---
@@ -82,15 +82,15 @@ Target: **title ≤ 60 chars** (including `| DD Cookers`), **description 120–1
 
 | Page | Issue | Suggested title (≤60 incl. brand) | H1 suggestion |
 |------|-------|-----------------------------------|---------------|
-| `/` | Title 67; H1 is a slogan with no keyword | `Wedding Caterers in Tirunelveli \| DD Cookers` | Keep slogan as a visual line but make the H1 keyword-bearing, e.g. "Wedding Catering & Live Food Counters in Tirunelveli" (plain English) |
+| `/` | Title 67; H1 is a slogan with no keyword | `Wedding Caterers in Kanyakumari \| DD Cookers` | Keep slogan as a visual line but make the H1 keyword-bearing, e.g. "Wedding Catering & Live Food Counters in Kanyakumari" (plain English) |
 | `/menu` | Double brand (64) | `Catering Menu & Food Prices \| DD Cookers` | "Our catering menu" → "DD Cookers catering menu & per-plate prices" |
-| `/gallery` | Double brand, 78 chars, desc 166 | `Event Photo Gallery \| DD Cookers Tirunelveli` | "Events in frame" → "Photos from real weddings & events we catered" |
+| `/gallery` | Double brand, 78 chars, desc 166 | `Event Photo Gallery \| DD Cookers Kanyakumari` | "Events in frame" → "Photos from real weddings & events we catered" |
 | `/about` | Double brand (64) | `About DD Cookers — Caterers since 2010` | OK |
 | `/booking` | Double brand, 80 chars, only 118 words | `Online Catering Quote Calculator \| DD Cookers` | OK ("Plan Your Event Catering") |
 | `/contact` | Double brand (64) | `Contact & Location \| DD Cookers Kovalam` | OK |
 | `/packages` | Double brand, 75 chars | `Catering Packages & Per-Plate Prices \| DD Cookers` | "Catering packages" → "Wedding catering packages & per-plate prices" |
 | `/services` | Double brand (65) | `Catering & Cooking Services \| DD Cookers` | OK |
-| `/services/catering` | Double brand (63) | `Complete Wedding Catering Service \| DD Cookers` | Add location: "Complete catering service in Tirunelveli" |
+| `/services/catering` | Double brand (63) | `Complete Wedding Catering Service \| DD Cookers` | Add location: "Complete catering service in Kanyakumari" |
 | `/services/cooking` | Double brand, 73 chars | `Bulk Cooking & Master Chef Services \| DD Cookers` | Add location |
 | `/services/stall` | Double brand (54) | `Live Food Stalls & Counters \| DD Cookers` | "Live Stalls" → "Live food stalls & cooking counters" |
 
@@ -120,11 +120,11 @@ Meta description notes: `/gallery` is 166 chars (trim). All others are within ra
 
 **Heading structure:** `/services/*` have only 1 `<h2>`, `/gallery` only 1. Add keyword-bearing H2 sections, e.g. "What's included", "How we serve your event", "Areas we serve", "FAQ".
 
-**Internal links:** nav/footer give ~10 links/page, but add **contextual in-body links** with descriptive anchors (e.g. from `/services/catering` → `/menu`, `/packages`; from `/packages` → `/booking`), plus "Areas we serve" text mentioning Tirunelveli, Nagercoil, Kovalam, Kanyakumari (the `areaServed` list in `src/lib/seo.ts` should be visible as text too, not only schema).
+**Internal links:** nav/footer give ~10 links/page, but add **contextual in-body links** with descriptive anchors (e.g. from `/services/catering` → `/menu`, `/packages`; from `/packages` → `/booking`), plus "Areas we serve" text mentioning Kanyakumari, Nagercoil, Kovalam, Kanyakumari (the `areaServed` list in `src/lib/seo.ts` should be visible as text too, not only schema).
 
 **Hreflang / language:** site is `lang="en"`; the Tamil quote block should carry `lang="ta"` on its element (a11y + signals). No hreflang needed while there's only one language.
 
-**No blog / no fresh content** — biggest long-term ranking lever: articles like "Wedding catering in Tirunelveli — per-plate prices", "House warming catering menu ideas", "How many servers for a 500-guest wedding". Also enables GSC impressions data.
+**No blog / no fresh content** — biggest long-term ranking lever: articles like "Wedding catering in Kanyakumari — per-plate prices", "House warming catering menu ideas", "How many servers for a 500-guest wedding". Also enables GSC impressions data.
 
 **404 page** uses Next's default ("404: This page could not be found.") — add `src/app/not-found.tsx` with the brand, a link home, and the top service links (good for UX and keeps link equity).
 
@@ -136,9 +136,9 @@ Meta description notes: `/gallery` is 166 chars (trim). All others are within ra
 2. **Google Business Profile** — claim/verify, primary category "Caterer"/"Wedding caterer", NAP **exactly** matching the site schema: *6/20, Chukkuparai Therivilai, Yezhusattupathu, Kanyakumari, Tamil Nadu 629702*, hours Mon–Sun 09:00–22:00, phone +91 85084 04151, real photos, regular posts. This is the single biggest local ranking factor for a catering business.
 3. **Reviews:** systematize genuine Google reviews (review link/QR after each event) and reply to every review.
 4. **Citations / NAP consistency:** same name-address-phone on Justdial, Sulekha, IndiaMart, Facebook, Instagram, wedding directories. Fix `sameAs` placeholders (see §4.1).
-5. **⚠️ Geo/keyword mismatch — client decision needed:** the registered address (PIN **629701**, Kovalam/Agastheeswaram) is in **Kanyakumari district**, while the site's primary keywords are "**Caterers in Tirunelveli**" (Tirunelveli city is ~40 km away). `areaServed` lists both. Decide the primary target:
-   - If most events are in Tirunelveli → keep Tirunelveli but add Nagercoil/Kanyakumari/Kovalam keywords and confirm the GBP location is correct.
-   - If most are local → make Kovalam/Nagercoil/Kanyakumari the primary keywords; ranking for "Tirunelveli" from a Kanyakumari-district address is harder and may mismatch GBP.
+5. **⚠️ Geo/keyword mismatch — client decision needed:** the registered address (PIN **629701**, Kovalam/Agastheeswaram) is in **Kanyakumari district**, while the site's primary keywords are "**Caterers in Kanyakumari**" (Kanyakumari city is ~40 km away). `areaServed` lists both. Decide the primary target:
+   - If most events are in Kanyakumari → keep Kanyakumari but add Nagercoil/Kanyakumari/Kovalam keywords and confirm the GBP location is correct.
+   - If most are local → make Kovalam/Nagercoil/Kanyakumari the primary keywords; ranking for "Kanyakumari" from a Kanyakumari-district address is harder and may mismatch GBP.
    Keep both geographies in content either way; just pick one to lead titles/H1s.
 
 ---
@@ -180,7 +180,7 @@ Meta description notes: `/gallery` is 166 chars (trim). All others are within ra
 ## 9. Open questions for the client
 
 1. Is `ddcookers.com` (or another domain) actually purchased? What is the final live URL?
-2. Primary target city: **Tirunelveli** or **Kovalam/Nagercoil/Kanyakumari** (address is Kanyakumari district)? (§6.5)
+2. Primary target city: **Kanyakumari** or **Kovalam/Nagercoil/Kanyakumari** (address is Kanyakumari district)? (§6.5)
 3. Real social profile URLs for Facebook/YouTube (or remove them from schema)?
 4. Can we get a branded 1200×630 share image and real event photos for OG?
 5. Is Google Search Console / GA4 / Google Business Profile already set up (by them or a previous agency)?

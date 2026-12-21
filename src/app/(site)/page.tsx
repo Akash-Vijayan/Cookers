@@ -18,13 +18,13 @@ import StatsSection from '@/components/StatsSection';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_URL, pageMeta } from '@/lib/seo';
 
-const HOME_TITLE = 'Wedding Caterers in Tirunelveli';
+const HOME_TITLE = 'Wedding Caterers in Kanyakumari';
 
 export const metadata: Metadata = {
   ...pageMeta({
     title: HOME_TITLE,
     description:
-      'DD Cookers offers traditional catering in Tirunelveli since 2010. Weddings, company events, and family feasts. Call or WhatsApp 918508404151.',
+      'DD Cookers offers traditional catering in Kanyakumari since 2010. Weddings, company events, and family feasts. Call or WhatsApp 918508404151.',
     path: '/',
   }),
   // Absolute title bypasses the "%s | DD Cookers" template so the brand
@@ -165,7 +165,7 @@ export default function HomePage() {
                 <div className="inline-flex items-center space-x-2 px-3.5 py-1 border border-brass/40 rounded-full">
                   <span className="h-1.5 w-1.5 rounded-full bg-brass" />
                   <span className="text-[11px] sm:text-xs font-medium tracking-wide text-brass">
-                    Trusted caterer in Tirunelveli since 2010
+                    Trusted caterer in Kanyakumari since 2010
                   </span>
                 </div>
 

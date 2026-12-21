@@ -14,7 +14,7 @@ import { GALLERY_STOCK } from '@/lib/site-data.mjs';
 export const metadata: Metadata = pageMeta({
   title: 'Event Photo Gallery',
   description:
-    'Photos from real DD Cookers events: wedding receptions, banquets, live cooking counters, and buffet setups across Tirunelveli. See our work.',
+    'Photos from real DD Cookers events: wedding receptions, banquets, live cooking counters, and buffet setups across Kanyakumari. See our work.',
   path: '/gallery',
 });
 
@@ -29,7 +29,7 @@ interface GalleryPhoto {
 
 // Reads real event photos dropped into public/images/events/.
 // Naming convention: "Category - Caption.jpg"
-//   e.g. "Weddings - Reception at Palayamkottai.jpg"
+//   e.g. "Weddings - Reception at Nagercoil.jpg"
 // Files without " - " fall under the "Events" category using the file name as caption.
 async function getFolderItems(): Promise<GalleryPhoto[]> {
   'use cache';
@@ -99,7 +99,7 @@ export default async function GalleryPage() {
             {
               question: 'Are these photos from real DD Cookers events?',
               answer:
-                'Yes. They are from weddings, receptions, house warmings, and company events we have catered across Tirunelveli and nearby areas.',
+                'Yes. They are from weddings, receptions, house warmings, and company events we have catered across Kanyakumari and nearby areas.',
             },
             {
               question: 'Can my event be photographed like these?',

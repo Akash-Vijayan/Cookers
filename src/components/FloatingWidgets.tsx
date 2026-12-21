@@ -108,7 +108,7 @@ export default function FloatingWidgets() {
                   </span>
                   <h3 className="font-serif italic text-3xl text-foreground">Create Your Feast</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Tell us about your event in Tirunelveli, and our head chef will call you directly.
+                    Tell us about your event in Kanyakumari, and our head chef will call you directly.
                   </p>
                 </div>
                 <button
@@ -248,7 +248,7 @@ export default function FloatingWidgets() {
 
             <div className="pt-6 border-t border-primary/10 text-center">
               <span className="text-xs text-foreground/70 font-medium">
-                DD Cookers &bull; Est. 2010 &bull; Tirunelveli
+                DD Cookers &bull; Est. 2010 &bull; Kanyakumari
               </span>
             </div>
 

@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Complete Wedding Catering Service',
   description:
-    'Complete event catering in Tirunelveli: floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleaning. Request a booking.',
+    'Complete event catering in Kanyakumari: floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleaning. Request a booking.',
   path: '/services/catering',
 });
 
@@ -30,7 +30,7 @@ export default function CateringServicePage() {
     <div className="bg-background min-h-screen text-foreground pt-28 lg:pt-36 pb-16">
       <ServiceJsonLd
         name="Catering Services"
-        description="Complete event catering in Tirunelveli — buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleanup."
+        description="Complete event catering in Kanyakumari — buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleanup."
         slug="/services/catering"
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
@@ -50,7 +50,7 @@ export default function CateringServicePage() {
             Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Complete catering <span className="font-serif italic text-brass">service in Tirunelveli</span>
+            Complete catering <span className="font-serif italic text-brass">service in Kanyakumari</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
             Top-quality care and professional serving. We take care of food layout, crockery, and cleanups for your celebrations.
@@ -130,7 +130,7 @@ export default function CateringServicePage() {
                 'Buffet setup with decorations, uniformed servers, quality crockery and cutlery, banana leaf spreads on request, hot-food transport, and full cleaning after the event.',
             },
             {
-              question: 'How much does wedding catering cost per plate in Tirunelveli?',
+              question: 'How much does wedding catering cost per plate in Kanyakumari?',
               answer:
                 'Traditional catering starts at ₹350 per plate, and our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. The final price depends on your menu and guest count.',
             },

@@ -14,7 +14,7 @@ import { absoluteUrl, pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Catering & Cooking Services',
   description:
-    'Explore DD Cookers services: traditional cooking, complete catering, and live food stalls for 50 to 1000+ guests in Tirunelveli. Request a booking.',
+    'Explore DD Cookers services: traditional cooking, complete catering, and live food stalls for 50 to 1000+ guests in Kanyakumari. Request a booking.',
   path: '/services',
 });
 
@@ -27,14 +27,14 @@ const SERVICE_FAQS = [
       'We offer three services: traditional bulk cooking, complete event catering with servers and buffet setup, and live food stalls for weddings and parties.',
   },
   {
-    question: 'How much does catering cost per plate in Tirunelveli?',
+    question: 'How much does catering cost per plate in Kanyakumari?',
     answer:
       'Catering starts at ₹350 per plate for a traditional South Indian meal. Our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. Share your event details for an exact price.',
   },
   {
     question: 'Which areas does DD Cookers serve?',
     answer:
-      'We serve Tirunelveli, Nagercoil, Kovalam, and Kanyakumari from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.',
+      'We serve all of Kanyakumari district, including Nagercoil and Kovalam, from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.',
   },
   {
     question: 'How do I make a booking?',
@@ -92,7 +92,7 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
         eyebrow="What we offer"
         title={<>Catering <span className="font-serif font-normal italic text-brass">services</span></>}
-        description="Pro cooking, complete catering, and live food stalls for groups of 50 to 1000+ guests in Tirunelveli."
+        description="Pro cooking, complete catering, and live food stalls for groups of 50 to 1000+ guests in Kanyakumari."
       />
 
       {/* Services List Grid */}

@@ -299,7 +299,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
                         required
                         value={venue}
                         onChange={(e) => setVenue(e.target.value)}
-                        placeholder="e.g. Grand Banquet Hall, Palayamkottai"
+                        placeholder="e.g. Grand Banquet Hall, Nagercoil"
                         className="w-full pl-10 pr-4 py-3 bg-card border border-border rounded-xl focus:outline-none focus:border-carmine focus:ring-1 focus:ring-carmine/30 text-sm text-foreground placeholder:text-foreground/40"
                       />
                     </div>
