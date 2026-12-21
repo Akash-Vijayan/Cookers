@@ -85,7 +85,7 @@ Target: **title ≤ 60 chars** (including `| DD Cookers`), **description 120–1
 | `/` | Title 67; H1 is a slogan with no keyword | `Wedding Caterers in Tirunelveli \| DD Cookers` | Keep slogan as a visual line but make the H1 keyword-bearing, e.g. "Wedding Catering & Live Food Counters in Tirunelveli" (plain English) |
 | `/menu` | Double brand (64) | `Catering Menu & Food Prices \| DD Cookers` | "Our catering menu" → "DD Cookers catering menu & per-plate prices" |
 | `/gallery` | Double brand, 78 chars, desc 166 | `Event Photo Gallery \| DD Cookers Tirunelveli` | "Events in frame" → "Photos from real weddings & events we catered" |
-| `/about` | Double brand (64) | `About DD Cookers — Caterers since 2008` | OK |
+| `/about` | Double brand (64) | `About DD Cookers — Caterers since 2010` | OK |
 | `/booking` | Double brand, 80 chars, only 118 words | `Online Catering Quote Calculator \| DD Cookers` | OK ("Plan Your Event Catering") |
 | `/contact` | Double brand (64) | `Contact & Location \| DD Cookers Kovalam` | OK |
 | `/packages` | Double brand, 75 chars | `Catering Packages & Per-Plate Prices \| DD Cookers` | "Catering packages" → "Wedding catering packages & per-plate prices" |

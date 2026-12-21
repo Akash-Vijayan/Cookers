@@ -23,8 +23,13 @@ export default function Footer() {
                 className="h-full w-auto object-contain brightness-110"
               />
             </div>
-            <span className="text-lg font-bold tracking-wider uppercase font-serif text-bone group-hover:text-brass transition">
-              {SITE_NAME}
+            <span className="flex flex-col leading-none">
+              <span className="text-lg font-bold tracking-wider uppercase font-serif text-bone group-hover:text-brass transition">
+                {SITE_NAME}
+              </span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-bone/80">
+                Since 2010
+              </span>
             </span>
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-bone/70">

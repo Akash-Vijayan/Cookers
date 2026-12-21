@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s | DD Cookers",
   },
   description:
-    "DD Cookers is a top catering service in Tirunelveli since 2008. We provide tasty, hygienic, and low-cost catering for weddings, birthday parties, company events, and family dinners.",
+    "DD Cookers is a top catering service in Tirunelveli since 2010. We provide tasty, hygienic, and low-cost catering for weddings, birthday parties, company events, and family dinners.",
   keywords: [
     "Caterers in Tirunelveli",
     "Best Caterers in Tirunelveli",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DD Cookers | Wedding Caterers in Tirunelveli",
     description:
-      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918508404151 to book your event.",
+      "Good food, neat setups, and trained servers since 2010. Call or WhatsApp 918508404151 to book your event.",
     url: SITE_URL,
     siteName: "DD Cookers",
     images: [
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DD Cookers | Wedding Caterers in Tirunelveli",
     description:
-      "Good food, neat setups, and trained servers since 2008. Call or WhatsApp 918508404151 to book your event.",
+      "Good food, neat setups, and trained servers since 2010. Call or WhatsApp 918508404151 to book your event.",
     images: [absoluteUrl("/images/og-default.jpg")],
   },
   robots: {

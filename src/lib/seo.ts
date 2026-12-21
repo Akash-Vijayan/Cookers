@@ -18,13 +18,13 @@ export const BUSINESS = {
   name: 'DD Cookers',
   legalName: 'DD Cookers',
   tagline:
-    'Traditional catering and live cooking counters in Tirunelveli since 2008.',
+    'Traditional catering and live cooking counters in Tirunelveli since 2010.',
   telephone: '+91 85084 04151',
   email: 'ddcookers@gmail.com',
   priceRange: '₹₹',
   currenciesAccepted: 'INR',
   paymentAccepted: 'Cash, UPI, Bank transfer',
-  foundingDate: '2008',
+  foundingDate: '2010',
   image: `${SITE_URL}/images/logo.png`,
   logo: `${SITE_URL}/images/logo.png`,
   // Verified address (matches contact page + existing CateringService schema)

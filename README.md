@@ -41,7 +41,7 @@ The flagship landing page combines a high-resolution Kanniyakumari coastal sunri
 ---
 
 ### 🏛️ 2. About Us Page (`/about`)
-Showcases DD Cookers' culinary journey since 2008 in Tirunelveli. Features our modern 2000+ sq. ft. central kitchen capability, mass-meal thermal transport capacity (5000+ guests/day), core company values (Purity, Promptness, Culinary Artistry), and profiles of our master chef team with verified kitchen experience badges.
+Showcases DD Cookers' culinary journey since 2010 in Tirunelveli. Features our modern 2000+ sq. ft. central kitchen capability, mass-meal thermal transport capacity (5000+ guests/day), core company values (Purity, Promptness, Culinary Artistry), and profiles of our master chef team with verified kitchen experience badges.
 
 ---
 

@@ -8,9 +8,9 @@ import JsonLd from '@/components/JsonLd';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'About DD Cookers: Caterers since 2008',
+  title: 'About DD Cookers: Caterers since 2010',
   description:
-    'Learn about DD Cookers, our central kitchen, food safety rules, and expert chefs serving Tirunelveli since 2008. Call or WhatsApp 918508404151.',
+    'Learn about DD Cookers, our central kitchen, food safety rules, and expert chefs serving Tirunelveli since 2010. Call or WhatsApp 918508404151.',
   path: '/about',
 });
 
@@ -59,7 +59,7 @@ export default function AboutPage() {
           '@id': `${absoluteUrl('/about')}#about`,
           name: 'About DD Cookers',
           description:
-            'DD Cookers is a traditional catering and live cooking service in Tirunelveli, running since 2008 with a central kitchen, master chefs, and 50+ trained servers.',
+            'DD Cookers is a traditional catering and live cooking service in Tirunelveli, running since 2010 with a central kitchen, master chefs, and 50+ trained servers.',
           url: absoluteUrl('/about'),
           about: { '@id': `${absoluteUrl('/')}#business` },
         }}
@@ -69,7 +69,7 @@ export default function AboutPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
         eyebrow="Our story"
         title={<>About <span className="font-serif font-normal italic text-brass">DD Cookers</span></>}
-        description="Bringing top catering and live cooking stations to Tirunelveli since 2008."
+        description="Bringing top catering and live cooking stations to Tirunelveli since 2010."
       />
 
       {/* 2. Story & Timeline */}
@@ -77,10 +77,10 @@ export default function AboutPage() {
         <div className="space-y-6">
           <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Our Journey</span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground leading-tight">
-            Serving Happiness Since <span className="font-serif italic text-brass">2008</span>
+            Serving Happiness Since <span className="font-serif italic text-brass">2010</span>
           </h2>
           <p className="text-foreground/80 leading-relaxed text-sm md:text-base">
-            DD Cookers started in 2008 in Tirunelveli with one clear goal: to bring delicious, authentic flavors together with fun live cooking shows. Over the years, we grew from small birthday parties to multi-cuisine buffet menus for big wedding receptions and corporate events.
+            DD Cookers started in 2010 in Tirunelveli with one clear goal: to bring delicious, authentic flavors together with fun live cooking shows. Over the years, we grew from small birthday parties to multi-cuisine buffet menus for big wedding receptions and corporate events.
           </p>
           <p className="text-foreground/75 leading-relaxed text-sm">
             We work from a modern central kitchen with hot-food carriers to serve hot dishes. Whether it is a small housewarming of 50 guests or a grand reception of 1000+, we give every event the same cooking care.
@@ -88,7 +88,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
             <div className="border-l-4 border-brass pl-4">
               <h3 className="font-extrabold text-lg text-brass">Established</h3>
-              <p className="text-xs text-foreground/70 mt-1">Catering since 2008 in Tirunelveli.</p>
+              <p className="text-xs text-foreground/70 mt-1">Catering since 2010 in Tirunelveli.</p>
             </div>
             <div className="border-l-4 border-carmine pl-4">
               <h3 className="font-extrabold text-lg text-carmine">Kitchen Scale</h3>

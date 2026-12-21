@@ -86,9 +86,14 @@ export default function Navbar() {
                   priority
                 />
               </div>
-                <span className="text-lg font-bold uppercase text-foreground transition-colors group-hover:text-brass sm:text-xl">
-                DD Cookers
-              </span>
+                <span className="flex flex-col leading-none">
+                  <span className="text-lg font-bold uppercase text-foreground transition-colors group-hover:text-brass sm:text-xl">
+                    DD Cookers
+                  </span>
+                  <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-brass">
+                    Since 2010
+                  </span>
+                </span>
             </Link>
  
             {/* Navigation Links (Centered) */}

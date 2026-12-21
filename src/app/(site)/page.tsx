@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: HOME_TITLE,
     description:
-      'DD Cookers offers traditional catering in Tirunelveli since 2008. Weddings, company events, and family feasts. Call or WhatsApp 918508404151.',
+      'DD Cookers offers traditional catering in Tirunelveli since 2010. Weddings, company events, and family feasts. Call or WhatsApp 918508404151.',
     path: '/',
   }),
   // Absolute title bypasses the "%s | DD Cookers" template so the brand
@@ -165,7 +165,7 @@ export default function HomePage() {
                 <div className="inline-flex items-center space-x-2 px-3.5 py-1 border border-brass/40 rounded-full">
                   <span className="h-1.5 w-1.5 rounded-full bg-brass" />
                   <span className="text-[11px] sm:text-xs font-medium tracking-wide text-brass">
-                    Trusted caterer in Tirunelveli since 2008
+                    Trusted caterer in Tirunelveli since 2010
                   </span>
                 </div>
 
@@ -410,8 +410,8 @@ export default function HomePage() {
               />
             </div>
             <div className="absolute -bottom-4 -left-4 bg-card border border-brass/30 p-4 shadow-xl flex flex-col space-y-1 max-w-[180px] z-10 rounded-2xl">
-              <span className="text-xs font-semibold text-brass block">Since 2008</span>
-              <span className="font-serif italic text-3xl text-foreground font-bold">2008</span>
+              <span className="text-xs font-semibold text-brass block">Since 2010</span>
+              <span className="font-serif italic text-3xl text-foreground font-bold">2010</span>
             </div>
           </div>
 

@@ -248,7 +248,7 @@ export default function FloatingWidgets() {
 
             <div className="pt-6 border-t border-primary/10 text-center">
               <span className="text-xs text-foreground/70 font-medium">
-                DD Cookers &bull; Est. 2008 &bull; Tirunelveli
+                DD Cookers &bull; Est. 2010 &bull; Tirunelveli
               </span>
             </div>
 
