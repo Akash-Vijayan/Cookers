@@ -4,13 +4,14 @@
 // the data-defer/loader transform. Safe to delete once diagnosed.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const NEXT_DIR = path.join(process.cwd(), '.next');
 const APP_DIR = path.join(NEXT_DIR, 'server', 'app');
 const CSS_DIR = path.join(NEXT_DIR, 'static', 'css');
 
 function walk(dir, out = [], depth = 0) {
-  if (!fs.existsSync(dir) || depth > 6) return out;
+  if (!fs.existsSync(dir) || depth > 8) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out, depth + 1);
@@ -19,13 +20,30 @@ function walk(dir, out = [], depth = 0) {
   return out;
 }
 
+function md5(buf) {
+  return crypto.createHash('md5').update(buf).digest('hex');
+}
+
 // All .html files anywhere under .next (excluding caches)
 const allNextFiles = walk(NEXT_DIR).filter(
   (p) => p.endsWith('.html') && !p.includes(`${path.sep}cache${path.sep}`) && !p.includes(`${path.sep}dev${path.sep}`)
 );
-const htmlInApp = allNextFiles.filter((p) => p.startsWith(APP_DIR + path.sep));
 
-// Directory listing of .next/server (depth 3)
+// Per-file identity: lets us md5-match against the live response body/etag.
+const htmlFiles = allNextFiles.map((f) => {
+  const buf = fs.readFileSync(f);
+  const src = buf.toString('utf8');
+  return {
+    file: path.relative(NEXT_DIR, f),
+    bytes: buf.length,
+    md5: md5(buf),
+    dataDefer: src.includes('data-defer'),
+    hasBody: src.includes('</body>'),
+    preloadAsScript: src.includes('rel="preload" as="script"'),
+  };
+});
+
+// Directory listing of .next/server + .next/output (depth 3)
 function tree(dir, depth = 0) {
   if (!fs.existsSync(dir) || depth > 3) return [];
   const rows = [];
@@ -36,37 +54,17 @@ function tree(dir, depth = 0) {
   return rows;
 }
 
-const withDefer = [];
-const withBody = [];
-const samples = [];
-for (const f of htmlInApp) {
-  const src = fs.readFileSync(f, 'utf8');
-  const rel = path.relative(APP_DIR, f);
-  if (src.includes('data-defer')) withDefer.push(rel);
-  if (src.includes('</body>')) withBody.push(rel);
-  if (samples.length < 4) {
-    samples.push({
-      file: rel,
-      bytes: src.length,
-      dataDefer: src.includes('data-defer'),
-      hasBody: src.includes('</body>'),
-      hasLoader: src.includes('querySelectorAll("script[data-defer]")'),
-      preloadAsScript: src.includes('rel="preload" as="script"'),
-    });
-  }
-}
-
 let cssFiles = [];
 try {
-  cssFiles = fs.readdirSync(CSS_DIR);
+  cssFiles = fs.readdirSync(CSS_DIR).map((n) => {
+    const buf = fs.readFileSync(path.join(CSS_DIR, n));
+    return { name: n, bytes: buf.length, md5: md5(buf), hasUrl: buf.includes('url(') };
+  });
 } catch {}
 
-let nextVersion = 'unknown';
-try {
-  nextVersion = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), 'node_modules', 'next', 'package.json'), 'utf8')
-  ).version;
-} catch {}
+const vercelEnvKeys = Object.keys(process.env)
+  .filter((k) => k.startsWith('VERCEL') || k === 'CI')
+  .sort();
 
 const report = {
   builtAt: new Date().toISOString(),
@@ -76,24 +74,20 @@ const report = {
     VERCEL_GIT_COMMIT_SHA: process.env.VERCEL_GIT_COMMIT_SHA || null,
     CI: process.env.CI || null,
     NODE_ENV: process.env.NODE_ENV || null,
+    vercelEnvKeys,
   },
-  versions: { nextInstalled: nextVersion, node: process.version },
   nextDir: {
     exists: fs.existsSync(NEXT_DIR),
     serverExists: fs.existsSync(path.join(NEXT_DIR, 'server')),
     appExists: fs.existsSync(APP_DIR),
-    serverTree: tree(path.join(NEXT_DIR, 'server')),
+    outputExists: fs.existsSync(path.join(NEXT_DIR, 'output')),
+    adapterExists: fs.existsSync(path.join(NEXT_DIR, 'adapter')),
     topLevel: fs.existsSync(NEXT_DIR) ? fs.readdirSync(NEXT_DIR) : [],
+    serverTree: tree(path.join(NEXT_DIR, 'server')),
+    outputTree: tree(path.join(NEXT_DIR, 'output')),
   },
-  html: {
-    totalHtmlAnywhere: allNextFiles.length,
-    htmlAnywhereSample: allNextFiles.slice(0, 25).map((p) => path.relative(NEXT_DIR, p)),
-    inAppDir: htmlInApp.length,
-    withDataDefer: withDefer.length,
-    withBody: withBody.length,
-    samples,
-  },
-  css: { files: cssFiles, fontsCss: cssFiles.filter((n) => n.startsWith('fonts-')) },
+  html: { total: htmlFiles.length, files: htmlFiles },
+  css: cssFiles,
 };
 
 fs.mkdirSync(path.join(process.cwd(), 'public'), { recursive: true });
@@ -103,5 +97,5 @@ fs.writeFileSync(
 );
 console.log(
   'build-diag:',
-  JSON.stringify({ html: report.html, nextDir: { serverTree: report.nextDir.serverTree.slice(0, 40) } })
+  JSON.stringify({ total: htmlFiles.length, css: cssFiles.map((c) => c.name), output: report.nextDir.outputExists })
 );
