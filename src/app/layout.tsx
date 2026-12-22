@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Fraunces, Noto_Serif_Tamil, Fredoka } from "next/font/google";
+import { Geist, Fraunces, Noto_Serif_Tamil, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import JsonLd from "@/components/JsonLd";
@@ -36,12 +36,14 @@ const notoSerifTamil = Noto_Serif_Tamil({
   preload: false,
 });
 
-// Brand wordmark font — only the "DD Cookers" name in the navbar and
-// footer uses it, so keep it off the critical path like the other faces.
-const fredoka = Fredoka({
-  variable: "--font-brand",
+// Logo wordmark font (navbar + footer "DD Cookers" text only).
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
+  weight: ["700"],
   display: "swap",
+  // Same deferred-loading pattern as the other fonts: keeps the woff2 out
+  // of the LCP request graph (scripts/defer-scripts.mjs serves the CSS).
   preload: false,
 });
 
@@ -190,7 +192,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${fraunces.variable} ${notoSerifTamil.variable} ${fredoka.variable} h-full scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} ${notoSerifTamil.variable} ${playfair.variable} h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <head>

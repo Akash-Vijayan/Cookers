@@ -24,7 +24,7 @@ export default function Footer() {
               />
             </div>
             <span className="flex flex-col leading-none">
-              <span className="text-lg font-bold tracking-wider uppercase font-brand text-bone group-hover:text-brass transition">
+              <span className="text-lg font-bold tracking-wider uppercase font-playfair text-bone group-hover:text-brass transition">
                 {SITE_NAME}
               </span>
               <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-bone/80">

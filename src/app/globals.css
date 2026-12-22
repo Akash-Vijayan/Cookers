@@ -39,8 +39,9 @@
 }
 
 @theme {
-  /* Brand wordmark font for the "DD Cookers" name (navbar + footer). */
-  --font-brand: Fredoka, "Fredoka Fallback", system-ui, sans-serif;
+  /* Logo wordmark only (navbar + footer). */
+  --font-playfair: "Playfair Display", "Playfair Display Fallback", Georgia, serif;
+
   --color-cacao: var(--cacao);
   --color-bordeaux: var(--bordeaux);
   --color-carmine: var(--carmine);
