@@ -1,8 +1,9 @@
 /**
  * Runtime HTML transform — the server-side twin of `scripts/defer-scripts.mjs`.
  *
- * The build step rewrites the prerendered HTML under `.next/server/app` so the
- * framework chunks only load after first paint (see that script for the why).
+ * The build step rewrites the prerendered HTML under `.next` (server/app
+ * locally; output/functions + server/route-cache on Vercel) so the framework
+ * chunks only load after first paint (see that script for the why).
  * But pages with a revalidate window (gallery 60s, menu 1h, booking/packages
  * 24h) re-render on schedule, and the ISR cache serves that fresh render *from
  * memory* — it never reads the transformed file on disk. Those responses would
@@ -81,14 +82,24 @@ function getFontUrl(): string | null {
   if (fontUrlCache !== undefined) return fontUrlCache;
   fontUrlCache = null;
   try {
-    const dir = path.join(process.cwd(), ".next", "static", "css");
+    // Mirror of scripts/defer-scripts.mjs: the build step writes the
+    // extracted stylesheet to public/ (Vercel only deploys files Next's
+    // manifests reference, so the old .next/static/css location 404'd live);
+    // keep scanning .next/static/css as a fallback for the disk path.
+    const candidates: Array<[string, string]> = [
+      [path.join(process.cwd(), "public"), "/"],
+      [path.join(process.cwd(), ".next", "static", "css"), "/_next/static/css/"],
+    ];
     let newest = -1;
-    for (const name of fs.readdirSync(dir)) {
-      if (!/^fonts-.+\.css$/.test(name)) continue;
-      const mtime = fs.statSync(path.join(dir, name)).mtimeMs;
-      if (mtime > newest) {
-        newest = mtime;
-        fontUrlCache = `/_next/static/css/${name}`;
+    for (const [dir, prefix] of candidates) {
+      if (!fs.existsSync(dir)) continue;
+      for (const name of fs.readdirSync(dir)) {
+        if (!/^fonts-.+\.css$/.test(name)) continue;
+        const mtime = fs.statSync(path.join(dir, name)).mtimeMs;
+        if (mtime > newest) {
+          newest = mtime;
+          fontUrlCache = `${prefix}${name}`;
+        }
       }
     }
   } catch {

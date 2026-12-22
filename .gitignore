@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Temporary build diagnostic (written during build, never committed)
 public/build-diag.json
+
+# Deferred web-font stylesheet (written during build, never committed)
+public/fonts-*.css

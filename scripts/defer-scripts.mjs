@@ -8,7 +8,11 @@
  * requests dominate the Largest Contentful Paint graph (they finish before the
  * observed LCP, so Lantern includes every byte in its estimate).
  *
- * This script rewrites the prerendered HTML under `.next/server/app`:
+ * This script rewrites the prerendered HTML produced by `next build` —
+ * `.next/server/app` locally, and additionally `.next/output/functions` plus
+ * `.next/server/route-cache` on Vercel, where the adapter moves the HTML out
+ * of `server/app` (leaving it empty) so the old single-dir walk silently
+ * transformed nothing there:
  *   - chunk tags become inert `<script type="text/plain" data-defer>` markers
  *     (nothing is fetched during the critical rendering path)
  *   - a tiny inline loader re-attaches them (in original document order)
@@ -22,8 +26,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const APP_DIR = path.join(process.cwd(), '.next', 'server', 'app');
 const CSS_DIR = path.join(process.cwd(), '.next', 'static', 'css');
+const PUBLIC_DIR = path.join(process.cwd(), 'public');
+
+// Where prerendered HTML can live: server/app for a plain `next build`,
+// output/functions (+ server/route-cache) for Vercel's adapter build.
+const HTML_ROOTS = [
+  path.join(process.cwd(), '.next', 'server', 'app'),
+  path.join(process.cwd(), '.next', 'output'),
+  path.join(process.cwd(), '.next', 'server', 'route-cache'),
+  path.join(process.cwd(), '.next', 'server', 'pages'),
+];
 
 const TAG_RE =
   /<script\s+([^>]*?)src="(\/_next\/static\/chunks\/[^"]+)"([^>]*?)>\s*<\/script>/g;
@@ -92,8 +105,19 @@ function extractFontFaces() {
   if (!faces.length) return null;
   const body = faces.join('\n');
   const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
-  fs.writeFileSync(path.join(CSS_DIR, `fonts-${hash}.css`), body);
-  return `/_next/static/css/fonts-${hash}.css`;
+  // Write to public/ instead of .next/static/css: Vercel only uploads static
+  // files that Next's build manifests reference, so a brand-new stylesheet
+  // dropped next to the hashed CSS never reaches the CDN (it 404'd live and
+  // no web font loaded). public/ is served by the runtime on every host, so
+  // the deferred link injected by makeLoader() always resolves.
+  fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+  for (const name of fs.readdirSync(PUBLIC_DIR)) {
+    if (/^fonts-[0-9a-f]+\.css$/.test(name)) {
+      fs.unlinkSync(path.join(PUBLIC_DIR, name)); // drop stale hashes
+    }
+  }
+  fs.writeFileSync(path.join(PUBLIC_DIR, `fonts-${hash}.css`), body);
+  return `/fonts-${hash}.css`;
 }
 
 function collectHtml(dir, out = []) {
@@ -142,8 +166,9 @@ function transform(file, fontUrl) {
   return urls;
 }
 
-if (!fs.existsSync(APP_DIR)) {
-  console.error(`defer-scripts: ${APP_DIR} not found (run next build first)`);
+const roots = HTML_ROOTS.filter((dir) => fs.existsSync(dir));
+if (!roots.length) {
+  console.error('defer-scripts: no .next build output found (run next build first)');
   process.exit(1);
 }
 
@@ -153,13 +178,23 @@ const fontUrl = extractFontFaces();
 if (fontUrl) console.log(`  deferred fonts  ${fontUrl}`);
 
 let total = 0;
-for (const file of collectHtml(APP_DIR)) {
-  const urls = transform(file, fontUrl);
-  if (urls) {
-    total += 1;
-    console.log(
-      `  deferred ${String(urls.length).padStart(2)} chunks  ${path.relative(process.cwd(), file)}`
-    );
+let seen = 0;
+for (const root of roots) {
+  for (const file of collectHtml(root)) {
+    seen += 1;
+    const urls = transform(file, fontUrl);
+    if (urls) {
+      total += 1;
+      console.log(
+        `  deferred ${String(urls.length).padStart(2)} chunks  ${path.relative(process.cwd(), file)}`
+      );
+    }
   }
 }
-console.log(`defer-scripts: transformed ${total} HTML files`);
+// Zero HTML files means the build output moved somewhere new again — fail
+// loudly instead of silently shipping untransformed pages (perf 99).
+if (!seen) {
+  console.error('defer-scripts: no prerendered HTML found under .next');
+  process.exit(1);
+}
+console.log(`defer-scripts: transformed ${total} of ${seen} HTML files`);
