@@ -12,7 +12,7 @@ import JsonLd from '@/components/JsonLd';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Catering & Cooking Services',
+  title: 'Catering & Cooking Services in Kanyakumari',
   description:
     'Explore DD Cookers services: traditional cooking, complete catering, and live food stalls for 50 to 1000+ guests in Kanyakumari. Request a booking.',
   path: '/services',
@@ -91,7 +91,7 @@ export default function ServicesPage() {
       <PageIntro
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
         eyebrow="What we offer"
-        title={<>Catering <span className="font-serif font-normal italic text-brass">services</span></>}
+        title={<>Catering <span className="font-serif font-normal italic text-brass">services in Kanyakumari</span></>}
         description="Pro cooking, complete catering, and live food stalls for groups of 50 to 1000+ guests in Kanyakumari."
       />
 

@@ -10,7 +10,7 @@ import AreasWeServe from '@/components/AreasWeServe';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Live Food Stalls & Counters',
+  title: 'Live Food Stalls & Counters in Kanyakumari',
   description:
     'Live food stalls and cooking counters in Kanyakumari: dosa, chaat, barbecue, popcorn, cotton candy, and dessert bars. Request a booking.',
   path: '/services/stall',
@@ -50,7 +50,7 @@ export default function StallServicePage() {
             Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Live food stalls <span className="font-serif italic text-brass">& cooking counters</span>
+            Live food stalls <span className="font-serif italic text-brass">& cooking counters</span> in Kanyakumari
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
             Fun live food shows and fresh hot snacks. Add excitement to your events with our custom street counters and live snack setups.

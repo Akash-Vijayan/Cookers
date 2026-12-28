@@ -171,7 +171,7 @@ export default function HomePage() {
 
                 {/* Bold Serif Headline — the H1 carries the main keyword */}
                 <h1 className="max-w-[19ch] text-balance font-serif text-4xl font-normal leading-[1.14] text-foreground sm:text-5xl lg:text-6xl">
-                  Great Cooking That Makes Your Special Days <span className="italic font-normal text-brass underline decoration-brass/30 underline-offset-8">Unforgettable</span>.
+                  Wedding Caterers in Kanyakumari — Great Cooking for <span className="italic font-normal text-brass underline decoration-brass/30 underline-offset-8">Unforgettable</span> Days.
                 </h1>
 
                 {/* Supporting Subtext */}

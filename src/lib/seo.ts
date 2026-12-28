@@ -5,7 +5,11 @@ import type { Metadata } from 'next';
 
 // FINAL_DOMAIN — single source of truth for the production origin.
 // Every canonical, OG/Twitter URL, sitemap and JSON-LD @id derives from this.
-export const SITE_URL = 'https://ddcookers.com';
+// MUST be the www host: the site serves on www and all other host variants
+// (http/https, apex) 308-redirect to https://www.ddcookers.com — canonicals,
+// sitemap <loc> and schema @ids must match the URL that actually returns 200
+// or Google sees conflicting canonical/redirect signals.
+export const SITE_URL = 'https://www.ddcookers.com';
 export const SITE_NAME = 'DD Cookers';
 
 // Appended by the layout title template (`%s | DD Cookers`).
@@ -36,12 +40,16 @@ export const BUSINESS = {
     addressCountry: 'IN',
   },
   geo: {
-    // Kanyakumari, Tamil Nadu — approximate coordinates
-    latitude: 8.0627,
-    longitude: 77.5556,
+    // Business coordinates as listed on the Google Maps listing for
+    // 6/20, Chukkuparai Therivilai (replaces the earlier town-level
+    // approximation so schema matches the profile Google already has).
+    latitude: 8.095458,
+    longitude: 77.529238,
   },
-  // Matches the visible "Areas we serve" copy on the site.
-  areaServed: ['Kanyakumari', 'Nagercoil', 'Kovalam', 'Tamil Nadu'],
+  // Matches the visible "Areas we serve" copy on the site. Marthandam,
+  // Thuckalay and Colachel are Kanyakumari district towns — covered by the
+  // site's existing "all of Kanyakumari district" service claim.
+  areaServed: ['Kanyakumari', 'Nagercoil', 'Marthandam', 'Thuckalay', 'Colachel', 'Kovalam', 'Tamil Nadu'],
   // Matches the "Operating Hours" card on the contact page (Mon–Sun, 09:00–22:00)
   openingHours: 'Mo-Su 09:00-22:00',
   openingHoursSpecification: [

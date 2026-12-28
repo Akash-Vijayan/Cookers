@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo';
 import { GALLERY_STOCK } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Event Photo Gallery',
+  title: 'Wedding Catering Photo Gallery in Kanyakumari',
   description:
     'Photos from real DD Cookers events: wedding receptions, banquets, live cooking counters, and buffet setups across Kanyakumari. See our work.',
   path: '/gallery',

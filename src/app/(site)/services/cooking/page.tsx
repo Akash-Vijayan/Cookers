@@ -10,7 +10,7 @@ import AreasWeServe from '@/components/AreasWeServe';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Bulk Cooking & Master Chef Services',
+  title: 'Bulk Cooking & Master Chefs in Kanyakumari',
   description:
     'Bulk cooking in Kanyakumari by master chefs. Traditional recipes for grand weddings, temple festivals, and family functions. Call 918508404151.',
   path: '/services/cooking',

@@ -7,7 +7,7 @@ import { absoluteUrl, pageMeta } from '@/lib/seo';
 import { MENU_ITEMS } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Catering Menu & Food Prices',
+  title: 'Catering Menu & Food Prices in Kanyakumari',
   description:
     'See the full DD Cookers catering menu with per-plate prices: South Indian tiffin, royal biryani, live snack counters, and desserts. Request a booking.',
   path: '/menu',

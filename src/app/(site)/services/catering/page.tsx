@@ -10,9 +10,9 @@ import AreasWeServe from '@/components/AreasWeServe';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Complete Wedding Catering Service',
+  title: 'Complete Wedding Catering in Kanyakumari',
   description:
-    'Complete event catering in Kanyakumari: floral buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleaning. Request a booking.',
+    'Wedding and event catering in Kanyakumari: banana leaf spreads, floral buffets, uniformed servers, fine crockery, and full cleaning. Request a booking.',
   path: '/services/catering',
 });
 
