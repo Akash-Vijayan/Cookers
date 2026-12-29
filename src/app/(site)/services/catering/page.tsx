@@ -117,6 +117,9 @@ export default function CateringServicePage() {
             with uniformed staff, and clear everything after the meal. Browse the full food
             list on our <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link> or
             compare <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">per-plate catering packages</Link> before you decide.
+            Planning a traditional leaf meal? Our guide to{' '}
+            <Link href="/blog/banana-leaf-wedding-meal-what-to-expect" className="font-semibold text-brass hover:text-carmine transition">banana leaf wedding meals</Link>{' '}
+            explains how the service works.
           </p>
         </div>
 

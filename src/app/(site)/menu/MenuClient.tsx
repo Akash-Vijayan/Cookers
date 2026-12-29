@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { Search, Utensils, Check, Plus, X, MessageCircle, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import PageIntro from '@/components/PageIntro';
 
 interface MenuItem {
@@ -543,6 +544,17 @@ export default function MenuClient({ initialItems }: MenuClientProps) {
             </div>
           ))}
         </div>
+
+        <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+          Not sure what to pick? Our guide to{' '}
+          <Link
+            href="/blog/south-indian-wedding-food-menu-ideas"
+            className="font-semibold text-brass underline decoration-brass/40 underline-offset-2 hover:text-carmine"
+          >
+            South Indian wedding food menu ideas
+          </Link>{' '}
+          shows a sample menu plan with starters, rice, sweets, and live counters.
+        </p>
 
         {/* Sticky filter toolbar: search + category pills */}
         <div ref={toolbarRef} className="sticky top-[65px] z-30 lg:top-[94px]">

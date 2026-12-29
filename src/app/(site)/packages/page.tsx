@@ -159,6 +159,9 @@ export default function PackagesPage() {
             <h3 className="text-3xl font-extrabold tracking-tight text-foreground">Custom Event Packages</h3>
             <p className="text-foreground/75 text-sm md:text-base leading-relaxed">
               We cater events of all sizes. If our standard packages don&apos;t match your menu ideas, guest count, or budget, our master chefs can make custom recipes and custom prices just for you.
+              Not sure what to compare before you book? Our guide to{' '}
+              <Link href="/blog/how-to-choose-a-wedding-caterer" className="font-semibold text-brass hover:text-carmine transition">choosing a wedding caterer</Link>{' '}
+              walks you through it step by step.
             </p>
             <div className="pt-4">
               <Link

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import BookingWizard from './BookingWizard';
 import FaqSection from '@/components/FaqSection';
 import AreasWeServe from '@/components/AreasWeServe';
-import { pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
 import { PACKAGES, SERVICES } from '@/lib/site-data.mjs';
 
 export const metadata: Metadata = pageMeta({
@@ -16,6 +17,25 @@ export const metadata: Metadata = pageMeta({
 
 // Content comes from src/lib/site-data.mjs — no database needed.
 
+// Visible FAQ below — the FAQPage JSON-LD mirrors this exact array.
+const BOOKING_FAQS = [
+  {
+    question: 'Is the online booking free?',
+    answer:
+      'Yes. Sending a booking request costs nothing and does not lock you in. We send your price, and you confirm only when you are happy.',
+  },
+  {
+    question: 'What happens after I send my request?',
+    answer:
+      'Our team calls you within 24 hours to confirm your date, menu choices, and final price. Your event is booked once you confirm it.',
+  },
+  {
+    question: 'Can I change my menu after booking?',
+    answer:
+      'Yes. You can change dishes, add or remove live counters, and adjust guest counts until a few days before your event. Just call or WhatsApp 918508404151.',
+  },
+];
+
 export default function BookingPage() {
   const packages = PACKAGES;
   const services = SERVICES;
@@ -24,6 +44,17 @@ export default function BookingPage() {
   // prerenders fully — the h1 paints with the HTML instead of after hydration.
   return (
     <div className="bg-background min-h-screen pt-28 lg:pt-36">
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/booking')}#faq`,
+          mainEntity: BOOKING_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
+      />
       <BookingWizard packages={packages} services={services} />
 
       {/* Below-the-fold help content for guests who read before filling the form */}
@@ -57,23 +88,7 @@ export default function BookingPage() {
         <AreasWeServe />
 
         <FaqSection
-          faqs={[
-            {
-              question: 'Is the online booking free?',
-              answer:
-                'Yes. Sending a booking request costs nothing and does not lock you in. We send your price, and you confirm only when you are happy.',
-            },
-            {
-              question: 'What happens after I send my request?',
-              answer:
-                'Our team calls you within 24 hours to confirm your date, menu choices, and final price. Your event is booked once you confirm it.',
-            },
-            {
-              question: 'Can I change my menu after booking?',
-              answer:
-                'Yes. You can change dishes, add or remove live counters, and adjust guest counts until a few days before your event. Just call or WhatsApp 918508404151.',
-            },
-          ]}
+          faqs={BOOKING_FAQS}
           heading="Booking questions"
           intro="Simple answers about our online catering booking form."
           id="booking-faq-heading"

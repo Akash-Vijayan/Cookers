@@ -136,6 +136,9 @@ export default function StallServicePage() {
             up after the event. See the dishes on our{' '}
             <Link href="/menu" className="font-semibold text-brass hover:text-carmine transition">catering menu</Link> and
             our <Link href="/packages" className="font-semibold text-brass hover:text-carmine transition">per-plate catering packages</Link>.
+            New to counters? The guide to{' '}
+            <Link href="/blog/live-food-counters-for-weddings" className="font-semibold text-brass hover:text-carmine transition">live food counters at weddings</Link>{' '}
+            shows which stalls suit which event.
           </p>
         </div>
 
