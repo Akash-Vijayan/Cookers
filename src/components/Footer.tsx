@@ -127,6 +127,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/blog" className="inline-block py-1.5 hover:text-brass transition-colors duration-200">
+                Tips &amp; Guides
+              </Link>
+            </li>
+            <li>
               <Link href="/contact" className="inline-block py-1.5 hover:text-brass transition-colors duration-200">
                 Contact Us
               </Link>
