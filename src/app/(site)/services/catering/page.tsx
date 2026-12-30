@@ -10,7 +10,7 @@ import AreasWeServe from '@/components/AreasWeServe';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Complete Wedding Catering in Kanyakumari',
+  title: 'Wedding & Marriage Catering in Kanyakumari',
   description:
     'Wedding and event catering in Kanyakumari: banana leaf spreads, floral buffets, uniformed servers, fine crockery, and full cleaning. Request a booking.',
   path: '/services/catering',
@@ -50,10 +50,11 @@ export default function CateringServicePage() {
             Our Services
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground leading-none pt-2">
-            Complete catering <span className="font-serif italic text-brass">service in Kanyakumari</span>
+            Complete wedding &amp; marriage <span className="font-serif italic text-brass">catering in Kanyakumari</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
-            Top-quality care and professional serving. We take care of food layout, crockery, and cleanups for your celebrations.
+            Top-quality care and professional serving for weddings, marriages, and events.
+            We take care of food layout, crockery, and cleanups for your celebrations.
           </p>
         </div>
 

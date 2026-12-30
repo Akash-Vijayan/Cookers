@@ -15,10 +15,31 @@ import TestimonialCarousel from '@/components/TestimonialCarousel';
 import GalleryLightbox from '@/components/GalleryLightbox';
 import SignatureMenuTeaser from '@/components/SignatureMenuTeaser';
 import StatsSection from '@/components/StatsSection';
+import FaqSection from '@/components/FaqSection';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL, pageMeta } from '@/lib/seo';
+import { SITE_NAME, SITE_URL, absoluteUrl, pageMeta } from '@/lib/seo';
 
 const HOME_TITLE = 'Wedding Caterers in Kanyakumari';
+
+// Visible FAQ below — the FAQPage JSON-LD mirrors this exact array
+// (Google requires schema to match what users can see).
+const HOME_FAQS = [
+  {
+    question: 'What should I look for in the best catering in Kanyakumari?',
+    answer:
+      'Compare menu style, per-plate prices, food safety, and staff size. DD Cookers publishes its prices, cooks fresh in a central kitchen with hot-food carriers, and serves 50 to 1000+ guests with 50+ uniformed staff — catering across Kanyakumari district since 2010.',
+  },
+  {
+    question: 'Do you handle marriage and wedding catering in Nagercoil?',
+    answer:
+      'Yes. We handle wedding and marriage catering across Kanyakumari district — Nagercoil, Marthandam, Thuckalay, Colachel, and Kovalam — with banana leaf meals, decorated buffets, and live food counters.',
+  },
+  {
+    question: 'What kind of food do you serve?',
+    answer:
+      'Traditional South Indian homemade-style food: tiffin items, biryanis, traditional gravies, sweets, banana leaf feasts, plus live stalls like dosa grills and chaat counters.',
+  },
+];
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -114,6 +135,18 @@ export default function HomePage() {
         }}
       />
 
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/')}#faq`,
+          mainEntity: HOME_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
+      />
+
       {/* 1. HERO BANNER WITH KANNIYAKUMARI COASTAL SUNRISE THEME */}
       {/* pt must clear the fixed header (top bar + nav = 69px mobile,
           98px lg) or the eyebrow badge slides under the navbar */}
@@ -176,7 +209,7 @@ export default function HomePage() {
 
                 {/* Supporting Subtext */}
                 <p className="text-base font-light leading-[1.6] text-foreground/75 sm:text-lg lg:text-xl">
-                  Traditional South Indian recipes, freshly cooked and served with a smile. DD Cookers handles your cooking, catering, and stalls so you can enjoy the celebration.
+                  Homemade-style South Indian recipes, freshly cooked and served with a smile. DD Cookers handles your cooking, catering, and stalls so you can enjoy the celebration.
                 </p>
               </div>
 
@@ -551,6 +584,16 @@ export default function HomePage() {
 
       {/* 10. TESTIMONIALS CAROUSEL */}
       <TestimonialCarousel testimonials={testimonials} />
+
+      {/* 11. FAQ — visible answers; FAQPage JSON-LD mirrors HOME_FAQS */}
+      <div className="border-t border-border/50 py-16 sm:py-20">
+        <FaqSection
+          faqs={HOME_FAQS}
+          heading="Catering questions, answered"
+          intro="Quick answers about our food, prices, and coverage across Kanyakumari district."
+          id="home-faq-heading"
+        />
+      </div>
 
     </div>
   );

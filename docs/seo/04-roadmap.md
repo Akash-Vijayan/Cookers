@@ -49,6 +49,7 @@ A listing for "DD Cookers" already exists on Google Maps. **Claim/verify it** (G
 
 ### 1.4 Other owner items (from audit)
 
+- **Owner decision (29 Dec 2026): catering only — no restaurant.** Therefore: do **not** target "South Indian restaurant" keywords (dishonest for a catering business), and the GBP primary category must be **Caterer** (not Restaurant). "Homemade food" is used only to describe cooking *style* (already true: "home-style taste", homemade pickles).
 - **Real photography** to replace Unsplash stock (gallery, about, services) — biggest trust upgrade available.
 - **Real Facebook/YouTube URLs** for the footer (YouTube currently links to youtube.com — placeholder to remove then).
 - **Confirm the postal code** (629701 vs 629702) so site, schema, GBP, and directories all agree.

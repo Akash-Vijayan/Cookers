@@ -53,7 +53,7 @@ export default function CookingServicePage() {
             Bulk cooking & master chef <span className="font-serif italic text-brass">service in Kanyakumari</span>
           </h1>
           <p className="text-foreground/80 text-sm md:text-base leading-relaxed max-w-2xl">
-            Enjoy traditional cooking the traditional way, in any quantity. We cook in bulk with old family recipes and trained chef teams to make your feast great.
+            Enjoy homemade-style South Indian cooking the traditional way, in any quantity. We cook in bulk with old family recipes and trained chef teams to make your feast great.
           </p>
         </div>
 

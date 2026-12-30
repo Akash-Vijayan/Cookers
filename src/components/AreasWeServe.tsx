@@ -22,7 +22,8 @@ export default function AreasWeServe() {
         <strong className="font-semibold text-foreground/90">Thuckalay</strong>,{' '}
         <strong className="font-semibold text-foreground/90">Colachel</strong> and{' '}
         <strong className="font-semibold text-foreground/90">Kovalam</strong>, plus nearby
-        places across Tamil Nadu. Our kitchen is based in Yezhusattupathu, Kanyakumari, and we travel
+        places across Tamil Nadu. Our kitchen is based in Chukkuparai Therivilai, Yezhusattupathu,
+        Kanyakumari, and we travel
         to your venue with hot-food carriers and full setup.{' '}
         <Link href="/contact" className="font-semibold text-brass hover:text-carmine transition">
           Contact our team

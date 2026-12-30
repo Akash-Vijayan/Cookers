@@ -28,7 +28,7 @@ const FAQS = [
   {
     question: "Which areas does DD Cookers serve?",
     answer:
-      "We serve all of Kanyakumari district, including Kovalam and Nagercoil, plus surrounding areas across Tamil Nadu from our base in Yezhusattupathu, Kanyakumari. Contact us to confirm coverage for your event venue.",
+      "We serve all of Kanyakumari district, including Nagercoil, Marthandam, Thuckalay, Colachel, and Kovalam, plus surrounding areas across Tamil Nadu from our base in Therivilai, Kanyakumari. Contact us to confirm coverage for your event venue.",
   },
   {
     question: "Do you provide live cooking counters and banana leaf feasts?",
