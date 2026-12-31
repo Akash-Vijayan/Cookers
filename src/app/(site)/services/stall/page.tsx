@@ -7,7 +7,26 @@ import InquireServiceButton from '@/components/InquireServiceButton';
 import ServiceJsonLd from '@/components/ServiceJsonLd';
 import FaqSection from '@/components/FaqSection';
 import AreasWeServe from '@/components/AreasWeServe';
-import { pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
+
+const FAQS = [
+  {
+    question: 'Which live counters do you set up?',
+    answer:
+      'Hot dosa grills, pani puri and chaat counters, live barbecue, popcorn, cotton candy, filter coffee, and custom dessert bars.',
+  },
+  {
+    question: 'How much does a live food stall cost?',
+    answer:
+      'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918508404151 to request a booking.',
+  },
+  {
+    question: 'Do stalls work for small parties too?',
+    answer:
+      'Yes. We set up stalls for small birthday parties and grand wedding receptions alike. We plan the counter mix around your space and budget.',
+  },
+];
 
 export const metadata: Metadata = pageMeta({
   title: 'Live Food Stalls & Counters in Kanyakumari',
@@ -32,6 +51,18 @@ export default function StallServicePage() {
         name="Live Food Stalls"
         description="Live cooking stations and street-food counters in Kanyakumari — dosa grills, pani puri, chaat, filter coffee, and custom stall designs."
         slug="/services/stall"
+      />
+      {/* Visible FAQ below is mirrored here — Google requires schema to match the page */}
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/services/stall')}#faq`,
+          mainEntity: FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
         
@@ -145,23 +176,7 @@ export default function StallServicePage() {
         <AreasWeServe />
 
         <FaqSection
-          faqs={[
-            {
-              question: 'Which live counters do you set up?',
-              answer:
-                'Hot dosa grills, pani puri and chaat counters, live barbecue, popcorn, cotton candy, filter coffee, and custom dessert bars.',
-            },
-            {
-              question: 'How much does a live food stall cost?',
-              answer:
-                'Stall prices depend on the counters you pick and your guest count. Live counters are included in our Gold and Platinum packages. Call or WhatsApp 918508404151 to request a booking.',
-            },
-            {
-              question: 'Do stalls work for small parties too?',
-              answer:
-                'Yes. We set up stalls for small birthday parties and grand wedding receptions alike. We plan the counter mix around your space and budget.',
-            },
-          ]}
+          faqs={FAQS}
           heading="Live stall questions"
           intro="Answers about live counters, pricing, and event sizes."
           id="stall-faq-heading"

@@ -206,10 +206,12 @@ const getDishPhoto = (name: string, category: string): string => {
 const MenuItemImage = ({
   src,
   name,
+  category,
   eager = false,
 }: {
   src?: string;
   name: string;
+  category?: string;
   eager?: boolean;
 }) => {
   const [hasError, setHasError] = useState(false);
@@ -226,7 +228,7 @@ const MenuItemImage = ({
   return (
     <Image
       src={src}
-      alt={name}
+      alt={category ? `${name} - ${category} item from DD Cookers` : `${name} from the DD Cookers menu`}
       fill
       sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 384px"
       /* The first dish photo is this page's LCP element: preload it with
@@ -310,7 +312,7 @@ const MenuCard = ({
     >
       {/* Full-bleed photo with dietary chip + selection ribbon */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-        <MenuItemImage src={photo} name={item.name} eager={eager} />
+        <MenuItemImage src={photo} name={item.name} category={item.category} eager={eager} />
         {getDietaryBadge(item.dietaryTag)}
         {selected && (
           <span className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-carmine px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-bone shadow-md animate-fade-in">

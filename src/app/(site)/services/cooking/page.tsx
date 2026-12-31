@@ -7,7 +7,26 @@ import InquireServiceButton from '@/components/InquireServiceButton';
 import ServiceJsonLd from '@/components/ServiceJsonLd';
 import FaqSection from '@/components/FaqSection';
 import AreasWeServe from '@/components/AreasWeServe';
-import { pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
+
+const FAQS = [
+  {
+    question: 'What group sizes can your cooking team handle?',
+    answer:
+      'We cook for 50 guests at small functions up to 5000+ meals a day for big weddings, temple festivals, and company events.',
+  },
+  {
+    question: 'Do you buy the ingredients or do I?',
+    answer:
+      'Both options are open. You can give us your grocery list, or our team buys fresh spices, oils, and vegetables from local vendors on the day of your event.',
+  },
+  {
+    question: 'Where does bulk cooking take place?',
+    answer:
+      'At our 2000+ sq. ft. central kitchen in Yezhusattupathu, Kanyakumari, or on site at your venue when the function needs live cooking.',
+  },
+];
 
 export const metadata: Metadata = pageMeta({
   title: 'Bulk Cooking & Master Chefs in Kanyakumari',
@@ -32,6 +51,18 @@ export default function CookingServicePage() {
         name="Cooking Services"
         description="Traditional bulk cooking in Kanyakumari — master chefs, strict hygiene, custom recipes, and big-batch preparation for 50 to 5000+ guests."
         slug="/services/cooking"
+      />
+      {/* Visible FAQ below is mirrored here — Google requires schema to match the page */}
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/services/cooking')}#faq`,
+          mainEntity: FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
         
@@ -142,23 +173,7 @@ export default function CookingServicePage() {
         <AreasWeServe />
 
         <FaqSection
-          faqs={[
-            {
-              question: 'What group sizes can your cooking team handle?',
-              answer:
-                'We cook for 50 guests at small functions up to 5000+ meals a day for big weddings, temple festivals, and company events.',
-            },
-            {
-              question: 'Do you buy the ingredients or do I?',
-              answer:
-                'Both options are open. You can give us your grocery list, or our team buys fresh spices, oils, and vegetables from local vendors on the day of your event.',
-            },
-            {
-              question: 'Where does bulk cooking take place?',
-              answer:
-                'At our 2000+ sq. ft. central kitchen in Yezhusattupathu, Kanyakumari, or on site at your venue when the function needs live cooking.',
-            },
-          ]}
+          faqs={FAQS}
           heading="Cooking questions"
           intro="Answers about bulk cooking, ingredients, and pricing."
           id="cooking-faq-heading"

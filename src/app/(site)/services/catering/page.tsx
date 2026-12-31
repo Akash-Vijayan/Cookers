@@ -7,7 +7,26 @@ import InquireServiceButton from '@/components/InquireServiceButton';
 import ServiceJsonLd from '@/components/ServiceJsonLd';
 import FaqSection from '@/components/FaqSection';
 import AreasWeServe from '@/components/AreasWeServe';
-import { pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, pageMeta } from '@/lib/seo';
+
+const FAQS = [
+  {
+    question: 'What is included in complete catering service?',
+    answer:
+      'Buffet setup with decorations, uniformed servers, quality crockery and cutlery, banana leaf spreads on request, hot-food transport, and full cleaning after the event.',
+  },
+  {
+    question: 'How much does wedding catering cost per plate in Kanyakumari?',
+    answer:
+      'Traditional catering starts at ₹350 per plate, and our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. The final price depends on your menu and guest count.',
+  },
+  {
+    question: 'How far ahead should I book wedding catering?',
+    answer:
+      'Two to three months ahead is best for wedding dates, since peak season fills fast. For house warmings and company events, two to four weeks is usually enough.',
+  },
+];
 
 export const metadata: Metadata = pageMeta({
   title: 'Wedding & Marriage Catering in Kanyakumari',
@@ -32,6 +51,18 @@ export default function CateringServicePage() {
         name="Catering Services"
         description="Complete event catering in Kanyakumari — buffet setups, uniformed servers, fine crockery, banana leaf spreads, and full cleanup."
         slug="/services/catering"
+      />
+      {/* Visible FAQ below is mirrored here — Google requires schema to match the page */}
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          '@id': `${absoluteUrl('/services/catering')}#faq`,
+          mainEntity: FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }}
       />
       <div className="max-w-4xl mx-auto px-4 space-y-12">
         
@@ -127,23 +158,7 @@ export default function CateringServicePage() {
         <AreasWeServe />
 
         <FaqSection
-          faqs={[
-            {
-              question: 'What is included in complete catering service?',
-              answer:
-                'Buffet setup with decorations, uniformed servers, quality crockery and cutlery, banana leaf spreads on request, hot-food transport, and full cleaning after the event.',
-            },
-            {
-              question: 'How much does wedding catering cost per plate in Kanyakumari?',
-              answer:
-                'Traditional catering starts at ₹350 per plate, and our Silver, Gold, and Platinum packages cost ₹499, ₹999, and ₹1799 per plate. The final price depends on your menu and guest count.',
-            },
-            {
-              question: 'How far ahead should I book wedding catering?',
-              answer:
-                'Two to three months ahead is best for wedding dates, since peak season fills fast. For house warmings and company events, two to four weeks is usually enough.',
-            },
-          ]}
+          faqs={FAQS}
           heading="Catering questions"
           intro="Answers about catering prices, inclusions, and booking."
           id="catering-faq-heading"

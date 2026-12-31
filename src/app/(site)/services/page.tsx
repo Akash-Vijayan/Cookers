@@ -107,7 +107,7 @@ export default function ServicesPage() {
                 <div className="relative h-60 w-full overflow-hidden bg-card">
                   <Image
                     src={svc.img}
-                    alt={svc.title}
+                    alt={`${svc.title} service by DD Cookers in Kanyakumari`}
                     fill
                     /* Trailing 33vw is never reached by browsers (the px clause
                      above is unconditional); it keeps small widths in the
