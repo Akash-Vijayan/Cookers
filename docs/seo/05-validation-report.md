@@ -97,3 +97,26 @@ Worst LCP observed: `/services` 1.7 s. Worst CLS: two blog articles 0.031. Both 
 ---
 
 **Overall: ALL AUTOMATED VALIDATIONS PASS** — 16/16 pages 200, 0 broken links, unique valid metadata, 1 H1 each, www canonicals consistent with redirects, sitemap/robots correct, JSON-LD valid, all image alts present, HTTPS + single-hop redirects, Lighthouse 16×100/100/100/100 on production.
+
+---
+
+## 9. Full-site page-by-page check (Batch E, `1d37e1d`)
+
+Every one of the 16 pages was audited individually (content depth, heading structure, image alts, internal links, JSON-LD, OG/Twitter tags, canonicals):
+
+| Check | Result |
+|---|---|
+| H1 (exactly one, keyword-led) | 16/16 pass |
+| Unique title (≤60 ch) + description (120–155 ch) | 16/16 pass |
+| Self-canonical `https://www.ddcookers.com/...` | 16/16 pass |
+| Internal link graph — no orphan pages | pass (every page has ≥1 inbound link) |
+| Visible text depth | min 301 words (`/blog` index), service pages 400–600, articles 500–607 |
+| JSON-LD parses + matches visible content | 16/16 pass |
+| Image alts (≥8 chars, descriptive) | 16/16 pass after fixes |
+| Lighthouse after fixes (local preview, all 16 pages) | 16 × 100/100/100/100, CLS ≤0.031, LCP 1.05–1.43 s |
+
+**Fixed in Batch E:**
+1. **FAQPage JSON-LD added to `/services/catering`, `/services/cooking`, `/services/stall`** — all three showed visible FAQ sections but had no matching structured data. FAQs extracted to a shared `FAQS` const so schema and visible copy cannot drift apart; schema matches the visible questions word-for-word.
+2. **Weak image alts replaced** — 8 menu dish images (`alt="Idly"` → `alt="Idly - Breakfast item from DD Cookers"`) and 2 service cards (`alt="Cooking"` → `alt="Cooking service by DD Cookers in Kanyakumari"`). All 16 pages now have descriptive alts.
+
+**Noted, no action needed:** one transient CLS blip (0.023) on `/services/cooking` traced to font-swap timing, not a layout bug — `layout-shift-elements` audit shows 0 shifting nodes, and re-runs show 0.000–0.001.
