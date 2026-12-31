@@ -40,7 +40,7 @@ const MENU_PACKAGES: MenuPackage[] = [
       { name: 'Special Kanyakumari Wheat Halwa', description: 'Made with 100% pure cow ghee & Thamirabarani river water recipe', tag: 'Signature' },
       { name: 'Seeraga Samba Mutton Biryani', description: 'Slow-cooked in a copper pot over a real wood fire', tag: 'Bestseller' },
       { name: 'Traditional Ennai Kathirikai', description: 'Smoky roasted brinjal curry with stone-ground sesame spice', tag: 'Traditional' },
-      { name: 'Kathirikai Gotsu & Poriyal', description: 'Fresh seasonal vegetables cooked with hand-ground spices', tag: 'Home Style' },
+      { name: 'Traditional Avial', description: 'Mixed vegetables in a mild coconut & yogurt gravy, a banana leaf feast classic', tag: 'Home Style' },
       { name: 'Elaneer Payasam & Jigarthanda', description: 'Chilled tender coconut dessert & cool milk drink', tag: 'Chef Special' }
     ],
     highlights: [
