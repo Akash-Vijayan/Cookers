@@ -62,7 +62,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.youtube.com/"
+              href={SOCIAL.youtube}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md border border-white/15 p-2.5 text-brass transition-all duration-200 hover:-translate-y-0.5 hover:border-brass hover:text-bone hover:shadow-md"

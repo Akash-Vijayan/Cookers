@@ -28,7 +28,7 @@ export default function AboutPage() {
       name: "Bharath",
       designation: "Manager",
       bio: "Managing daily operations and ensuring every event runs smoothly and efficiently.",
-      imageUrl: "/images/team/bharath.jpg",
+      imageUrl: "/images/team/bharath-v2.jpg",
     },
     {
       id: '3',

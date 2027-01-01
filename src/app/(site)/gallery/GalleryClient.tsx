@@ -23,6 +23,33 @@ const InstagramIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const YouTubeIcon = ({ className }: { className?: string }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden
+  >
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 23 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" />
+  </svg>
+);
+
+const VerifiedBadge = () => (
+  <svg
+    className="h-4 w-4 shrink-0 text-[#0095F6]"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-label="Verified"
+  >
+    <path d="M12 2.25l2.12 1.54 2.61-.24 1.07 2.4 2.28 1.29-.44 2.58 1.35 2.24-1.78 1.91.09 2.62-2.55.62-1.15 2.36-2.58-.44-2.02 1.67-2.02-1.67-2.58.44-1.15-2.36-2.55-.62.09-2.62-1.78-1.91 1.35-2.24-.44-2.58 2.28-1.29 1.07-2.4 2.61.24L12 2.25zm-1.1 12.92l5.3-5.3-1.42-1.41-3.88 3.88-1.88-1.88-1.41 1.41 3.29 3.3z" />
+  </svg>
+);
+
 interface GalleryItem {
   id: string;
   imageUrl: string;
@@ -128,44 +155,62 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
         description="A look back at the weddings, receptions, house warmings, and corporate celebrations we've catered across Kanyakumari."
       />
 
-      {/* Instagram Follow Callout */}
+      {/* Instagram & YouTube Follow Callout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <a
-          href={SOCIAL.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block overflow-hidden rounded-3xl border border-brass/35 bg-gradient-to-br from-[#FAF4E6]/90 via-card to-card p-6 sm:p-10 shadow-xl transition-all duration-300 hover:border-brass/60 hover:shadow-2xl"
-        >
-          <span className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-brass/10 blur-3xl transition-opacity group-hover:opacity-90" aria-hidden />
-          <span className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-carmine/10 blur-3xl transition-opacity group-hover:opacity-90" aria-hidden />
+        <div className="relative overflow-hidden rounded-3xl border border-brass/35 bg-gradient-to-br from-[#FAF4E6]/90 via-card to-card p-6 sm:p-10 shadow-xl">
+          <span className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-brass/10 blur-3xl" aria-hidden />
+          <span className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-carmine/10 blur-3xl" aria-hidden />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Copy & CTA */}
-            <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
+            {/* Left: Copy & CTAs */}
+            <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-carmine/20 bg-carmine/10 px-3.5 py-1.5 text-xs font-bold text-carmine">
-                <InstagramIcon className="h-4 w-4" />
-                <span>@{SOCIAL.instagram.replace(/\/+$/, '').split('/').pop()}</span>
+                <InstagramIcon className="h-3.5 w-3.5" />
+                <span>•</span>
+                <YouTubeIcon className="h-3.5 w-3.5" />
+                <span>Official Channels</span>
               </div>
 
               <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-                See it all live on <span className="italic font-normal text-brass">Instagram</span>
+                See it all live on <span className="italic font-normal text-brass">Instagram &amp; YouTube</span>
               </h2>
 
               <p className="text-foreground/75 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Behind-the-scenes cooking, buffet setups, and real event highlights from across Kanyakumari.
               </p>
 
-              <div className="pt-2">
-                <span className="inline-flex items-center gap-2 rounded-xl bg-carmine px-6 py-3 text-xs sm:text-sm font-bold text-bone shadow-md transition-all duration-200 group-hover:bg-bordeaux group-hover:-translate-y-0.5">
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a
+                  href={SOCIAL.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-carmine px-5 py-3 text-xs sm:text-sm font-bold text-bone shadow-md transition-all duration-200 hover:bg-bordeaux hover:-translate-y-0.5"
+                >
+                  <InstagramIcon className="h-4 w-4" />
                   <span>Follow @{SOCIAL.instagram.replace(/\/+$/, '').split('/').pop()}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                </a>
+                <a
+                  href={SOCIAL.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-xl border border-carmine/30 bg-card px-5 py-3 text-xs sm:text-sm font-bold text-foreground shadow-sm transition-all duration-200 hover:border-carmine hover:bg-carmine hover:text-bone hover:-translate-y-0.5"
+                >
+                  <YouTubeIcon className="h-4 w-4 text-carmine transition-colors group-hover:text-bone" />
+                  <span>Subscribe {SOCIAL.youtube.replace(/\/+$/, '').split('/').pop()}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
               </div>
             </div>
 
-            {/* Right: Mini Instagram Profile */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border/80 bg-card/90 p-5 shadow-md">
+            {/* Right: Mini Instagram & YouTube Profile Cards */}
+            <div className="lg:col-span-6 space-y-3">
+              <a
+                href={SOCIAL.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-2xl border border-border/80 bg-card/90 p-4 sm:p-5 shadow-md transition-all duration-200 hover:border-brass/60 hover:-translate-y-0.5 hover:shadow-lg"
+              >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-brass/40 bg-background p-1">
@@ -182,28 +227,58 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
                         <span className="truncate">
                           @{SOCIAL.instagram.replace(/\/+$/, '').split('/').pop()}
                         </span>
-                        <svg
-                          className="h-4 w-4 shrink-0 text-[#0095F6]"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          aria-label="Verified"
-                        >
-                          <path d="M12 2.25l2.12 1.54 2.61-.24 1.07 2.4 2.28 1.29-.44 2.58 1.35 2.24-1.78 1.91.09 2.62-2.55.62-1.15 2.36-2.58-.44-2.02 1.67-2.02-1.67-2.58.44-1.15-2.36-2.55-.62.09-2.62-1.78-1.91 1.35-2.24-.44-2.58 2.28-1.29 1.07-2.4 2.61.24L12 2.25zm-1.1 12.92l5.3-5.3-1.42-1.41-3.88 3.88-1.88-1.88-1.41 1.41 3.29 3.3z" />
-                        </svg>
+                        <VerifiedBadge />
                       </p>
                       <p className="truncate text-xs text-foreground/65">
                         DD Cookers · Kanyakumari
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-lg border border-brass/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brass">
-                    Instagram
+                  <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-brass/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brass group-hover:bg-brass group-hover:text-cacao transition-colors">
+                    <InstagramIcon className="h-3 w-3" />
+                    <span>Instagram</span>
                   </span>
                 </div>
-              </div>
+              </a>
+
+              <a
+                href={SOCIAL.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-2xl border border-border/80 bg-card/90 p-4 sm:p-5 shadow-md transition-all duration-200 hover:border-brass/60 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-brass/40 bg-background p-1">
+                      <Image
+                        src="/logo.png"
+                        alt="DD Cookers YouTube channel"
+                        fill
+                        sizes="48px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-1.5 text-sm sm:text-base font-bold text-foreground">
+                        <span className="truncate">
+                          {SOCIAL.youtube.replace(/\/+$/, '').split('/').pop()}
+                        </span>
+                        <VerifiedBadge />
+                      </p>
+                      <p className="truncate text-xs text-foreground/65">
+                        DD Cookers · Event Videos &amp; Cooking
+                      </p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-carmine/30 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-carmine group-hover:bg-carmine group-hover:text-bone transition-colors">
+                    <YouTubeIcon className="h-3.5 w-3.5" />
+                    <span>YouTube</span>
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
-        </a>
+        </div>
       </div>
 
       {/* Main Content */}

@@ -161,8 +161,11 @@ export default function RootLayout({
       name: area,
     })),
     // Real profile URLs only — placeholder homepages hurt entity trust.
-    // TODO: add Facebook/YouTube URLs here once the client confirms them.
-    sameAs: ["https://www.instagram.com/dd_cookers"],
+    // TODO: add Facebook URL here once the client confirms it.
+    sameAs: [
+      "https://www.instagram.com/dd_cookers",
+      "https://www.youtube.com/@DDCookers",
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Catering Services & Packages",

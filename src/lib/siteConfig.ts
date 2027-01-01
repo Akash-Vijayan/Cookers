@@ -12,7 +12,7 @@ export const SITE_TAGLINE =
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/dd_cookers',
   facebook: 'https://www.facebook.com/',
-  youtube: 'https://www.youtube.com/',
+  youtube: 'https://www.youtube.com/@DDCookers',
 };
 
 export const CONTACT = {
