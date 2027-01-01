@@ -47,24 +47,39 @@ export default function ServicesPage() {
   const services = [
     {
       title: "Cooking",
+      subtitle: "Traditional Taste, Freshly Prepared",
       slug: "cooking",
-      img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-      description: "Bulk cooking done well. Our trained kitchen crew makes real dishes with traditional tastes and strict hygiene rules under master chef care.",
-      highlights: ["Master Chef Care", "Fresh Local Ingredients", "Traditional Cookware & Spices"]
+      img: "/images/services/cooking.jpg",
+      description: "Freshly prepared meals crafted with quality ingredients, authentic recipes, and attention to every detail.",
+      highlights: [
+        "Traditional & Authentic Cooking",
+        "Fresh Quality Ingredients",
+        "Bulk Food Preparation",
+      ]
     },
     {
       title: "Catering",
+      subtitle: "Complete Catering for Every Occasion",
       slug: "catering",
-      img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80",
-      description: "Complete banquet and event catering. Beautiful buffet styling, quality ceramic plates, and a dedicated table service team for grand celebrations.",
-      highlights: ["Floral Buffet Setup & Styling", "Dedicated Table Service Crew", "Quality Crockery & Cutlery Included"]
+      img: "/images/services/catering.jpg",
+      description: "From intimate gatherings to grand celebrations, we deliver delicious food and seamless catering services.",
+      highlights: [
+        "Wedding & Event Catering",
+        "Elegant Buffet Arrangements",
+        "Professional Serving Team",
+      ]
     },
     {
       title: "Stall",
+      subtitle: "Live Food Stations & Special Treats",
       slug: "stall",
-      img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80",
-      description: "Live cooking stalls and street food counters. Your guests watch hot sizzlers, chaat, and custom live cooking stations.",
-      highlights: ["Live Sizzler & Dosa Counters", "Live Street Food Stalls", "Custom Live Dessert Bars"]
+      img: "/images/services/stall.jpg",
+      description: "Make every celebration memorable with exciting live food counters, freshly prepared snacks, and delightful treats.",
+      highlights: [
+        "Popcorn & Cotton Candy Counters",
+        "Live Cooking & Snack Stations",
+        "Ice Cream & Dessert Counters",
+      ]
     }
   ];
 
@@ -115,18 +130,30 @@ export default function ServicesPage() {
                   sizes="(max-width: 767px) 100vw, 384px, 33vw"
                     /* First card is the LCP candidate — keep it eager and
                        high-priority; the rest stay lazy. */
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    fetchPriority={idx === 0 ? 'high' : undefined}
-                    className="object-cover group-hover:scale-105 transition duration-500"
+                    {...(idx === 0
+                      ? { preload: true, fetchPriority: 'high' as const }
+                      : { loading: 'lazy' as const })}
+                    className={`object-cover group-hover:scale-105 transition duration-500 ${
+                      svc.slug === 'cooking'
+                        ? 'object-[50%_25%]'
+                        : svc.slug === 'catering'
+                          ? 'object-[50%_15%]'
+                          : 'object-[50%_30%]'
+                    }`}
                   />
                   <span className="absolute top-4 right-4 bg-carmine text-bone text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-carmine/20 shadow-md">
                     Catering
                   </span>
                 </div>
                 <div className="p-6 space-y-4">
-                  <h2 className="font-extrabold text-xl text-brass group-hover:text-brass transition-colors">
-                    {svc.title}
-                  </h2>
+                  <div className="space-y-1">
+                    <h2 className="font-extrabold text-xl text-brass group-hover:text-brass transition-colors">
+                      {svc.title}
+                    </h2>
+                    <p className="text-sm font-bold text-foreground">
+                      {svc.subtitle}
+                    </p>
+                  </div>
                   <p className="text-xs text-foreground/70 leading-relaxed">
                     {svc.description}
                   </p>

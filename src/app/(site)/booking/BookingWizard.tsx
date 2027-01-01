@@ -165,7 +165,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-16 w-full">
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-16 w-full">
       {/* Breadcrumb */}
       <div className="flex items-center space-x-2 text-[10px] uppercase tracking-widest font-extrabold text-foreground/70 mb-8 text-left">
         <Link href="/" className="hover:text-brass transition">Home</Link>
@@ -204,7 +204,7 @@ export default function BookingWizard({ packages, services }: BookingWizardProps
       </div>
 
       {/* Main Container */}
-      <div className="bg-card border border-border p-6 md:p-10 rounded-3xl shadow-xl grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div className="bg-card border border-border p-5 sm:p-6 md:p-10 rounded-3xl shadow-xl grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
         
         {/* Wizard Form Side */}
         <div className="lg:col-span-2 space-y-6">

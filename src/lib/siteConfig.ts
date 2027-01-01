@@ -10,8 +10,7 @@ export const SITE_TAGLINE =
   'Good catering and live cooking counters for weddings, company events, and family dinners in Kanyakumari.';
 
 export const SOCIAL = {
-  // TODO: replace with your real Instagram username
-  instagram: 'https://www.instagram.com/ddcookers',
+  instagram: 'https://www.instagram.com/dd_cookers',
   facebook: 'https://www.facebook.com/',
   youtube: 'https://www.youtube.com/',
 };

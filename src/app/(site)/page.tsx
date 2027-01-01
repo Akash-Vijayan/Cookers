@@ -4,7 +4,6 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { 
   ChevronRight, 
-  Check, 
   MapPin, 
   ChefHat, 
   Flame,
@@ -18,6 +17,7 @@ import StatsSection from '@/components/StatsSection';
 import FaqSection from '@/components/FaqSection';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_URL, absoluteUrl, pageMeta } from '@/lib/seo';
+import { getEventPhotos } from '@/lib/gallery';
 
 const HOME_TITLE = 'Wedding Caterers in Kanyakumari';
 
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   title: { absolute: `${HOME_TITLE} | DD Cookers` },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   const testimonials = [
     {
       name: "Senthil Nathan",
@@ -87,40 +87,11 @@ export default function HomePage() {
     }
   ];
 
-  const galleryImages = [
-    {
-      url: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
-      caption: "Elegant Ballroom Buffet Presentation"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
-      caption: "Live Grill & Outdoor Buffet Stations"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
-      caption: "Freshly Made Dessert Counters"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
-      caption: "Authentic South Indian Traditional Rice Spread"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=800&q=80",
-      caption: "Grand Wedding Hall Dining Arrangement"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
-      caption: "Fresh Seafood & Live Cooking Display"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
-      caption: "Royal Biryani & Spicy Curry Gravies"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
-      caption: "Crispy Appetizer & Snack Counter Setup"
-    }
-  ];
+  const eventPhotos = await getEventPhotos();
+  const galleryImages = eventPhotos.slice(0, 8).map((photo) => ({
+    url: photo.imageUrl,
+    caption: photo.caption,
+  }));
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-300">
@@ -150,7 +121,7 @@ export default function HomePage() {
       {/* 1. HERO BANNER WITH KANNIYAKUMARI COASTAL SUNRISE THEME */}
       {/* pt must clear the fixed header (top bar + nav = 69px mobile,
           98px lg) or the eyebrow badge slides under the navbar */}
-      <section className="relative min-h-[92svh] flex items-end justify-center pt-24 pb-6 lg:pt-32 lg:pb-0 border-b border-border/60 overflow-hidden bg-transparent">
+      <section className="relative flex items-end justify-center pt-24 pb-6 lg:pt-28 lg:pb-0 border-b border-border/60 overflow-hidden bg-transparent">
         
         {/* Kanniyakumari Coastal Sunrise Background Image Layer */}
         <div className="absolute inset-0 z-0 overflow-hidden">
@@ -158,32 +129,34 @@ export default function HomePage() {
             src="/images/hero-bg.png"
             alt="Kanniyakumari Coastal Background - DD Cookers"
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center sm:object-bottom filter contrast-[1.02]"
           />
           {/* Subtle soft gradient to seamlessly blend into light theme */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/20 via-transparent to-[#FAF8F5]/30 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/50 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F6F4EF]/30 via-transparent to-[#F6F4EF]/35 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#F6F4EF] via-[#F6F4EF]/60 to-transparent pointer-events-none" />
         </div>
 
         {/* Aligned to the same max-w-7xl container as the navbar, footer and
             every other section so both columns line up with the site grid */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-end">
             
             {/* Left Column: Founder Photo (Prominent & Grounded at Shoreline) */}
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-start justify-end relative order-2 lg:order-1 self-end">
+            <div className="lg:col-span-5 min-w-0 flex flex-col items-center lg:items-start justify-end relative order-2 lg:order-1 self-end">
               
-              <div className="relative flex w-full max-w-[460px] items-end justify-center sm:max-w-[500px] lg:max-w-[450px] xl:max-w-[480px] lg:justify-start">
+              <div className="relative flex w-full max-w-[280px] items-end justify-center sm:max-w-[380px] lg:max-w-[460px] xl:max-w-[500px] lg:justify-start">
                 {/* Founder image grounded at bottom with gentle feather mask */}
                 <Image
                   src="/images/founder.png"
                   alt="Managing Director & Founder - DD Cookers"
                   width={822}
                   height={932}
-                  priority
-                  sizes="(max-width: 640px) 92vw, 500px"
+                  preload
+                  fetchPriority="high"
+                  sizes="(max-width: 640px) 85vw, 480px"
                   className="h-auto w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
                 />
               </div>
@@ -191,11 +164,11 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Eyebrow, Headline, Paragraph, Glassmorphism Estimate Form */}
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left order-1 lg:order-2 pb-6 lg:pb-10 self-center lg:self-end">
+            <div className="lg:col-span-7 min-w-0 space-y-4 text-center lg:text-left order-1 lg:order-2 pb-4 lg:pb-8 self-center">
               
-              <div className="max-w-2xl mx-auto lg:mx-0 space-y-4">
+              <div className="max-w-2xl mx-auto lg:mx-0 space-y-3">
                 {/* Eyebrow Badge */}
-                <div className="inline-flex items-center space-x-2 px-3.5 py-1 border border-brass/40 rounded-full">
+                <div className="inline-flex items-center space-x-2 px-3.5 py-1 bg-card/70 backdrop-blur-xs border border-brass/40 rounded-full">
                   <span className="h-1.5 w-1.5 rounded-full bg-brass" />
                   <span className="text-[11px] sm:text-xs font-medium tracking-wide text-brass">
                     Trusted caterer in Kanyakumari since 2010
@@ -203,18 +176,18 @@ export default function HomePage() {
                 </div>
 
                 {/* Bold Serif Headline — the H1 carries the main keyword */}
-                <h1 className="max-w-[19ch] text-balance font-serif text-4xl font-normal leading-[1.14] text-foreground sm:text-5xl lg:text-6xl">
+                <h1 className="max-w-[22ch] mx-auto lg:mx-0 text-balance font-serif text-3xl font-normal leading-[1.13] text-foreground sm:text-4xl lg:text-[2.85rem] xl:text-5xl">
                   Wedding Caterers in Kanyakumari — Great Cooking for <span className="italic font-normal text-brass underline decoration-brass/30 underline-offset-8">Unforgettable</span> Days.
                 </h1>
 
                 {/* Supporting Subtext */}
-                <p className="text-base font-light leading-[1.6] text-foreground/75 sm:text-lg lg:text-xl">
+                <p className="text-sm font-light leading-[1.55] text-foreground/75 sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0">
                   Homemade-style South Indian recipes, freshly cooked and served with a smile. DD Cookers handles your cooking, catering, and stalls so you can enjoy the celebration.
                 </p>
               </div>
 
               {/* Glassmorphism Lead-Gen Form ("Bespoke Catering Estimate") */}
-              <div className="max-w-xl mx-auto lg:mx-0">
+              <div className="max-w-2xl mx-auto lg:mx-0">
                 <HeroQuoteForm />
               </div>
 
@@ -244,29 +217,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. INTERACTIVE SIGNATURE FEAST & MENU TEASER (NEW!) */}
-      <section className="py-20 bg-background/50 border-y border-border/40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <span className="text-brass text-xs font-semibold tracking-wide uppercase block">
-              Our Menu Packages
-            </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">
-              Explore Our <span className="italic text-brass font-normal">Popular Feasts</span>
-            </h2>
-            <p className="text-foreground/75 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-light">
-              From traditional wedding banana leaf meals to big company buffets, pick a menu that fits your event.
-            </p>
+      {/* 4. POPULAR MENU */}
+      <section className="py-14 sm:py-20 bg-background/50 border-y border-border/40 relative">
+        <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+            <div className="space-y-3">
+              <span className="text-brass text-xs font-semibold tracking-wide uppercase block">
+                Popular Menu
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">
+                Popular <span className="italic text-brass font-normal">Dishes</span>
+              </h2>
+            </div>
+            <Link
+              href="/menu"
+              className="flex items-center space-x-1.5 px-6 py-3.5 border border-border hover:border-brass/50 text-foreground/80 hover:text-brass text-sm font-medium transition duration-300 rounded-xl"
+            >
+              <span>View full menu</span>
+              <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          {/* Interactive Menu Showcase Component */}
           <SignatureMenuTeaser />
         </div>
       </section>
 
       {/* 5. SERVICES OVERVIEW */}
-      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+      <section className="py-16 sm:py-24 max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
           <span className="text-carmine text-xs font-semibold tracking-wide uppercase block">
             Our Specialties
           </span>
@@ -278,86 +256,129 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           
           <Link
             href="/services/cooking"
-            className="group relative bg-card border border-border p-8 rounded-2xl shadow-md hover:shadow-2xl hover:border-brass/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+            className="group relative bg-card border border-border rounded-2xl shadow-md hover:shadow-2xl hover:border-brass/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-brass/5 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform" />
-            <div className="space-y-4 relative z-10">
-              <div className="w-12 h-12 bg-carmine/10 border border-carmine/20 rounded-xl flex items-center justify-center text-carmine mb-2">
-                <ChefHat className="h-6 w-6" />
+            <div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                <Image
+                  src="/images/services/cooking.jpg"
+                  alt="Traditional bulk cooking service by DD Cookers in Kanyakumari"
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 384px"
+                  className="object-cover object-[50%_25%] group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
-              <span className="text-xs font-medium text-muted-foreground block">Cooking service</span>
-              <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
-                Pure Traditional Cooking
-              </h3>
-              <p className="text-xs text-foreground/70 leading-relaxed">
-                You give us the ingredients and grocery list. Our expert cooks make tasty, traditional feasts at your place or in our central kitchen.
-              </p>
+              <div className="p-8 pb-0 space-y-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-carmine/10 border border-carmine/20 rounded-xl flex items-center justify-center text-carmine shrink-0">
+                    <ChefHat className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">Cooking service</span>
+                </div>
+                <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
+                  Pure Traditional Cooking
+                </h3>
+                <p className="text-xs text-foreground/70 leading-relaxed">
+                  You give us the ingredients and grocery list. Our expert cooks make tasty, traditional feasts at your place or in our central kitchen.
+                </p>
+              </div>
             </div>
-            <div className="pt-6 border-t border-border/40 mt-6 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform relative z-10">
-              <span>Explore Cooking Service</span>
-              <ChevronRight className="h-4 w-4 ml-1" />
+            <div className="p-8 pt-6">
+              <div className="pt-6 border-t border-border/40 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform">
+                <span>Explore Cooking Service</span>
+                <ChevronRight className="h-4 w-4 ml-1" />
+              </div>
             </div>
           </Link>
 
           <Link
             href="/services/catering"
-            className="group relative bg-card border border-brass/40 p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:border-brass transition-all duration-300 flex flex-col justify-between overflow-hidden ring-1 ring-brass/10"
+            className="group relative bg-card border border-brass/40 rounded-2xl shadow-xl hover:shadow-2xl hover:border-brass transition-all duration-300 flex flex-col justify-between overflow-hidden ring-1 ring-brass/10"
           >
-            <div className="absolute top-4 right-4 bg-brass text-white text-[11px] font-medium px-2.5 py-1 rounded">
-              Most Popular
-            </div>
-            <div className="space-y-4 relative z-10">
-              <div className="w-12 h-12 bg-brass/15 border border-brass/30 rounded-xl flex items-center justify-center text-brass mb-2">
-                <UtensilsCrossed className="h-6 w-6" />
+            <div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                <Image
+                  src="/images/services/catering.jpg"
+                  alt="Complete wedding and event catering buffet setup by DD Cookers"
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 384px"
+                  className="object-cover object-[50%_15%] group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-4 right-4 bg-brass text-white text-[11px] font-medium px-2.5 py-1 rounded shadow-md">
+                  Most Popular
+                </div>
               </div>
-              <span className="text-xs font-medium text-muted-foreground block">Catering service</span>
-              <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
-                Complete Catering Service
-              </h3>
-              <p className="text-xs text-foreground/70 leading-relaxed">
-                Complete food service for your event: cooking, transport, uniformed servers, buffet counters, banana leaf setup, and cleaning.
-              </p>
+              <div className="p-8 pb-0 space-y-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-brass/15 border border-brass/30 rounded-xl flex items-center justify-center text-brass shrink-0">
+                    <UtensilsCrossed className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">Catering service</span>
+                </div>
+                <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
+                  Complete Catering Service
+                </h3>
+                <p className="text-xs text-foreground/70 leading-relaxed">
+                  Complete food service for your event: cooking, transport, uniformed servers, buffet counters, banana leaf setup, and cleaning.
+                </p>
+              </div>
             </div>
-            <div className="pt-6 border-t border-border/40 mt-6 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform relative z-10">
-              <span>Explore Catering Service</span>
-              <ChevronRight className="h-4 w-4 ml-1" />
+            <div className="p-8 pt-6">
+              <div className="pt-6 border-t border-border/40 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform">
+                <span>Explore Catering Service</span>
+                <ChevronRight className="h-4 w-4 ml-1" />
+              </div>
             </div>
           </Link>
 
           <Link
             href="/services/stall"
-            className="group relative bg-card border border-border p-8 rounded-2xl shadow-md hover:shadow-2xl hover:border-brass/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+            className="group relative bg-card border border-border rounded-2xl shadow-md hover:shadow-2xl hover:border-brass/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-brass/5 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform" />
-            <div className="space-y-4 relative z-10">
-              <div className="w-12 h-12 bg-carmine/10 border border-carmine/20 rounded-xl flex items-center justify-center text-carmine mb-2">
-                <Flame className="h-6 w-6" />
+            <div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                <Image
+                  src="/images/services/stall.jpg"
+                  alt="Live food stalls and cooking counters by DD Cookers"
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 384px"
+                  className="object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
-              <span className="text-xs font-medium text-muted-foreground block">Live stalls</span>
-              <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
-                Live Food Stalls
-              </h3>
-              <p className="text-xs text-foreground/70 leading-relaxed">
-                Fun live cooking stalls and street food counters. Your guests watch hot sizzlers, chaat, and more being made fresh in front of them.
-              </p>
+              <div className="p-8 pb-0 space-y-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-carmine/10 border border-carmine/20 rounded-xl flex items-center justify-center text-carmine shrink-0">
+                    <Flame className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">Live stalls</span>
+                </div>
+                <h3 className="text-2xl font-bold text-foreground group-hover:text-brass transition">
+                  Live Food Stalls
+                </h3>
+                <p className="text-xs text-foreground/70 leading-relaxed">
+                  Fun live cooking stalls and street food counters. Your guests watch hot sizzlers, chaat, and more being made fresh in front of them.
+                </p>
+              </div>
             </div>
-            <div className="pt-6 border-t border-border/40 mt-6 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform relative z-10">
-              <span>Explore Live Stalls</span>
-              <ChevronRight className="h-4 w-4 ml-1" />
+            <div className="p-8 pt-6">
+              <div className="pt-6 border-t border-border/40 flex items-center text-xs font-bold text-brass group-hover:translate-x-1 transition-transform">
+                <span>Explore Live Stalls</span>
+                <ChevronRight className="h-4 w-4 ml-1" />
+              </div>
             </div>
           </Link>
 
         </div>
       </section>
 
-      {/* 6. THE 4-STEP CULINARY EXPERIENCE TIMELINE (NEW!) */}
-      <section className="py-20 bg-background border-y border-border/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+      {/* 6. THE 4-STEP CULINARY EXPERIENCE TIMELINE */}
+      <section className="py-14 sm:py-20 bg-background border-y border-border/60">
+        <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
             <span className="text-brass text-xs font-semibold tracking-wide uppercase block">
               Easy Event Process
             </span>
@@ -369,7 +390,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8 relative">
             
             {/* Step 1 */}
             <div className="bg-card border border-border/70 p-6 rounded-2xl space-y-4 hover:border-brass/40 transition-all duration-300 relative group">
@@ -427,71 +448,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. ABOUT/CAPABILITY BLOCK */}
-      <section className="py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          <div className="relative p-4">
-            <div className="absolute inset-0 border border-brass/25 rounded-[32px] translate-x-3 translate-y-3 pointer-events-none" />
-            <div className="relative aspect-[4/3] bg-card rounded-3xl overflow-hidden shadow-xl border border-border">
-              <Image
-                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
-                alt="Tasty Catering Food"
-                fill
-                sizes="(max-width: 1023px) 100vw, 640px"
-                className="object-cover hover:scale-102 transition duration-500"
-              />
-            </div>
-            <div className="absolute -bottom-4 -left-4 bg-card border border-brass/30 p-4 shadow-xl flex flex-col space-y-1 max-w-[180px] z-10 rounded-2xl">
-              <span className="text-xs font-semibold text-brass block">Since 2010</span>
-              <span className="font-serif italic text-3xl text-foreground font-bold">2010</span>
-            </div>
-          </div>
-
-          <div className="space-y-8">
-            <span className="text-brass text-xs font-semibold tracking-wide uppercase block border-b border-border pb-2 w-fit">
-              Our Kitchen & Team
-            </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight font-serif">
-              Fully Equipped for <span className="italic text-brass">Grand Events</span>
-            </h2>
-            <p className="text-foreground/80 leading-relaxed text-sm font-light">
-              Our central kitchen is over 2000 sq. ft., built for large-scale cooking with strict hygiene standards. We can make 5000+ meals every day, with 50+ trained servers and 8+ expert chefs.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-bold text-foreground/85">
-              <div className="flex items-center space-x-2">
-                <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>100% Menu Customization</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>Experienced Cooking Crew</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>On-Time Delivery & Transport</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>Flexible Event Options</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>On-site Buffet Management</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="bg-carmine/15 p-1.5 rounded-lg text-carmine shrink-0"><Check className="h-4.5 w-4.5" /></div>
-                <span>ISO Certified Quality</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 8. GALLERY PREVIEW */}
-      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
+      {/* 7. GALLERY PREVIEW */}
+      <section className="py-16 sm:py-24 max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10 sm:mb-16">
           <div className="space-y-3">
             <span className="text-brass text-xs font-semibold tracking-wide uppercase block">Photo Gallery</span>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground font-serif">Moments from <span className="italic text-brass">Our Events</span></h2>
@@ -506,76 +465,60 @@ export default function HomePage() {
         </div>
 
         {/* Decoupled Interactive Gallery Lightbox */}
-        <GalleryLightbox images={galleryImages} />
+        <GalleryLightbox images={galleryImages} showUpdatedSoon />
       </section>
 
       {/* 9. WHY CHOOSE US */}
-      <section className="py-20 bg-background border-t border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <section className="py-14 sm:py-20 bg-background border-t border-border/50">
+        <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10 sm:space-y-12">
           
-          <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
-            <div className="space-y-3">
-              <span className="text-carmine text-xs font-semibold tracking-wide uppercase block">
-                Why Choose Us
-              </span>
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground pt-2 font-serif">
-                Our <span className="italic font-normal text-brass">Standards</span>
-              </h2>
-              <p className="text-foreground/75 text-sm leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-                We focus on food quality, clean kitchens, and neat presentation to make your celebrations better.
-              </p>
-            </div>
-
-            <div className="space-y-6 text-left max-w-xl mx-auto lg:mx-0">
-              <div className="flex items-start space-x-5">
-                <div className="bg-carmine/15 p-3.5 rounded-2xl text-carmine shrink-0">
-                  <Flame className="h-6 w-6 text-carmine" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-semibold text-lg text-foreground">Authentic Taste</h3>
-                  <p className="text-xs text-foreground/70 leading-relaxed font-light">
-                    Traditional cooking methods and special spice mixes from our experienced kitchen team give you a real home-style taste.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-5">
-                <div className="bg-carmine/15 p-3.5 rounded-2xl text-carmine shrink-0">
-                  <MapPin className="h-6 w-6 text-carmine" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-semibold text-lg text-foreground">Big Central Kitchen</h3>
-                  <p className="text-xs text-foreground/70 leading-relaxed font-light">
-                    A big 2000+ sq. ft. central kitchen, good transport vehicles, and hot-box carriers that deliver meals hot.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-5">
-                <div className="bg-carmine/15 p-3.5 rounded-2xl text-carmine shrink-0">
-                  <ChefHat className="h-6 w-6 text-carmine" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-semibold text-lg text-foreground">Experienced Chefs</h3>
-                  <p className="text-xs text-foreground/70 leading-relaxed font-light">
-                    Our team has experienced chefs who specialise in all kinds of banquets, traditional gravies, and live snack counters.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="space-y-3 text-center max-w-3xl mx-auto">
+            <span className="text-carmine text-xs font-semibold tracking-wide uppercase block">
+              Why Choose Us
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground pt-2 font-serif">
+              Our <span className="italic font-normal text-brass">Standards</span>
+            </h2>
+            <p className="text-foreground/75 text-sm leading-relaxed max-w-xl mx-auto font-light">
+              We focus on food quality, clean kitchens, and neat presentation to make your celebrations better.
+            </p>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center relative p-6">
-            <div className="absolute inset-6 border border-brass/25 rounded-full translate-x-3 translate-y-3 pointer-events-none max-w-sm mx-auto aspect-square" />
-            <div className="relative w-full max-w-sm aspect-square rounded-full overflow-hidden border border-brass/35 ring-8 ring-brass/20 shadow-2xl bg-card flex items-center justify-center">
-              <Image
-                src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80"
-                alt="Delicious Curry Platter"
-                fill
-                /* Container is max-w-sm (384px) at every breakpoint. */
-                sizes="384px"
-                className="object-cover hover:scale-103 transition-transform duration-700"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-left">
+            <div className="bg-card border border-border/70 p-6 rounded-2xl flex items-start space-x-4">
+              <div className="bg-carmine/15 p-3.5 rounded-2xl text-carmine shrink-0">
+                <Flame className="h-6 w-6 text-carmine" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-semibold text-lg text-foreground">Authentic Taste</h3>
+                <p className="text-xs text-foreground/70 leading-relaxed font-light">
+                  Traditional cooking methods and special spice mixes from our experienced kitchen team give you a real home-style taste.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-card border border-border/70 p-6 rounded-2xl flex items-start space-x-4">
+              <div className="bg-carmine/15 p-3.5 rounded-2xl text-carmine shrink-0">
+                <MapPin className="h-6 w-6 text-carmine" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-semibold text-lg text-foreground">Big Central Kitchen</h3>
+                <p className="text-xs text-foreground/70 leading-relaxed font-light">
+                  A big 2000+ sq. ft. central kitchen, good transport vehicles, and hot-box carriers that deliver meals hot.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-card border border-border/70 p-6 rounded-2xl flex items-start space-x-4">
+              <div className="bg-carmine/15 p-3.5 rounded-2xl text-carmine shrink-0">
+                <ChefHat className="h-6 w-6 text-carmine" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-semibold text-lg text-foreground">Experienced Chefs</h3>
+                <p className="text-xs text-foreground/70 leading-relaxed font-light">
+                  Our team has experienced chefs who specialise in all kinds of banquets, traditional gravies, and live snack counters.
+                </p>
+              </div>
             </div>
           </div>
 

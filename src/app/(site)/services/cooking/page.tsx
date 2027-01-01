@@ -91,13 +91,13 @@ export default function CookingServicePage() {
         {/* Featured Image */}
         <div className="relative aspect-video rounded-3xl overflow-hidden shadow-lg border border-border bg-card">
           <Image
-            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=75"
-            alt="Professional cooking setup"
+            src="/images/services/cooking.jpg"
+            alt="Traditional wood-fire bulk cooking by DD Cookers"
             fill
             sizes="(max-width: 1024px) 100vw, 900px"
             preload
             fetchPriority="high"
-            className="object-cover"
+            className="object-cover object-[50%_25%]"
           />
         </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { X, ChevronLeft, ChevronRight, Image as ImageIcon, ArrowUpRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Image as ImageIcon, ArrowUpRight, Camera } from 'lucide-react';
 import { SOCIAL } from '@/lib/siteConfig';
 import PageIntro from '@/components/PageIntro';
 
@@ -35,19 +35,8 @@ interface GalleryClientProps {
   stockItems: GalleryItem[];
 }
 
-// Preferred order for known categories (unknown ones sort alphabetically after)
-const PREFERRED_CATEGORIES = [
-  'Weddings',
-  'Receptions',
-  'Corporate',
-  'Events',
-  'Setups',
-  'Food',
-  'Live Stations',
-  'Team',
-];
-
-// Static stock placeholders shown only while public/images/events/ is empty
+// Static stock placeholders shown only while both public/images/events/
+// and stockItems are empty
 const defaultItems: GalleryItem[] = [
   {
     id: 'd1',
@@ -100,32 +89,14 @@ const defaultItems: GalleryItem[] = [
 ];
 
 export default function GalleryClient({ folderItems, stockItems }: GalleryClientProps) {
-  const [activeTab, setActiveTab] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   // Real event photos from public/images/events/ take over once any exist;
   // until then the stock photos keep the page from looking empty.
   const allItems = useMemo(
-    () => (folderItems.length > 0 ? folderItems : [...stockItems, ...defaultItems]),
+    () => (folderItems.length > 0 ? folderItems : stockItems.length > 0 ? stockItems : defaultItems),
     [folderItems, stockItems]
   );
-
-  // Categories derived from the actual photos on display
-  const categories = useMemo(() => {
-    const present = Array.from(new Set(allItems.map((i) => i.category)));
-    const ordered = [
-      ...PREFERRED_CATEGORIES.filter((c) => present.includes(c)),
-      ...present.filter((c) => !PREFERRED_CATEGORIES.includes(c)).sort(),
-    ];
-    return ['All', ...ordered];
-  }, [allItems]);
-
-  // Fall back to "All" if the active tab no longer exists
-  const currentTab = categories.includes(activeTab) ? activeTab : 'All';
-
-  const filteredItems = currentTab === 'All'
-    ? allItems
-    : allItems.filter(item => item.category === currentTab);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -137,13 +108,13 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
 
   const nextPhoto = () => {
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % filteredItems.length);
+      setLightboxIndex((lightboxIndex + 1) % allItems.length);
     }
   };
 
   const prevPhoto = () => {
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex - 1 + filteredItems.length) % filteredItems.length);
+      setLightboxIndex((lightboxIndex - 1 + allItems.length) % allItems.length);
     }
   };
 
@@ -157,55 +128,116 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
         description="A look back at the weddings, receptions, house warmings, and corporate celebrations we've catered across Kanyakumari."
       />
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        
-        {/* Category Tabs */}
-        <div className="flex items-center gap-2 md:gap-3 mb-12 overflow-x-auto no-scrollbar scroll-smooth flex-nowrap sm:flex-wrap justify-start sm:justify-center px-2 py-1">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                setActiveTab(cat);
-                setLightboxIndex(null);
-              }}
-              className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-extrabold tracking-wider uppercase transition cursor-pointer shrink-0 whitespace-nowrap min-h-[44px] ${
-                currentTab === cat
-                  ? 'bg-carmine text-bone shadow-md scale-[1.02] sm:scale-105'
-                  : 'bg-card border border-border text-foreground/75 hover:border-brass/50 hover:text-brass'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+      {/* Instagram Follow Callout */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <a
+          href={SOCIAL.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative block overflow-hidden rounded-3xl border border-brass/35 bg-gradient-to-br from-[#FAF4E6]/90 via-card to-card p-6 sm:p-10 shadow-xl transition-all duration-300 hover:border-brass/60 hover:shadow-2xl"
+        >
+          <span className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-brass/10 blur-3xl transition-opacity group-hover:opacity-90" aria-hidden />
+          <span className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-carmine/10 blur-3xl transition-opacity group-hover:opacity-90" aria-hidden />
 
-        {/* Gallery Grid */}
-        {filteredItems.length === 0 ? (
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left: Copy & CTA */}
+            <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 rounded-full border border-carmine/20 bg-carmine/10 px-3.5 py-1.5 text-xs font-bold text-carmine">
+                <InstagramIcon className="h-4 w-4" />
+                <span>@{SOCIAL.instagram.replace(/\/+$/, '').split('/').pop()}</span>
+              </div>
+
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+                See it all live on <span className="italic font-normal text-brass">Instagram</span>
+              </h2>
+
+              <p className="text-foreground/75 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Behind-the-scenes cooking, buffet setups, and real event highlights from across Kanyakumari.
+              </p>
+
+              <div className="pt-2">
+                <span className="inline-flex items-center gap-2 rounded-xl bg-carmine px-6 py-3 text-xs sm:text-sm font-bold text-bone shadow-md transition-all duration-200 group-hover:bg-bordeaux group-hover:-translate-y-0.5">
+                  <span>Follow @{SOCIAL.instagram.replace(/\/+$/, '').split('/').pop()}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Mini Instagram Profile */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border/80 bg-card/90 p-5 shadow-md">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-brass/40 bg-background p-1">
+                      <Image
+                        src="/logo.png"
+                        alt="DD Cookers Instagram profile"
+                        fill
+                        sizes="48px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-1.5 text-sm sm:text-base font-bold text-foreground">
+                        <span className="truncate">
+                          @{SOCIAL.instagram.replace(/\/+$/, '').split('/').pop()}
+                        </span>
+                        <svg
+                          className="h-4 w-4 shrink-0 text-[#0095F6]"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          aria-label="Verified"
+                        >
+                          <path d="M12 2.25l2.12 1.54 2.61-.24 1.07 2.4 2.28 1.29-.44 2.58 1.35 2.24-1.78 1.91.09 2.62-2.55.62-1.15 2.36-2.58-.44-2.02 1.67-2.02-1.67-2.58.44-1.15-2.36-2.55-.62.09-2.62-1.78-1.91 1.35-2.24-.44-2.58 2.28-1.29 1.07-2.4 2.61.24L12 2.25zm-1.1 12.92l5.3-5.3-1.42-1.41-3.88 3.88-1.88-1.88-1.41 1.41 3.29 3.3z" />
+                        </svg>
+                      </p>
+                      <p className="truncate text-xs text-foreground/65">
+                        DD Cookers · Kanyakumari
+                      </p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-lg border border-brass/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brass">
+                    Instagram
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        {allItems.length === 0 ? (
           <div className="text-center py-24 bg-card border border-border rounded-3xl text-foreground/70">
             <ImageIcon className="mx-auto h-12 w-12 text-foreground/20 mb-4" />
             <p className="font-semibold text-lg">No photos found in this album.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredItems.map((item, idx) => (
+          <div
+            className={`columns-1 sm:columns-2 gap-6 space-y-6 ${
+              allItems.length + 1 <= 3 ? 'lg:columns-3' : 'lg:columns-3 xl:columns-4'
+            }`}
+          >
+            {allItems.map((item, idx) => (
               <div
                 key={item.id}
                 onClick={() => openLightbox(idx)}
-                className="group relative h-72 rounded-3xl overflow-hidden shadow-md cursor-pointer border border-border hover:border-brass/50 hover:-translate-y-1 transition-all duration-300 bg-card"
+                className="group relative break-inside-avoid rounded-3xl overflow-hidden shadow-md cursor-pointer border border-border hover:border-brass/50 transition-all duration-300 bg-card"
               >
                 <Image
                   src={item.imageUrl}
                   alt={item.caption}
-                  fill
+                  width={800}
+                  height={600}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 384px"
                   /* First card is the LCP candidate — never lazy-load or
                      deprioritise it; the rest stay deferred. */
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   fetchPriority={idx === 0 ? 'high' : undefined}
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-auto block object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                
+
                 <div className="absolute inset-0 bg-gradient-to-t from-[#240808] via-[#240808]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-bone">
                   <span className="bg-carmine text-bone text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full self-start mb-2 shadow">
                     {item.category}
@@ -214,86 +246,77 @@ export default function GalleryClient({ folderItems, stockItems }: GalleryClient
                 </div>
               </div>
             ))}
+
+            {/* Updated Soon card for upcoming event photos */}
+            <div className="break-inside-avoid rounded-3xl border border-dashed border-brass/50 bg-gradient-to-br from-[#FAF4E6]/80 via-card to-card p-8 flex flex-col items-center justify-center text-center min-h-[260px] space-y-3 shadow-sm">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-carmine/10 text-carmine border border-carmine/20">
+                <Camera className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-brass bg-brass/10 border border-brass/30 px-3 py-1 rounded-full">
+                Updated Soon
+              </span>
+              <h3 className="font-serif text-xl font-bold text-foreground">
+                More Event Photos Coming Soon
+              </h3>
+              <p className="text-xs text-foreground/70 leading-relaxed max-w-xs">
+                More photos from our recent weddings, receptions, and catering setups will be updated soon.
+              </p>
+            </div>
           </div>
         )}
-
-      </div>
-
-      {/* Instagram Follow Callout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
-        <a
-          href={SOCIAL.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 text-center transition-all duration-300 hover:border-brass/50 shadow-xl"
-        >
-          <span className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-carmine/10 blur-2xl transition-opacity group-hover:opacity-80" aria-hidden />
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-carmine text-bone shadow-lg mx-auto mb-5 transition-transform duration-300 group-hover:scale-110">
-            <InstagramIcon className="h-7 w-7" />
-          </span>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">
-            See it all live on Instagram
-          </h2>
-          <p className="text-foreground/75 text-sm md:text-base max-w-md mx-auto mt-2">
-            Behind-the-scenes plating, setups, and real event highlights posted daily. Follow
-            <span className="text-brass font-bold">&nbsp;@{SOCIAL.instagram.split('/').pop()}</span>
-          </p>
-          <span className="inline-flex items-center space-x-1 mt-6 rounded-full border border-brass/40 px-5 py-2 text-xs font-bold uppercase tracking-wider text-brass transition group-hover:bg-brass group-hover:text-cacao">
-            <span>Visit @{SOCIAL.instagram.split('/').pop()}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </a>
       </div>
 
       {/* Lightbox Modal */}
       {lightboxIndex !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-4 md:px-12 animate-fade-in select-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-3 sm:px-6 md:px-12 animate-fade-in select-none">
           <button
             onClick={closeLightbox}
-            className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
             aria-label="Close Lightbox"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
 
           <button
             onClick={prevPhoto}
-            className="absolute left-4 md:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+            className="absolute left-2 sm:left-4 md:left-8 z-20 p-2.5 sm:p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
             aria-label="Previous image"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
 
-          <div className="max-w-4xl max-h-[80vh] flex flex-col items-center justify-center space-y-4">
-            <div className="relative w-full h-[60vh] max-w-4xl">
+          <div className="w-full max-w-5xl max-h-[85vh] flex flex-col items-center justify-center space-y-4">
+            <div className="relative w-full h-[55vh] sm:h-[65vh] lg:h-[75vh] max-w-5xl">
               <Image
-                src={filteredItems[lightboxIndex].imageUrl}
-                alt={filteredItems[lightboxIndex].caption}
+                src={allItems[lightboxIndex].imageUrl}
+                alt={allItems[lightboxIndex].caption}
                 fill
+                loading="eager"
+                fetchPriority="high"
                 sizes="100vw"
                 className="object-contain rounded-lg shadow-2xl"
               />
             </div>
-            <div className="text-center text-white max-w-lg">
+            <div className="text-center text-white max-w-lg px-4">
               <span className="text-brass text-xs font-bold uppercase tracking-wider block mb-1">
-                {filteredItems[lightboxIndex].category}
+                {allItems[lightboxIndex].category}
               </span>
-              <p className="text-base font-medium leading-relaxed">
-                {filteredItems[lightboxIndex].caption}
+              <p className="text-sm sm:text-base font-medium leading-relaxed">
+                {allItems[lightboxIndex].caption}
               </p>
             </div>
           </div>
 
           <button
             onClick={nextPhoto}
-            className="absolute right-4 md:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+            className="absolute right-2 sm:right-4 md:right-8 z-20 p-2.5 sm:p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
             aria-label="Next image"
           >
-            <ChevronRight className="h-6 w-6" />
+            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
 
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-xs font-bold font-mono">
-            {lightboxIndex + 1} / {filteredItems.length}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/60 text-xs font-bold font-mono">
+            {lightboxIndex + 1} / {allItems.length}
           </div>
         </div>
       )}

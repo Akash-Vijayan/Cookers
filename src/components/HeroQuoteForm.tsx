@@ -55,11 +55,11 @@ export default function HeroQuoteForm() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3.5">
       {/* Bespoke Catering Estimate Frosted Glassmorphism Card */}
       <div className="relative rounded-xl border border-border bg-card/95 p-4 shadow-xl sm:p-5">
-        <div className="space-y-4">
-          <div className="border-b border-border/60 pb-3 flex items-center justify-between">
+        <div className="space-y-3.5">
+          <div className="border-b border-border/60 pb-2.5 flex items-center justify-between">
             <span className="block text-left text-sm font-semibold text-foreground">
               Free Catering Estimate
             </span>
@@ -88,7 +88,7 @@ export default function HeroQuoteForm() {
             </div>
           ) : (
             <form onSubmit={handleHeroSubmit} className="space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="hero-name" className="block text-left text-xs font-medium text-foreground/75">
                     Your Name
@@ -119,7 +119,7 @@ export default function HeroQuoteForm() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="hero-event" className="block text-left text-xs font-medium text-foreground/75">
                     Event Type
@@ -170,7 +170,7 @@ export default function HeroQuoteForm() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="hero-location" className="block text-left text-xs font-medium text-foreground/75">
                     Venue Location
@@ -206,7 +206,7 @@ export default function HeroQuoteForm() {
               <button
                 type="submit"
                 disabled={heroLoading}
-                className="group mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center space-x-2 rounded-md bg-carmine py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-bordeaux active:scale-[0.99]"
+                className="group mt-1 flex min-h-11 w-full cursor-pointer items-center justify-center space-x-2 rounded-md bg-carmine py-3 text-sm font-bold text-white shadow-lg transition hover:bg-bordeaux active:scale-[0.99]"
               >
                 <span>{heroLoading ? 'Submitting request...' : 'Request a Booking'}</span>
                 {!heroLoading && (

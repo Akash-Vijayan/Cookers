@@ -199,7 +199,7 @@ const getDishPhoto = (name: string, category: string): string => {
       ) % FALLBACK_PHOTOS.length
     ];
 
-  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=500&h=500&q=80`;
+  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=400&h=300&q=75`;
 };
 
 // Fail-safe image container component (rounded by the clipping card parent)
@@ -236,7 +236,7 @@ const MenuItemImage = ({
          Next 16 no longer derives fetchPriority from `priority`, so the
          preload <link> needs the explicit prop too. */
       {...(eager
-        ? { priority: true, fetchPriority: 'high' as const }
+        ? { preload: true, fetchPriority: 'high' as const }
         : { loading: 'lazy' as const })}
       onError={() => setHasError(true)}
       className="object-cover object-center transform group-hover:scale-105 transition-transform duration-500"

@@ -14,9 +14,10 @@ const nextConfig: NextConfig = {
     // so keep the allowlist tight (it also stops optimizer abuse).
     qualities: [75],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // 512 fills the gap between 384 and 640 for crisp 2x mobile/card loads;
     // 900 matches the max-w-4xl (864px) featured image on the service pages,
     // so DPR1 browsers pick 900w instead of jumping to 1080w (~12% smaller).
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 900],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512, 900],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days image cache
     remotePatterns: [
       {

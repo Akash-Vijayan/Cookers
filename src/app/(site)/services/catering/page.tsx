@@ -92,13 +92,13 @@ export default function CateringServicePage() {
         {/* Featured Image */}
         <div className="relative aspect-video rounded-3xl overflow-hidden shadow-lg border border-border bg-card">
           <Image
-            src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=75"
-            alt="Catering buffet tables"
+            src="/images/services/catering.jpg"
+            alt="DD Cookers uniformed catering staff serving guests at buffet tables"
             fill
             sizes="(max-width: 1024px) 100vw, 900px"
             preload
             fetchPriority="high"
-            className="object-cover"
+            className="object-cover object-[50%_15%]"
           />
         </div>
 

@@ -7,7 +7,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="grow w-full flex flex-col">{children}</main>
+      <main className="grow w-full flex flex-col overflow-x-clip">{children}</main>
       <Footer />
       <FloatingWidgets />
     </>

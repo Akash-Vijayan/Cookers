@@ -83,7 +83,7 @@ export default function Navbar() {
                   width={56}
                   height={48}
                   className="h-full w-auto object-contain"
-                  priority
+                  preload
                 />
               </div>
                 <span className="flex flex-col leading-none">

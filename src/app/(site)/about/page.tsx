@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { Target, Flame, Heart, ShieldAlert, ChefHat, Check } from 'lucide-react';
+import { Target, Flame, Heart, ShieldCheck, Check } from 'lucide-react';
 import PageIntro from '@/components/PageIntro';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 import JsonLd from '@/components/JsonLd';
@@ -15,33 +15,27 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function AboutPage() {
-  const chefs = [
+  const teamMembers = [
     {
       id: '1',
-      name: "Master Chef Velu",
-      designation: "Executive Head Chef",
-      specialty: "Traditional Banquets & Slow Grills",
-      experience: 15,
-      bio: "Chef Velu spent over a decade perfecting real Indian and continental recipes. He picks the dishes for our main event buffets.",
-      imageUrl: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80",
+      name: "Dhinesh",
+      designation: "Managing Director",
+      bio: "Leading the vision and operations with a commitment to delivering exceptional catering experiences.",
+      imageUrl: "/images/team/dhinesh.jpg",
     },
     {
       id: '2',
-      name: "Sous Chef Karthik",
-      designation: "Sous Chef",
-      specialty: "Live Cooking Stations",
-      experience: 9,
-      bio: "Chef Karthik runs our famous live pasta, pizza, and noodle stations with fun show-style cooking and fast service.",
-      imageUrl: "https://images.unsplash.com/photo-1721924960760-bb134eb9c679?auto=format&fit=crop&w=600&q=80",
+      name: "Bharath",
+      designation: "Manager",
+      bio: "Managing daily operations and ensuring every event runs smoothly and efficiently.",
+      imageUrl: "/images/team/bharath.jpg",
     },
     {
       id: '3',
-      name: "Chef Deepa",
-      designation: "Pastry & Dessert Chef",
-      specialty: "Handmade Sweets & Sweet Bars",
-      experience: 10,
-      bio: "Chef Deepa picks our sweet spreads, cotton candy machines, popcorn bars, and traditional hot pudding counters.",
-      imageUrl: "https://images.unsplash.com/photo-1709396759790-9051f0c1801a?auto=format&fit=crop&w=600&q=80",
+      name: "Sakthivel",
+      designation: "Supervisor",
+      bio: "Overseeing on-site activities and coordinating the team to maintain quality service at every event.",
+      imageUrl: "/images/team/sakthivel.jpg",
     },
   ];
 
@@ -73,7 +67,7 @@ export default function AboutPage() {
       />
 
       {/* 2. Story & Timeline */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div className="space-y-6">
           <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Our Journey</span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground leading-tight">
@@ -96,11 +90,13 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-        <div className="relative h-[400px] w-full rounded-3xl overflow-hidden shadow-xl border border-border">
+        <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-xl border border-border">
           <Image
-            src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=75"
-            alt="Chefs preparing catering feast"
+            src="/images/about-journey.jpg"
+            alt="DD Cookers catering team standing outside their kitchen in Kanyakumari"
             fill
+            preload
+            fetchPriority="high"
             sizes="(max-width: 1023px) 100vw, 640px"
             className="object-cover"
           />
@@ -145,86 +141,88 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Hygiene & Safety Commitment */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="bg-gradient-to-r from-[#B32E33] to-[#6E151A] text-bone rounded-3xl p-8 md:p-12 shadow-xl grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
-          <div className="lg:col-span-2 space-y-4">
-            <div className="inline-flex bg-black/20 p-2.5 rounded-xl text-bone">
-              <ShieldAlert className="h-6 w-6 text-brass" />
+      <section lang="ta" className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="relative overflow-hidden rounded-3xl border border-brass/35 bg-gradient-to-br from-[#FAF4E6]/85 via-card to-card p-6 sm:p-8 md:p-12 shadow-xl">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-brass/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-carmine/10 blur-3xl" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-carmine/20 bg-carmine/10 text-carmine">
+                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h2 className="font-tamil-script text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.45] text-foreground">
+                தரமும் சுகாதாரமும் எங்கள் முன்னுரிமை!
+              </h2>
+              <p className="font-tamil-script text-sm sm:text-base leading-[1.8] text-foreground/80">
+                ஒவ்வொரு உணவிலும் சிறந்த தரம், தூய்மை மற்றும் சுவையை உறுதி செய்து, உங்கள் நிகழ்வுகளை சிறப்பாக்குகிறோம்.
+              </p>
             </div>
-            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-bone">
-              Food Safety & Clean Kitchen Rules
-            </h3>
-            <p className="text-bone text-sm md:text-base leading-relaxed">
-              Hygiene comes first for us. We run strict kitchen checks, heat-clean all cookware, and check staff health regularly. From storage to the buffet table, food is kept clean and at the right temperature.
-            </p>
-          </div>
-          <div className="bg-black/40 p-6 rounded-2xl border border-white/25 space-y-4 text-sm backdrop-blur-md">
-            <p className="font-bold border-b border-white/25 pb-2 text-bone tracking-wide">
-              Our Commitments:
-            </p>
-            <p className="flex items-start space-x-2.5 leading-relaxed text-bone">
-              <Check className="h-4 w-4 text-brass shrink-0 mt-0.5" />
-              <span>Sourced fresh daily from local vendors</span>
-            </p>
-            <p className="flex items-start space-x-2.5 leading-relaxed text-bone">
-              <Check className="h-4 w-4 text-brass shrink-0 mt-0.5" />
-              <span>Clean transport & hot-food delivery containers</span>
-            </p>
-            <p className="flex items-start space-x-2.5 leading-relaxed text-bone">
-              <Check className="h-4 w-4 text-brass shrink-0 mt-0.5" />
-              <span>Biodegradable tableware & strict waste clearing</span>
-            </p>
+
+            <div className="lg:col-span-6 space-y-4">
+              <h3 className="font-tamil-script text-sm sm:text-base font-bold text-carmine border-b border-border/80 pb-2.5">
+                எங்கள் சிறப்பம்சங்கள்
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {[
+                  'தரமான மூலப்பொருட்கள்',
+                  'சுத்தமான சமையல் சூழல்',
+                  'பாதுகாப்பான உணவு தயாரிப்பு',
+                  'சிறந்த பரிமாறுதல் மற்றும் சேவை',
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-3 rounded-2xl border border-border/80 bg-background/80 p-4 shadow-xs transition-colors hover:border-brass/50"
+                  >
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-carmine/10 text-carmine">
+                      <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    <span className="font-tamil-script text-sm font-semibold leading-snug text-foreground">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Chefs Profiles Grid */}
-      <section id="chefs" className="py-20 bg-card/30">
+      {/* 5. Team Profiles Grid */}
+      <section id="team" className="py-14 sm:py-20 bg-card/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Our Kitchen Team</span>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
+            <span className="text-brass text-xs uppercase font-extrabold tracking-wider block">Our Team</span>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground">
-              Meet Our <span className="font-serif italic text-brass">Master Chefs</span>
+              Meet Our <span className="font-serif italic text-brass">Team</span>
             </h2>
             <p className="text-foreground/70 text-sm leading-relaxed">
-              Our kitchen team brings decades of combined cooking experience to create special recipes for your guests.
+              Behind every successful event is a dedicated team committed to quality, coordination, and customer satisfaction.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {chefs.map((chef) => (
+          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {teamMembers.map((member) => (
               <div
-                key={chef.id}
-                className="group bg-card border border-border hover:border-brass/40 rounded-3xl overflow-hidden hover:shadow-lg transition duration-300"
+                key={member.id}
+                className="group bg-card border border-border hover:border-brass/40 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col"
               >
-                <div className="relative h-72 w-full overflow-hidden bg-card">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-stats-bg/60">
                   <Image
-                    src={chef.imageUrl}
-                    alt={chef.name}
+                    src={member.imageUrl}
+                    alt={`${member.name} — ${member.designation}`}
                     fill
-                    /* Trailing 33vw is never reached by browsers (the px clause
-                       above is unconditional); it keeps small widths in the
-                       srcset that Next generates from this sizes string. */
-                    sizes="(max-width: 767px) 100vw, 384px, 33vw"
-                    className="object-cover group-hover:scale-105 transition duration-550"
+                    sizes="(max-width: 767px) 100vw, 320px"
+                    className="object-cover object-top group-hover:scale-103 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#240808]/90 via-transparent to-transparent flex items-end p-6">
-                    <div>
-                      <h3 className="text-bone font-extrabold text-xl">{chef.name}</h3>
-                      <p className="text-brass text-xs font-bold uppercase tracking-wider mt-0.5">{chef.designation}</p>
-                    </div>
-                  </div>
                 </div>
-                <div className="p-6 space-y-3">
-                  <div className="flex justify-between items-center text-[10px] font-bold text-foreground/70 border-b border-border pb-3">
-                    <span className="flex items-center space-x-1">
-                      <ChefHat className="h-4 w-4 text-brass shrink-0" />
-                      <span>{chef.specialty}</span>
-                    </span>
-                    <span>{chef.experience} Yrs Exp</span>
+                <div className="p-6 space-y-2 flex-1 flex flex-col">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-foreground">{member.name}</h3>
+                    <p className="text-carmine text-xs font-bold uppercase tracking-wider mt-0.5">{member.designation}</p>
                   </div>
-                  <p className="text-xs text-foreground/75 leading-relaxed italic">
-                    &quot;{chef.bio}&quot;
+                  <p className="text-xs text-foreground/75 leading-relaxed pt-1">
+                    {member.bio}
                   </p>
                 </div>
               </div>

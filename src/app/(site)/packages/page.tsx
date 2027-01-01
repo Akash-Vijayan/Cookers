@@ -78,7 +78,7 @@ export default function PackagesPage() {
               key={pkg.id}
               className={`bg-card border rounded-3xl p-8 flex flex-col justify-between relative transition-all duration-300 hover:-translate-y-1 ${
                 pkg.isFeatured
-                  ? 'border-carmine ring-2 ring-carmine/25 scale-[1.03] shadow-xl z-10 hover:shadow-2xl'
+                  ? 'border-carmine ring-2 ring-carmine/25 lg:scale-[1.03] shadow-xl z-10 hover:shadow-2xl'
                   : 'border-border shadow-sm hover:shadow-md hover:border-brass/40'
               }`}
             >

@@ -1,12 +1,45 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuote } from '@/context/QuoteContext';
-import { X, Phone, CheckCircle2, MessageSquare, ChevronDown, Calendar, ArrowRight } from 'lucide-react';
+import { X, Phone, CheckCircle2, MessageSquare, ChevronDown, Calendar, ArrowRight, ArrowUp } from 'lucide-react';
 import { formatDateLong } from '@/lib/formatDate';
 
 export default function FloatingWidgets() {
   const { isOpen, closeQuote } = useQuote();
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleScrollToTop = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    const startY = window.scrollY;
+    if (startY <= 0) return;
+    const duration = 600;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = Math.min((now - startTime) / duration, 1);
+      // Ease-out cubic for a gentle deceleration into the top of the page
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      window.scrollTo(0, Math.round(startY * (1 - eased)));
+      if (elapsed < 1) requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
+  };
 
   // Form states
   const [name, setName] = useState('');
@@ -63,16 +96,31 @@ export default function FloatingWidgets() {
     <>
       {/* FLOATING ACTION BUTTONS — stacked bottom-right so message and call
           stay aligned at the same edge on every screen size */}
-      <div className="floating-fab fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4">
+      <div className="floating-fab fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
+        {/* 0. SCROLL TO TOP BUTTON */}
+        <button
+          type="button"
+          onClick={handleScrollToTop}
+          aria-label="Scroll to top"
+          tabIndex={showScrollTop ? 0 : -1}
+          className={`h-12 w-12 sm:h-14 sm:w-14 bg-card/95 backdrop-blur-md border border-brass/50 text-foreground hover:border-carmine hover:bg-carmine hover:text-white rounded-full shadow-xl transition-all duration-300 hover:scale-105 flex items-center justify-center cursor-pointer ${
+            showScrollTop
+              ? 'opacity-100 translate-y-0 visible'
+              : 'opacity-0 translate-y-3 pointer-events-none invisible'
+          }`}
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+
         {/* 1. WHATSAPP CHAT BUTTON */}
         <a
           href="https://api.whatsapp.com/send?phone=+918508404151&text=Hi%20DD%20Cookers!%20I%20visited%20your%20website%20and%20would%20like%20to%20request%20a%20free%20catering%20estimate.%0A%0ALooking%20forward%20to%20your%20quotation.%20Thank%20you!"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group shadow-primary/30"
+          className="h-12 min-w-12 px-3 sm:h-14 sm:min-w-14 sm:px-4 bg-primary hover:bg-primary-hover text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 flex items-center justify-center group shadow-primary/30"
           aria-label="Chat on WhatsApp"
         >
-          <MessageSquare className="h-6 w-6" />
+          <MessageSquare className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
           <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out font-bold text-sm whitespace-nowrap">
             Chat on WhatsApp
           </span>
@@ -81,10 +129,10 @@ export default function FloatingWidgets() {
         {/* 2. STICKY CALL BUTTON (mobile only) */}
         <a
           href="tel:+918508404151"
-          className="md:hidden bg-primary hover:bg-primary-hover text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center shadow-primary/30"
+          className="md:hidden h-12 w-12 sm:h-14 sm:w-14 bg-primary hover:bg-primary-hover text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 flex items-center justify-center shadow-primary/30"
           aria-label="Call Us"
         >
-          <Phone className="h-6 w-6" />
+          <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
         </a>
       </div>
 
@@ -96,7 +144,7 @@ export default function FloatingWidgets() {
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-card border-l border-border w-full max-w-lg h-full p-8 md:p-10 shadow-2xl relative flex flex-col justify-between overflow-y-auto animate-slide-left text-foreground"
+            className="bg-card border-l border-border w-full max-w-lg h-full p-5 sm:p-8 md:p-10 shadow-2xl relative flex flex-col justify-between overflow-y-auto scroll-smooth animate-slide-left text-foreground"
           >
             
             <div className="space-y-8">

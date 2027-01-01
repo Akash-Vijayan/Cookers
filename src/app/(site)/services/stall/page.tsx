@@ -91,13 +91,13 @@ export default function StallServicePage() {
         {/* Featured Image */}
         <div className="relative aspect-video rounded-3xl overflow-hidden shadow-lg border border-border bg-card">
           <Image
-            src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1000&q=75"
-            alt="Live food stalls and counters"
+            src="/images/services/stall.jpg"
+            alt="DD Cookers live food stall and dessert counter serving guests"
             fill
             sizes="(max-width: 1024px) 100vw, 900px"
             preload
             fetchPriority="high"
-            className="object-cover"
+            className="object-cover object-[50%_30%]"
           />
         </div>
 
